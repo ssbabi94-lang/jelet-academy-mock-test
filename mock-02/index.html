@@ -38,6 +38,23 @@
     .timer-urgent {
       animation: pulse-urgent 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
+   
+    *, *::before, *::after { box-sizing:border-box; }
+    .hidden { display:none !important; }
+    body { overflow-wrap:anywhere; }
+    #exam-screen main > *, #options-container button > span:last-child { min-width:0; }
+    #confirm-modal > div { max-height:90vh; overflow:auto; }
+    @media(max-width:767px) {
+      #login-form input { font-size:16px; }
+      #exam-screen main { padding:12px; gap:12px; }
+      #exam-screen aside { position:static; padding:12px; }
+      #exam-screen header > div { gap:8px; padding:8px 12px; }
+      #exam-screen header > div > div:last-child { flex-wrap:wrap; }
+      #q-text { scroll-margin-top:140px; }
+      #palette-grid button, #exam-screen button, #confirm-modal button { min-height:44px; }
+      #result-screen .review-filter-btn { white-space:normal; padding:8px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .timer-urgent { animation:none; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
@@ -992,6 +1009,26 @@
     let examStartTime = null;
     let examSubmitted = false;
     let lastReportData = null;
+    let deadline = 0;
+    let storageWarned = false;
+    function attemptKey() {
+      const input = JSON.stringify([EXAM_CONFIG.examTitle, EXAM_CONFIG.durationMinutes, activeQuestions]);
+      let hash = 2166136261;
+      for (let i=0;i<input.length;i++) hash = Math.imul(hash ^ input.charCodeAt(i),16777619);
+      return "jelet-attempt-v2:" + location.pathname + ":" + (hash >>> 0);
+    }
+    function saveAttempt() {
+      if (!deadline || examSubmitted) return;
+      try { sessionStorage.setItem(attemptKey(), JSON.stringify({studentInfo,userAnswers,markedForReview,currentQuestionIndex,deadline,examStartTime})); }
+      catch(e) { if (!storageWarned) { storageWarned=true; alert("Auto-save is unavailable in this browser. Please do not refresh."); } }
+    }
+    function readAttempt() {
+      try { return JSON.parse(sessionStorage.getItem(attemptKey()) || "null"); } catch(e) { return null; }
+    }
+    function removeAttempt() { try { sessionStorage.removeItem(attemptKey()); } catch(e) {} }
+    function validAttempt(a) {
+      return a && a.studentInfo && Array.isArray(a.userAnswers) && Array.isArray(a.markedForReview) && a.userAnswers.length===activeQuestions.length && a.markedForReview.length===activeQuestions.length && Number.isFinite(a.deadline) && Number.isFinite(a.examStartTime);
+    }
 
     /*************************************************************************
      * 4. GOOGLE SHEET CSV PARSER & SYNC
@@ -1167,6 +1204,7 @@
       if (e && typeof e.preventDefault === "function") {
         e.preventDefault();
       }
+      if (document.getElementById("start-exam-btn").disabled || deadline) return;
       hideLoginError();
 
       const nameVal = (document.getElementById("student-name").value || "").trim();
@@ -1178,13 +1216,13 @@
         document.getElementById("student-name").focus();
         return;
       }
-      if (!emailVal || emailVal.indexOf("@") === -1) {
+      if (!emailVal || !document.getElementById("student-email").validity.valid) {
         showLoginError("Please enter a valid email address.");
         document.getElementById("student-email").focus();
         return;
       }
       if (passVal !== EXAM_CONFIG.accessPassword) {
-        showLoginError("Incorrect Exam Password. Please enter the exact password shared by Sandip Sir (e.g., JELET50).");
+        showLoginError("Incorrect Exam Password. Please enter the password shared by Sandip Sir.");
         document.getElementById("exam-password").focus();
         return;
       }
@@ -1196,6 +1234,15 @@
       remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
       examSubmitted = false;
       examStartTime = Date.now();
+      deadline = examStartTime + EXAM_CONFIG.durationMinutes * 60000;
+      const saved = readAttempt();
+      if (validAttempt(saved) && saved.studentInfo.email.toLowerCase() === emailVal.toLowerCase()) {
+        userAnswers = saved.userAnswers;
+        markedForReview = saved.markedForReview;
+        currentQuestionIndex = Math.max(0, Math.min(activeQuestions.length-1, Number(saved.currentQuestionIndex)||0));
+        examStartTime = saved.examStartTime;
+        deadline = saved.deadline;
+      }
 
       document.getElementById("header-student-name").textContent = "Candidate: " + studentInfo.name;
       document.getElementById("q-total-count").textContent = activeQuestions.length;
@@ -1207,8 +1254,9 @@
       examScreen.classList.remove("hidden");
       examScreen.classList.add("flex");
 
-      renderQuestion(0);
+      renderQuestion(currentQuestionIndex);
       renderPalette();
+      saveAttempt();
       startTimer();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1228,12 +1276,12 @@
       const timerBox = document.getElementById("timer-box");
       display.textContent = formatTime(remainingSeconds);
 
-      timerInterval = setInterval(function () {
+      function tick() {
         if (examSubmitted) {
           clearInterval(timerInterval);
           return;
         }
-        remainingSeconds--;
+        remainingSeconds = Math.max(0, Math.ceil((deadline-Date.now())/1000));
         if (remainingSeconds <= 0) {
           remainingSeconds = 0;
           display.textContent = "00:00";
@@ -1246,7 +1294,9 @@
           timerBox.classList.remove("text-emerald-400");
           timerBox.classList.add("text-rose-400", "border-rose-500/50", "timer-urgent");
         }
-      }, 1000);
+      }
+      timerInterval = setInterval(tick, 1000);
+      tick();
     }
 
     function renderQuestion(index) {
@@ -1305,6 +1355,7 @@
     }
 
     function renderPalette() {
+      saveAttempt();
       const grid = document.getElementById("palette-grid");
       grid.innerHTML = "";
 
@@ -1346,6 +1397,7 @@
 
         btn.addEventListener("click", function () {
           renderQuestion(i);
+          if (window.innerWidth < 768) document.getElementById("q-text").scrollIntoView({block:"start"});
         });
 
         grid.appendChild(btn);
@@ -1373,6 +1425,7 @@
     function submitExam(autoSubmitted) {
       if (examSubmitted) return;
       examSubmitted = true;
+      removeAttempt();
       closeSubmitModal();
       if (timerInterval) clearInterval(timerInterval);
 
@@ -1742,7 +1795,19 @@
         });
       });
 
-      syncFromGoogleSheet();
+      const start = document.getElementById("start-exam-btn");
+      start.disabled = true;
+      Promise.resolve(syncFromGoogleSheet()).finally(function(){
+        start.disabled = false;
+        const a = readAttempt();
+        if(validAttempt(a)) {
+          document.getElementById("student-name").value = a.studentInfo.name;
+          document.getElementById("student-email").value = a.studentInfo.email;
+          showLoginError("Unfinished attempt saved in this tab. Enter your exam password to resume. Time continues while away.");
+        }
+      });
+      document.addEventListener("visibilitychange", function(){ if(deadline && !examSubmitted) { saveAttempt(); if(!document.hidden) startTimer(); } });
+      window.addEventListener("pagehide", saveAttempt);
     }
 
     if (document.readyState === "loading") {
