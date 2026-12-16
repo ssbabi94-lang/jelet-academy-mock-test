@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JELET Academy — WBPSC Sub Surveyor Mock Test</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    @keyframes pulse-urgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .timer-urgent {
+      animation: pulse-urgent 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LOGIN / ENTRY SCREEN                                          -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="flex-grow flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+      <!-- Header Banner -->
+      <div class="bg-slate-900 px-6 py-7 text-center border-b-4 border-amber-500">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase">
+            JELET Academy • Prepared by Sandip Sir
+          </span>
+          <span id="sheet-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            50 Questions Ready
+          </span>
+        </div>
+        <h1 id="portal-exam-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          WBPSC Sub Surveyor Mock Test - 02
+        </h1>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-300 font-medium">
+          Advertisement No. 22/2024 • Cartography, Cadastral Survey &amp; Land Law
+        </p>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-200">
+          <span id="login-qcount-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">50 Questions (50 Marks)</span>
+          <span id="login-duration-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">50 Minutes</span>
+          <span id="login-marking-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">+1.00 / -0.25 Marks</span>
+        </div>
+      </div>
+
+      <!-- Entry Form -->
+      <form id="login-form" class="p-6 sm:p-8 space-y-5" novalidate>
+        <!-- Error Alert Box -->
+        <div id="login-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-sm text-rose-700 flex items-start gap-2.5">
+          <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="login-error-text">Please fill in all fields accurately.</span>
+        </div>
+
+        <div>
+          <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Student Full Name <span class="text-rose-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            required
+            placeholder="e.g. Subhajit Mondal"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+          />
+        </div>
+
+        <div>
+          <label for="student-email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Student Email Address <span class="text-rose-500">*</span>
+          </label>
+          <input
+            type="email"
+            id="student-email"
+            required
+            placeholder="e.g. subhajit@example.com"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+          />
+        </div>
+
+        <div>
+          <label for="exam-password" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Exam Access Password <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="exam-password"
+              required
+              placeholder="Enter password shared by Sandip Sir"
+              class="w-full px-4 py-3 pr-12 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              aria-label="Toggle password visibility"
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-500 hover:text-slate-800 focus:outline-none"
+            >
+              <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1">
+          <p class="font-semibold text-slate-800">Exam Instructions:</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li id="instruction-qcount">Total 50 MCQs: Balanced coverage across Land Law &amp; Land Records, Cadastral Survey &amp; Cartography.</li>
+            <li>Marking Scheme: <strong>+1.00</strong> for each correct answer, <strong>-0.25</strong> negative mark for each wrong answer, and <strong>0.00</strong> for unattempted.</li>
+            <li id="instruction-duration">Duration is strictly 50 minutes. Exam auto-submits when time runs out.</li>
+            <li>Use <strong>Mark for Review</strong> to flag tricky questions or <strong>Clear Response</strong> to avoid negative marking.</li>
+          </ul>
+        </div>
+
+        <button
+          type="submit"
+          id="start-exam-btn"
+          class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base shadow-lg shadow-blue-600/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Start Exam</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: EXAM INTERFACE                                                -->
+  <!-- ===================================================================== -->
+  <div id="exam-screen" class="hidden flex-col min-h-screen">
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Student Info -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow">
+            JA
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm sm:text-base text-white">JELET Academy</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-semibold rounded-md bg-blue-600/30 text-blue-300 border border-blue-500/30">
+                WBPSC Sub Surveyor
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 truncate max-w-[180px] sm:max-w-xs" id="header-student-name">
+              Candidate: Student
+            </p>
+          </div>
+        </div>
+
+        <!-- Timer & Submit Button -->
+        <div class="flex items-center gap-2.5 sm:gap-4">
+          <div id="timer-box" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 font-mono text-base sm:text-lg font-bold text-emerald-400">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="timer-display">50:00</span>
+          </div>
+
+          <button
+            type="button"
+            id="open-submit-modal-btn"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow transition"
+          >
+            Submit Exam
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Exam Workspace -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left / Center: Active Question Card (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-bold">
+                Question <span id="q-number">1</span> of <span id="q-total-count">30</span>
+              </span>
+              <span id="q-subject-badge" class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
+                Land Law &amp; Records
+              </span>
+              <span id="q-review-tag" class="hidden px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold">
+                Marked for Review
+              </span>
+            </div>
+            <span id="q-marks-label" class="text-xs font-semibold text-slate-500">
+              Marks: +1.00 | Negative: -0.25
+            </span>
+          </div>
+
+          <!-- Question Text -->
+          <h2 id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+            Loading question...
+          </h2>
+
+          <!-- Options List -->
+          <div id="options-container" class="space-y-3">
+            <!-- Dynamically populated radio option cards -->
+          </div>
+
+          <!-- Question Action Controls -->
+          <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="clear-response-btn"
+                class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition"
+              >
+                Clear Response
+              </button>
+              <button
+                type="button"
+                id="mark-review-btn"
+                class="px-3.5 py-2.5 rounded-xl border border-purple-300 bg-purple-50 text-purple-700 hover:bg-purple-100 text-xs sm:text-sm font-semibold transition"
+              >
+                Mark for Review &amp; Next
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <button
+                type="button"
+                id="prev-btn"
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed transition"
+              >
+                &larr; Previous
+              </button>
+              <button
+                type="button"
+                id="next-btn"
+                class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition"
+              >
+                Save &amp; Next &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Question Palette & Summary (4 cols on lg) -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-20">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Question Palette</h3>
+          <span class="text-xs font-semibold text-slate-500">Jump to Q#</span>
+        </div>
+
+        <!-- Subject Filter Tabs -->
+        <div id="palette-subject-tabs" class="flex flex-wrap gap-1.5 mb-3">
+          <button type="button" data-subj="ALL" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold transition">All</button>
+          <button type="button" data-subj="Land Law & Land Records" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">Land Law</button>
+          <button type="button" data-subj="Cadastral Survey" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">Cadastral</button>
+          <button type="button" data-subj="Cartography" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">Cartography</button>
+        </div>
+
+        <!-- Status Legend -->
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-emerald-600 inline-block shrink-0"></span>
+            <span class="text-slate-700 font-medium">Ans (<span id="count-answered">0</span>)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-purple-600 inline-block shrink-0"></span>
+            <span class="text-slate-700 font-medium">Review (<span id="count-review">0</span>)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-slate-200 border border-slate-300 inline-block shrink-0"></span>
+            <span class="text-slate-700 font-medium">Left (<span id="count-unanswered">50</span>)</span>
+          </div>
+        </div>
+
+        <!-- 1 to N Grid -->
+        <div id="palette-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-2 max-h-64 overflow-y-auto pr-1">
+          <!-- Dynamically populated buttons -->
+        </div>
+
+        <button
+          type="button"
+          id="sidebar-submit-btn"
+          class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow transition"
+        >
+          Finish &amp; Submit Test
+        </button>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIRMATION MODAL                                                    -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-xl font-bold text-slate-900">Submit Examination?</h3>
+      <p class="mt-2 text-sm text-slate-600">
+        Are you sure you want to submit your test? Once submitted, you cannot change your answers.
+      </p>
+      <div class="mt-4 bg-slate-50 rounded-xl p-4 border border-slate-200 grid grid-cols-3 text-center gap-2">
+        <div>
+          <p class="text-xs text-slate-500">Total</p>
+          <p id="modal-total-count" class="text-lg font-bold text-slate-900">50</p>
+        </div>
+        <div>
+          <p class="text-xs text-emerald-600 font-medium">Answered</p>
+          <p id="modal-answered-count" class="text-lg font-bold text-emerald-600">0</p>
+        </div>
+        <div>
+          <p class="text-xs text-amber-600 font-medium">Unanswered</p>
+          <p id="modal-unanswered-count" class="text-lg font-bold text-amber-600">50</p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button
+          type="button"
+          id="cancel-submit-btn"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold text-sm transition"
+        >
+          Resume Exam
+        </button>
+        <button
+          type="button"
+          id="confirm-submit-btn"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition"
+        >
+          Yes, Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: RESULT, SCORECARD & DOWNLOADABLE ANSWER SHEET                 -->
+  <!-- ===================================================================== -->
+  <div id="result-screen" class="hidden flex-col min-h-screen bg-slate-100">
+    <!-- Top Banner -->
+    <div class="bg-slate-900 text-white py-8 px-4 sm:px-6 border-b-4 border-amber-500">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">JELET Academy • Prepared by Sandip Sir</span>
+          <h1 id="res-exam-heading" class="text-2xl sm:text-3xl font-extrabold mt-1">Exam Performance Report</h1>
+          <p id="res-candidate-meta" class="text-sm text-slate-300 mt-1">
+            Candidate Details
+          </p>
+        </div>
+        <button
+          type="button"
+          id="download-sheet-btn"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition transform active:scale-[0.99]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Download Answer Sheet</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scorecard Summary -->
+    <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 -mt-6">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-center">
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 col-span-2 sm:col-span-1">
+          <p class="text-xs font-bold text-blue-700 uppercase">Net Score</p>
+          <p id="res-total-score" class="text-xl font-extrabold text-blue-900 mt-1">0.00 / 50</p>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <p class="text-xs font-semibold text-emerald-700 uppercase">Correct</p>
+          <p id="res-correct" class="text-xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+          <p class="text-xs font-semibold text-rose-700 uppercase">Incorrect</p>
+          <p id="res-wrong" class="text-xl font-extrabold text-rose-700 mt-1">0</p>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <p class="text-xs font-semibold text-amber-700 uppercase">Unattempted</p>
+          <p id="res-unattempted" class="text-xl font-extrabold text-amber-700 mt-1">0</p>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200">
+          <p class="text-xs font-semibold text-emerald-800 uppercase">Positive (+1)</p>
+          <p id="res-positive-marks" class="text-lg font-extrabold text-emerald-800 mt-1">+0.00</p>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200">
+          <p class="text-xs font-semibold text-rose-800 uppercase">Negative (-0.25)</p>
+          <p id="res-negative-marks" class="text-lg font-extrabold text-rose-800 mt-1">-0.00</p>
+        </div>
+        <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+          <p class="text-xs font-semibold text-indigo-800 uppercase">Accuracy</p>
+          <p id="res-accuracy" class="text-lg font-extrabold text-indigo-900 mt-1">0.0%</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-600 uppercase">Time Taken</p>
+          <p id="res-time-taken" class="text-base font-extrabold text-slate-900 mt-1">00m 00s</p>
+        </div>
+      </div>
+
+      <!-- Subject-wise Breakdown -->
+      <div class="mt-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h2 class="text-base font-bold text-slate-900 mb-4">Subject-Wise Performance Breakdown</h2>
+        <div id="subject-breakdown" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review -->
+      <div class="mt-6 mb-12 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Detailed Response &amp; Answer Key Review</h2>
+          <div class="flex gap-2 text-xs font-semibold">
+            <button type="button" data-filter="all" id="filter-all-btn" class="review-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white">All (50)</button>
+            <button type="button" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300">Correct</button>
+            <button type="button" data-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300">Wrong</button>
+            <button type="button" data-filter="unattempted" class="review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300">Unattempted</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- Dynamically populated question review cards -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC, GOOGLE SHEET SYNC & QUESTION BANK                  -->
+  <!-- ===================================================================== -->
+  <script>
+    /*************************************************************************
+     * 1. GOOGLE SHEET & EXAM CONFIGURATION (MOCK TEST 02 — 50 MARKS)
+     *************************************************************************/
+    const GOOGLE_SHEET_ID = "";
+    const GOOGLE_SHEET_CSV_URLS = [];
+    const DEFAULT_EXAM_PASSWORD = "JELET50";
+    const DEFAULT_DURATION_MINUTES = 50;
+    const NEGATIVE_MARK = 0.25;
+    const POSITIVE_MARK = 1.0;
+
+    const EXAM_CONFIG = {
+      academyName: "JELET Academy (by Sandip Sir)",
+      examTitle: "WBPSC Sub Surveyor Mock Test - 02",
+      accessPassword: DEFAULT_EXAM_PASSWORD,
+      durationMinutes: DEFAULT_DURATION_MINUTES,
+      POSITIVE_MARK: POSITIVE_MARK,
+      NEGATIVE_MARK: NEGATIVE_MARK
+    };
+
+    /*************************************************************************
+     * 2. BUILT-IN 50-QUESTION BANK (BRAND NEW SET FOR MOCK TEST 02)
+     *************************************************************************/
+    const FALLBACK_QUESTIONS = [
+      // --- SECTION A: LAND LAW & LAND RECORDS (17 Questions) ---
+      {
+        subject: "Land Law & Land Records",
+        question: "Under Section 14M of the West Bengal Land Reforms Act, 1955, what is the absolute maximum ceiling limit of land permissible for a raiyat with a large family exceeding 5 members?",
+        options: [
+          "7.00 standard hectares of irrigated land or 9.80 standard hectares of non-irrigated land",
+          "5.00 standard hectares of irrigated land or 7.00 standard hectares of non-irrigated land",
+          "10.00 standard hectares irrespective of irrigation",
+          "2.50 standard hectares of irrigated land"
+        ],
+        answer: 0,
+        explanation: "Under Section 14M(1)(c) of the WBLR Act, 1955, for a family of more than 5 members, the ceiling is 5.00 standard hectares plus 0.50 standard hectare per additional member, subject to an upper cap of 7.00 standard hectares (irrigated) or 9.80 standard hectares (non-irrigated)."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "Under the West Bengal Land Reforms Act, 1955, what is the ratio used to convert 1.00 standard hectare into ordinary hectares of non-irrigated land?",
+        options: ["1.00 hectare", "1.40 hectares", "2.00 hectares", "2.47 hectares"],
+        answer: 1,
+        explanation: "As per Section 2(13) of the WBLR Act, 1955, 1 standard hectare equals 1.00 hectare of irrigated land or 1.40 hectares of non-irrigated land."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "Which section of the West Bengal Land Reforms Act, 1955 prohibits the transfer of land belonging to a Scheduled Tribe (ST) raiyat to a non-Scheduled Tribe person without prior written permission of the Revenue Officer?",
+        options: ["Section 14C", "Section 4B", "Section 51A", "Section 19B"],
+        answer: 0,
+        explanation: "Section 14C of the WBLR Act restricts alienation of land by a Scheduled Tribe raiyat to non-ST persons unless prior permission in writing is obtained from the Revenue Officer."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "What does the term 'Barga' or 'Bargadar' signify under the West Bengal Land Reforms Act, 1955?",
+        options: [
+          "A person who cultivates the land of another person on condition of delivering a share of the produce",
+          "An intermediary Zamindar collecting rent on behalf of the Collector",
+          "A licensed land surveyor appointed by the DL&LRO",
+          "A tenant holding commercial urban property on lease"
+        ],
+        answer: 0,
+        explanation: "Under Section 2(2) of the WBLR Act, 1955, a Bargadar is a sharecropper who cultivates another person's land on the condition of delivering a prescribed share of the crop."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "Under Section 16 of the WBLR Act, 1955, in what proportion is the produce divided between a Bargadar and the landowner when the plough, cattle, manure, and seeds are supplied by the Bargadar himself?",
+        options: ["50 : 50", "75 : 25 in favour of the Bargadar", "60 : 40 in favour of the landowner", "80 : 20 in favour of the Bargadar"],
+        answer: 1,
+        explanation: "Under Section 16(1)(b) of the WBLR Act, 1955, when inputs (plough, cattle, manure, seeds) are provided by the Bargadar, the produce is divided in the ratio 75 : 25 (75% to Bargadar, 25% to owner)."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "Which section of the WBLR Act, 1955 deals with the preparation and revision of Record-of-Rights (LR Khatian) during settlement operations?",
+        options: ["Section 51", "Section 4C", "Section 14T", "Section 21D"],
+        answer: 0,
+        explanation: "Section 51 of the WBLR Act, 1955 empowers the State Government to direct the revision or preparation of Record-of-Rights (LR Settlement)."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "An appeal against an order passed by a Revenue Officer under Section 51A(4) during draft/final publication of Record-of-Rights lies before which authority?",
+        options: [
+          "The Appellate Authority prescribed under Section 51A(5) (typically SDL&LRO / DL&LRO)",
+          "The Block Development Officer (BDO)",
+          "The Sub-Registrar of Assurances",
+          "The Gram Pradhan"
+        ],
+        answer: 0,
+        explanation: "Under Section 51A(5) of the WBLR Act, any person aggrieved by an order under sub-section (4) may appeal within 30 days to the prescribed Appellate Authority."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "Under the West Bengal Estates Acquisition Act, 1953, which date is universally recognized as the primary 'Date of Vesting' of all Zamindari estates in West Bengal?",
+        options: ["15th August, 1947", "1st Baisakh, 1362 B.S. (15th April, 1955)", "26th January, 1950", "1st January, 1956"],
+        answer: 1,
+        explanation: "Under notification issued pursuant to Section 4 of the WBEA Act, 1953, all estates and rights of intermediaries vested in the State with effect from 1st Baisakh, 1362 B.S. (April 1955)."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "What does 'Khas Mahal' or 'Vested Land' (Khatian No. 1) denote in West Bengal land records?",
+        options: [
+          "Land owned exclusively by a private charitable trust",
+          "Land directly vested in and owned by the Government of West Bengal",
+          "Land reserved strictly for railway tracks",
+          "Disputed boundary land between two districts"
+        ],
+        answer: 1,
+        explanation: "Khatian No. 1 in West Bengal Mouza records represents State Government (Collector) vested/Khas land."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "Under the West Bengal Land Reforms Act, 1955, what is 'Patta' land?",
+        options: [
+          "Agricultural or homestead vested land distributed free of cost by the State Government to landless eligible persons",
+          "Commercial land leased to multinational industries for 99 years",
+          "Land acquired under the National Highways Act",
+          "Ancestral debutter property"
+        ],
+        answer: 0,
+        explanation: "Under Section 49 of the WBLR Act, 1955, vested agricultural and homestead land is settled via 'Patta' with landless agricultural workers and rural artisans."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "In West Bengal land classification, what do 'Bastu' and 'Doba' represent respectively?",
+        options: [
+          "Homestead/residential land and Small pond/water-retaining ditch",
+          "Orchard land and Grazing pasture",
+          "Irrigated double-crop paddy land and Sandy riverbed",
+          "Brick kiln land and Forest reserve"
+        ],
+        answer: 0,
+        explanation: "'Bastu' denotes homestead/dwelling house land, while 'Doba' refers to a small pond or tank."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "What is 'J.L. No.' (Jurisdiction List Number) in West Bengal land administration?",
+        options: [
+          "A unique serial number assigned to each Mouza within a specific Revenue Thana / Police Station",
+          "The registration number of a sale deed",
+          "The plot number of a waterbody",
+          "The Aadhaar-linked ID of a raiyat"
+        ],
+        answer: 0,
+        explanation: "J.L. No. (Jurisdiction List Number) uniquely identifies every Mouza within a Police Station / Revenue Thana jurisdiction."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "What is 'Bata Dag' (Sub-divided Plot Number) in a Mouza cadastral record?",
+        options: [
+          "A fractional plot number (e.g., 105/412) created when an original Dag is partitioned or mutated into separate parcels",
+          "The largest plot in a Mouza",
+          "A plot belonging exclusively to the Panchayat",
+          "An unmeasured forest tract"
+        ],
+        answer: 0,
+        explanation: "When an original plot (Dag) is subdivided during settlement or mutation, it receives a numerator/denominator number known as a 'Bata Dag'."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "Which land revenue receipt document proves annual payment of 'Khajna' (land revenue) by a raiyat in West Bengal?",
+        options: ["Dakhila", "Parcha", "Badar", "Thakbast"],
+        answer: 0,
+        explanation: "'Dakhila' is the official receipt issued upon payment of annual land revenue (Khajna) for a Khatian."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "What does 'Ansha' represent in a West Bengal Khatian?",
+        options: [
+          "The fractional share (e.g., 0.5000 or 8 Anna) of a co-sharer raiyat in that Khatian",
+          "The total perimeter of the Mouza",
+          "The height above Mean Sea Level",
+          "The magnetic bearing of the plot"
+        ],
+        answer: 0,
+        explanation: "'Ansha' denotes the proportional ownership share of each recorded raiyat in a joint Khatian."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "Which landmark British regulation introduced the Permanent Settlement (Zamindari System) in Bengal, Bihar, and Orissa?",
+        options: [
+          "Bengal Regulation I of 1793 (Lord Cornwallis)",
+          "Bengal Tenancy Act of 1885",
+          "Survey Act of 1875",
+          "Transfer of Property Act of 1882"
+        ],
+        answer: 0,
+        explanation: "Lord Cornwallis enacted the Permanent Settlement Regulation (Regulation I of 1793), fixing land revenue permanently with Zamindars."
+      },
+      {
+        subject: "Land Law & Land Records",
+        question: "Under the Right to Fair Compensation and Transparency in Land Acquisition, Rehabilitation and Resettlement (RFCTLARR) Act, 2013, what is the solatium percentage added to the market value of acquired land?",
+        options: ["30%", "50%", "100%", "15%"],
+        answer: 2,
+        explanation: "Section 30 of the RFCTLARR Act, 2013 mandates a 100% solatium over the total compensation amount."
+      },
+
+      // --- SECTION B: CADASTRAL SURVEY (17 Questions) ---
+      {
+        subject: "Cadastral Survey",
+        question: "What is the Representative Fraction (R.F.) of a congested village basti / urban cadastral map drawn at the enlarged scale of 64 inches = 1 mile?",
+        options: ["1 : 3,960", "1 : 1,980", "1 : 990", "1 : 495"],
+        answer: 2,
+        explanation: "1 mile = 63,360 inches. At 64 inches = 1 mile, R.F. = 64 / 63,360 = 1 / 990 (i.e., 1 : 990)."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "On a standard 16 inches = 1 mile Mouza map, 1 inch on the map corresponds to how many Gunter's chains on the ground?",
+        options: ["2 chains", "5 chains", "10 chains", "16 chains"],
+        answer: 1,
+        explanation: "1 mile = 80 Gunter's chains. Since 16 inches = 80 chains, 1 inch = 80 / 16 = 5 Gunter's chains (330 feet)."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "What is the exact length of one link in a standard 66-foot Gunter's Chain?",
+        options: ["7.92 inches (0.66 feet)", "12.00 inches (1.00 foot)", "6.00 inches (0.50 feet)", "9.90 inches (0.825 feet)"],
+        answer: 0,
+        explanation: "A Gunter's chain is 66 feet = 792 inches divided into 100 links; therefore, 1 link = 7.92 inches = 0.66 feet."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "In West Bengal cadastral measurement, 1 Katha is equal to how many square feet and how many Chhataks?",
+        options: [
+          "720 sq. ft. = 16 Chhataks",
+          "1,440 sq. ft. = 20 Chhataks",
+          "435.6 sq. ft. = 10 Chhataks",
+          "660 sq. ft. = 16 Chhataks"
+        ],
+        answer: 0,
+        explanation: "In West Bengal standard measurement, 1 Bigha = 20 Katha = 14,400 sq. ft., so 1 Katha = 720 sq. ft. = 16 Chhataks (1 Chhatak = 45 sq. ft.)."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "In cadastral survey terminology, what is a 'Chanda' (Survey Station / Flag Point)?",
+        options: [
+          "A temporary or permanent traverse/sub-traverse station marked on the ground with a bamboo flag or peg for chaining",
+          "The tax collected from a market",
+          "A curved boundary wall",
+          "A magnetic needle inside a compass"
+        ],
+        answer: 0,
+        explanation: "A 'Chanda' is a survey station point fixed on the ground (typically marked with a bamboo pole/flag) along traverse or shikmi lines during Kistwar."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "What is a 'Shikmi Line' in cadastral Kistwar surveying?",
+        options: [
+          "An internal tie/check line run across a polygon (quadrilateral/triangle) inside a Mouza to plot interior field boundaries",
+          "The outer international border line",
+          "A contour line of zero elevation",
+          "The magnetic meridian"
+        ],
+        answer: 0,
+        explanation: "A 'Shikmi line' is a secondary internal survey line connecting two points on main traverse/murabba lines to divide large blocks into smaller triangles for accurate plot measurement."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "What is the exact function of 'Tasdik' (Attestation) in West Bengal settlement operations?",
+        options: [
+          "Formal verification and attestation of draft Khatian entries, rent/revenue, and status of raiyats by an Attestation Officer before draft publication",
+          "Initial boundary traverse with a theodolite",
+          "Printing of final Mouza maps in Kolkata",
+          "Auction of vested land"
+        ],
+        answer: 0,
+        explanation: "After Khanapuri and Bujharat, 'Tasdik' (Attestation) is conducted by a Revenue Officer who examines records, resolves initial disputes, and attests the Khatian."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "In cadastral survey records, what does 'Badar' refer to?",
+        options: [
+          "Field re-measurement and correction of boundary/area mistakes detected in a Mouza map or Khatian",
+          "A river embankment",
+          "A forest clearance permit",
+          "An uncultivable rocky hill"
+        ],
+        answer: 0,
+        explanation: "'Badar' is the field verification and correction operation carried out to rectify plotting, boundary, or area discrepancies."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "What is 'Thakbast Survey' in the history of Bengal cadastral mapping?",
+        options: [
+          "Pre-cadastral boundary demarcation survey (1845–1877) where village boundaries were demarcated with mud/masonry pillars ('Thak') prior to revenue survey",
+          "Aerial photogrammetric survey using drones",
+          "Hydrographic depth sounding of the Hooghly River",
+          "Triangulation of the Himalayas"
+        ],
+        answer: 0,
+        explanation: "Thakbast Survey preceded the Revenue Survey in Bengal, demarcating village/estate boundaries on the ground using 'Thak' marks and preparing rough compass sketch maps."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "In a Mouza map, what does a 'Tri-Junction Pillar' (Tin-Simana / Bam) signify?",
+        options: [
+          "The exact meeting point of the boundaries of three adjoining Mouzas",
+          "The center of a village market",
+          "A deep tube well",
+          "A railway level crossing"
+        ],
+        answer: 0,
+        explanation: "A Tri-Junction Pillar (marked by a triangle with a dot on Mouza maps) marks the common boundary junction where three Mouzas meet."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "Which instrument is used directly on a Mouza map sheet to measure the area of an irregular plot by tracing its boundary perimeter?",
+        options: ["Planimeter", "Pantograph", "Clinometer", "Abney Level"],
+        answer: 0,
+        explanation: "A Planimeter is a mechanical/digital integrating instrument used to determine the exact area of irregular closed figures on a map."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "What is an 'Acre Comb' (Talc Square / Grid Plate) used for in cadastral surveying?",
+        options: [
+          "Rapid graphical area calculation of plots directly on a 16 inches = 1 mile Mouza map",
+          "Measuring horizontal angles in the field",
+          "Testing the tensile strength of a steel tape",
+          "Leveling a plane table"
+        ],
+        answer: 0,
+        explanation: "An Acre Comb (transparent talc grid ruled to 16\"=1 mile scale) is placed over a plot on a Mouza sheet to compute its area quickly in acres and decimals."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "In plane table surveying, the 'Three-Point Problem' (Resection) fails or becomes indeterminate when:",
+        options: [
+          "The plane table station lies on or near the circumference of the 'Great Circle' passing through the three known control points",
+          "The three control points form an equilateral triangle",
+          "The sight vanes are aligned toward True North",
+          "The baseline is longer than 100 meters"
+        ],
+        answer: 0,
+        explanation: "In plane table resection, if the occupied station lies on the Great Circle passing through the three reference stations, all resection rays intersect at a single point regardless of table orientation, making the solution indeterminate."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "In a Prismatic Compass, how are the graduations engraved on the aluminum ring?",
+        options: [
+          "Inverted (upside down) from 0° at South, 90° at West, 180° at North, and 270° at East so they read erect through the prism",
+          "Erect in Quadrant Bearing from 0° to 90°",
+          "Counter-clockwise from 0° at North",
+          "In radians instead of degrees"
+        ],
+        answer: 0,
+        explanation: "In a Prismatic Compass, the ring graduations are engraved inverted with 0° at the South end so that when viewed through the reflecting prism at the eye vane, the Whole Circle Bearing reads erect."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "If the True Bearing of a survey line is 142° 15' and the Magnetic Declination at the station is 2° 30' West, what is the Magnetic Bearing of the line?",
+        options: ["144° 45'", "139° 45'", "37° 45'", "142° 15'"],
+        answer: 0,
+        explanation: "True Bearing = Magnetic Bearing ± Declination (East +, West -). Since declination is 2° 30' West, Magnetic Bearing = True Bearing + West Declination = 142° 15' + 2° 30' = 144° 45'."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "What is 'Local Attraction' in compass surveying?",
+        options: [
+          "Deflection of the magnetic needle from Magnetic North caused by nearby iron objects, steel structures, or electric cables",
+          "Gravitational pull of nearby mountains on a plumb bob",
+          "Refraction of light rays in hot weather",
+          "Expansion of a steel chain in summer"
+        ],
+        answer: 0,
+        explanation: "Local attraction is any external magnetic influence (iron pegs, fences, power lines, keys) that deflects the compass needle away from the true magnetic meridian."
+      },
+      {
+        subject: "Cadastral Survey",
+        question: "When chaining on sloping ground of slope angle θ, what is the slope correction (C_s) applied to an inclined measured length L?",
+        options: [
+          "C_s = L (1 - cos θ), always subtractive",
+          "C_s = L (1 - sin θ), always additive",
+          "C_s = L tan θ, always subtractive",
+          "C_s = L sec θ, always additive"
+        ],
+        answer: 0,
+        explanation: "Horizontal distance = L cos θ. Thus, slope correction C_s = L - L cos θ = L(1 - cos θ), which is always subtracted from the inclined length."
+      },
+
+      // --- SECTION C: CARTOGRAPHY (16 Questions) ---
+      {
+        subject: "Cartography",
+        question: "In the UTM (Universal Transverse Mercator) grid system, what is the Central Meridian Scale Factor (k₀) designed to minimize overall scale distortion across a 6° zone?",
+        options: ["0.9996", "1.0000", "0.9990", "1.0004"],
+        answer: 0,
+        explanation: "In UTM projection, the scale factor along the Central Meridian is set to 0.9996 so that scale is true (1.0000) along two secant lines roughly 180 km east and west of the Central Meridian."
+      },
+      {
+        subject: "Cartography",
+        question: "Mainland West Bengal (including Kolkata and Howrah around 88°E longitude) falls predominantly within which UTM Zone?",
+        options: ["UTM Zone 45N", "UTM Zone 43N", "UTM Zone 47N", "UTM Zone 42N"],
+        answer: 0,
+        explanation: "UTM Zone 45N covers longitudes from 84°E to 90°E (Central Meridian 87°E), which encompasses almost all of West Bengal."
+      },
+      {
+        subject: "Cartography",
+        question: "What is the standard False Easting assigned to the Central Meridian of every UTM zone so that all Easting coordinates remain positive?",
+        options: ["500,000 meters", "100,000 meters", "1,000,000 meters", "0 meters"],
+        answer: 0,
+        explanation: "Every UTM zone assigns a False Easting of 500,000 m to its Central Meridian so coordinates west of it remain positive."
+      },
+      {
+        subject: "Cartography",
+        question: "In the Survey of India (SOI) Open Series Map (OSM) numbering system, what is the angular extent (latitude × longitude) of a 1 : 50,000 topographic sheet?",
+        options: ["15' × 15'", "1° × 1°", "4° × 4°", "7'30\" × 7'30\""],
+        answer: 0,
+        explanation: "A 1 : 50,000 SOI sheet covers 15 minutes of latitude by 15 minutes of longitude."
+      },
+      {
+        subject: "Cartography",
+        question: "Which map projection is traditionally used by the Survey of India for topographic series sheets due to its ease of construction and minimal distortion over small quadrangles?",
+        options: ["Polyconic Projection", "Mercator Projection", "Gnomonic Projection", "Sinusoidal Projection"],
+        answer: 0,
+        explanation: "The Polyconic Projection (and modified polyconic for international sheets) was historically used by Survey of India for topographic mapping."
+      },
+      {
+        subject: "Cartography",
+        question: "In the WGS-84 global geodetic datum used by GPS receivers, what is the approximate flattening (f) of the reference ellipsoid?",
+        options: ["1 / 298.257223563", "1 / 300.8017", "1 / 294.9787", "1 / 299.1528"],
+        answer: 0,
+        explanation: "The WGS-84 ellipsoid has a semi-major axis a = 6,378,137.0 m and inverse flattening 1/f = 298.257223563 (whereas Everest 1830 had 1/f = 300.8017)."
+      },
+      {
+        subject: "Cartography",
+        question: "What does 'Index Contour' refer to on a standard topographic map?",
+        options: [
+          "Every fifth contour line drawn thicker/darker and labeled with its elevation value for easy reading",
+          "A dashed contour line indicating underwater depth",
+          "A line connecting points of equal magnetic declination",
+          "The outer neatline of the map sheet"
+        ],
+        answer: 0,
+        explanation: "Every 5th contour line is drawn bolder as an Index Contour with elevation figures printed along breaks in the line."
+      },
+      {
+        subject: "Cartography",
+        question: "When two contour lines of different elevations cross each other on a topographic map, which rare geological feature does this represent?",
+        options: ["An overhanging cliff or natural cave arch", "A saddle or col", "A uniform ridge", "A crater lake"],
+        answer: 0,
+        explanation: "Contours never cross except in the rare case of an overhanging cliff or natural bridge/cave where one elevation lies directly vertically above another."
+      },
+      {
+        subject: "Cartography",
+        question: "What is a 'Saddle' or 'Col' in contour representation?",
+        options: [
+          "A low dip or pass along a mountain ridge situated between two higher peaks",
+          "A isolated conical hill",
+          "A vertical waterfall",
+          "A coastal delta"
+        ],
+        answer: 0,
+        explanation: "A saddle (or col) is a depression between two summits along a ridge, characterized by two sets of higher contours on opposite sides and lower valleys perpendicular to them."
+      },
+      {
+        subject: "Cartography",
+        question: "What is the primary advantage of a 'Graphical Scale' (Linear Scale Bar) printed on a paper Mouza or topographic map compared to a numerical R.F.?",
+        options: [
+          "It remains accurate even if the map paper shrinks, expands with humidity, or is enlarged/reduced during photocopying",
+          "It eliminates the need for a North arrow",
+          "It automatically converts UTM coordinates to Lat/Long",
+          "It shows elevation contours in 3D"
+        ],
+        answer: 0,
+        explanation: "A graphical scale bar expands or shrinks proportionally with the paper medium or photocopy scaling, preserving true ground distance."
+      },
+      {
+        subject: "Cartography",
+        question: "Which cartographic symbol technique uses short lines drawn in the direction of steepest slope, thicker and closer together on steep slopes, to depict relief?",
+        options: ["Hachures", "Hypsometric Tints", "Isolines", "Dot Density"],
+        answer: 0,
+        explanation: "Hachures are short slope lines drawn along the direction of water flow (steepest descent); thicker/denser hachures indicate steeper terrain."
+      },
+      {
+        subject: "Cartography",
+        question: "In GIS spatial analysis, what is 'Georeferencing' of a scanned paper Mouza map?",
+        options: [
+          "Assigning real-world geographic or projected map coordinates (e.g., WGS-84 / UTM) to known ground control points (GCPs) on the raster image",
+          "Converting a PDF document into plain text",
+          "Compressing a vector shapefile into a ZIP archive",
+          "Printing a map on waterproof paper"
+        ],
+        answer: 0,
+        explanation: "Georeferencing aligns a scanned raster map to a real-world coordinate system using known Ground Control Points (such as tri-junctions or grid intersections)."
+      },
+      {
+        subject: "Cartography",
+        question: "In GIS vector data structure, what does 'Topology' ensure for cadastral polygon layers?",
+        options: [
+          "Spatial integrity rules such as no gaps (slivers) and no unintended overlaps between adjacent land plots",
+          "High-resolution satellite color balance",
+          "Automatic audio narration of plot numbers",
+          "3D cloud rendering speed"
+        ],
+        answer: 0,
+        explanation: "GIS topology enforces spatial relationships (adjacency, connectivity, containment) so adjacent cadastral plots share exact boundaries without gaps or overlaps."
+      },
+      {
+        subject: "Cartography",
+        question: "What is a 'Choropleth Map' in thematic cartography?",
+        options: [
+          "A thematic map where administrative areas (districts/blocks) are shaded or patterned in proportion to a statistical variable such as population density",
+          "A map showing lines of equal atmospheric pressure",
+          "A nautical chart showing ocean currents",
+          "A cadastral map showing individual Dag boundaries"
+        ],
+        answer: 0,
+        explanation: "A choropleth map shades enumeration units (like districts or Mouzas) according to normalized statistical values (e.g., literacy rate or crop yield per hectare)."
+      },
+      {
+        subject: "Cartography",
+        question: "Which line on a map joins places having equal Magnetic Declination at a given epoch?",
+        options: ["Isogonic line", "Agonic line", "Isoclinic line", "Isohyet"],
+        answer: 0,
+        explanation: "An Isogonic line connects points of equal magnetic declination, whereas an Agonic line connects points of zero declination."
+      },
+      {
+        subject: "Cartography",
+        question: "A rectangular plot measures 4 cm × 5 cm on a map whose Representative Fraction is 1 : 25,000. What is the actual ground area of the plot in hectares?",
+        options: ["125 hectares", "12.5 hectares", "1,250 hectares", "50 hectares"],
+        answer: 0,
+        explanation: "1 cm on map = 25,000 cm = 250 m on ground. So 4 cm = 1,000 m and 5 cm = 1,250 m. Area = 1,000 m × 1,250 m = 1,250,000 sq. m. Since 1 hectare = 10,000 sq. m., Area = 1,250,000 / 10,000 = 125 hectares."
+      }
+    ];
+
+    /*************************************************************************
+     * 3. APPLICATION STATE
+     *************************************************************************/
+    let activeQuestions = FALLBACK_QUESTIONS.slice();
+    let studentInfo = { name: "", email: "" };
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+    let markedForReview = new Array(activeQuestions.length).fill(false);
+    let paletteSubjectFilter = "ALL";
+    let remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
+    let timerInterval = null;
+    let examStartTime = null;
+    let examSubmitted = false;
+    let lastReportData = null;
+
+    /*************************************************************************
+     * 4. GOOGLE SHEET CSV PARSER & SYNC
+     *************************************************************************/
+    function parseCSV(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            currentVal += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          currentRow.push(currentVal.trim());
+          currentVal = "";
+        } else if ((ch === "\r" || ch === "\n") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          currentRow.push(currentVal.trim());
+          if (currentRow.some(function (cell) { return cell.length > 0; })) {
+            rows.push(currentRow);
+          }
+          currentRow = [];
+          currentVal = "";
+        } else {
+          currentVal += ch;
+        }
+      }
+      if (currentVal.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        if (currentRow.some(function (cell) { return cell.length > 0; })) {
+          rows.push(currentRow);
+        }
+      }
+      return rows;
+    }
+
+    function updateLoginBadges() {
+      const count = activeQuestions.length;
+      document.getElementById("portal-exam-title").textContent = EXAM_CONFIG.examTitle;
+      document.getElementById("login-qcount-badge").textContent = count + " Questions";
+      document.getElementById("login-duration-badge").textContent = EXAM_CONFIG.durationMinutes + " Minutes";
+      document.getElementById("login-marking-badge").textContent =
+        "+" + EXAM_CONFIG.POSITIVE_MARK.toFixed(2) + " / -" + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2) + " Marks";
+      document.getElementById("instruction-qcount").textContent =
+        "Total " + count + " MCQs covering Land Law & Land Records, Cadastral Survey & Cartography.";
+      document.getElementById("instruction-duration").textContent =
+        "Duration is strictly " + EXAM_CONFIG.durationMinutes + " minutes. Exam auto-submits when time runs out.";
+    }
+
+    async function fetchFirstAvailableSheetCSV() {
+      for (let i = 0; i < GOOGLE_SHEET_CSV_URLS.length; i++) {
+        const baseUrl = GOOGLE_SHEET_CSV_URLS[i];
+        if (!baseUrl) continue;
+        try {
+          const separator = baseUrl.indexOf("?") !== -1 ? "&" : "?";
+          const fetchUrl = baseUrl + separator + "t=" + Date.now();
+          const response = await fetch(fetchUrl, { cache: "no-store" });
+          if (!response.ok) continue;
+
+          const text = await response.text();
+          if (!text || text.trim().indexOf("<!DOCTYPE") === 0 || text.trim().indexOf("<html") === 0) {
+            continue;
+          }
+          return text;
+        } catch (e) {
+          // Try next endpoint
+        }
+      }
+      throw new Error("Google Sheet CSV endpoints unavailable");
+    }
+
+    async function syncFromGoogleSheet() {
+      const badge = document.getElementById("sheet-sync-badge");
+      try {
+        const csvText = await fetchFirstAvailableSheetCSV();
+        const rows = parseCSV(csvText);
+        if (rows.length < 2) throw new Error("Empty sheet");
+
+        const headers = rows[0].map(function (h) { return h.toLowerCase().replace(/\s+/g, ""); });
+        const idxSubject = headers.indexOf("subject");
+        const idxQuestion = headers.indexOf("question");
+        const idxA = headers.indexOf("optiona");
+        const idxB = headers.indexOf("optionb");
+        const idxC = headers.indexOf("optionc");
+        const idxD = headers.indexOf("optiond");
+        const idxCorrect = headers.indexOf("correctoption");
+        const idxExp = headers.indexOf("explanation");
+        const idxPass = headers.indexOf("password");
+        const idxDur = headers.indexOf("duration");
+        const idxTitle = headers.indexOf("testtitle");
+
+        if (idxQuestion === -1 || idxA === -1 || idxCorrect === -1) {
+          throw new Error("Missing required headers");
+        }
+
+        const parsedQuestions = [];
+        const letterMap = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+
+        for (let r = 1; r < rows.length; r++) {
+          const row = rows[r];
+          if (r === 1) {
+            if (idxPass !== -1 && row[idxPass]) {
+              EXAM_CONFIG.accessPassword = row[idxPass].trim();
+            }
+            if (idxDur !== -1 && row[idxDur] && !isNaN(parseInt(row[idxDur], 10))) {
+              EXAM_CONFIG.durationMinutes = parseInt(row[idxDur], 10);
+            }
+            if (idxTitle !== -1 && row[idxTitle]) {
+              EXAM_CONFIG.examTitle = row[idxTitle].trim();
+            }
+          }
+
+          const qText = row[idxQuestion] || "";
+          const optA = row[idxA] || "";
+          const optB = row[idxB] || "";
+          const optC = row[idxC] || "";
+          const optD = row[idxD] || "";
+          const rawAns = (row[idxCorrect] || "").trim().toUpperCase();
+
+          if (qText && optA && optB && letterMap.hasOwnProperty(rawAns)) {
+            parsedQuestions.push({
+              subject: (idxSubject !== -1 && row[idxSubject]) ? row[idxSubject].trim() : "General",
+              question: qText,
+              options: [optA, optB, optC, optD],
+              answer: letterMap[rawAns],
+              explanation: (idxExp !== -1 && row[idxExp]) ? row[idxExp] : "Refer to JELET Academy notes by Sandip Sir."
+            });
+          }
+        }
+
+        if (parsedQuestions.length > 0) {
+          activeQuestions = parsedQuestions;
+          userAnswers = new Array(activeQuestions.length).fill(null);
+          markedForReview = new Array(activeQuestions.length).fill(false);
+          remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
+          updateLoginBadges();
+
+          badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold";
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Synced with Google Sheet (' + activeQuestions.length + ' Qs)';
+        }
+      } catch (err) {
+        updateLoginBadges();
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold";
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Standard Bank Active (' + activeQuestions.length + ' Qs)';
+      }
+    }
+
+    /*************************************************************************
+     * 5. LOGIN, PASSWORD TOGGLE & EXAM START HANDLER
+     *************************************************************************/
+    function showLoginError(msg) {
+      const box = document.getElementById("login-error");
+      const textEl = document.getElementById("login-error-text");
+      if (textEl) textEl.textContent = msg;
+      if (box) box.classList.remove("hidden");
+    }
+
+    function hideLoginError() {
+      const box = document.getElementById("login-error");
+      if (box) box.classList.add("hidden");
+    }
+
+    function handleExamStart(e) {
+      if (e && typeof e.preventDefault === "function") {
+        e.preventDefault();
+      }
+      hideLoginError();
+
+      const nameVal = (document.getElementById("student-name").value || "").trim();
+      const emailVal = (document.getElementById("student-email").value || "").trim();
+      const passVal = (document.getElementById("exam-password").value || "").trim();
+
+      if (!nameVal) {
+        showLoginError("Please enter your full name.");
+        document.getElementById("student-name").focus();
+        return;
+      }
+      if (!emailVal || emailVal.indexOf("@") === -1) {
+        showLoginError("Please enter a valid email address.");
+        document.getElementById("student-email").focus();
+        return;
+      }
+      if (passVal !== EXAM_CONFIG.accessPassword) {
+        showLoginError("Incorrect Exam Password. Please enter the exact password shared by Sandip Sir (e.g., JELET50).");
+        document.getElementById("exam-password").focus();
+        return;
+      }
+
+      studentInfo = { name: nameVal, email: emailVal };
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      markedForReview = new Array(activeQuestions.length).fill(false);
+      currentQuestionIndex = 0;
+      remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
+      examSubmitted = false;
+      examStartTime = Date.now();
+
+      document.getElementById("header-student-name").textContent = "Candidate: " + studentInfo.name;
+      document.getElementById("q-total-count").textContent = activeQuestions.length;
+      document.getElementById("q-marks-label").textContent =
+        "Marks: +" + EXAM_CONFIG.POSITIVE_MARK.toFixed(2) + " | Negative: -" + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2);
+
+      document.getElementById("login-screen").classList.add("hidden");
+      const examScreen = document.getElementById("exam-screen");
+      examScreen.classList.remove("hidden");
+      examScreen.classList.add("flex");
+
+      renderQuestion(0);
+      renderPalette();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /*************************************************************************
+     * 6. TIMER, QUESTION NAVIGATION & PALETTE RENDERING
+     *************************************************************************/
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const display = document.getElementById("timer-display");
+      const timerBox = document.getElementById("timer-box");
+      display.textContent = formatTime(remainingSeconds);
+
+      timerInterval = setInterval(function () {
+        if (examSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          display.textContent = "00:00";
+          clearInterval(timerInterval);
+          submitExam(true);
+          return;
+        }
+        display.textContent = formatTime(remainingSeconds);
+        if (remainingSeconds <= 300) {
+          timerBox.classList.remove("text-emerald-400");
+          timerBox.classList.add("text-rose-400", "border-rose-500/50", "timer-urgent");
+        }
+      }, 1000);
+    }
+
+    function renderQuestion(index) {
+      currentQuestionIndex = index;
+      const q = activeQuestions[index];
+      const optionLabels = ["A", "B", "C", "D"];
+
+      document.getElementById("q-number").textContent = index + 1;
+      document.getElementById("q-subject-badge").textContent = q.subject;
+      document.getElementById("q-text").textContent = q.question;
+
+      const reviewTag = document.getElementById("q-review-tag");
+      if (markedForReview[index]) {
+        reviewTag.classList.remove("hidden");
+      } else {
+        reviewTag.classList.add("hidden");
+      }
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      q.options.forEach(function (optText, optIdx) {
+        const isSelected = userAnswers[index] === optIdx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "w-full text-left p-4 rounded-xl border-2 border-blue-600 bg-blue-50/80 flex items-start gap-3.5 transition shadow-sm"
+          : "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-slate-50 flex items-start gap-3.5 transition";
+
+        btn.innerHTML =
+          '<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ' +
+          (isSelected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700 border border-slate-300") +
+          '">' +
+          optionLabels[optIdx] +
+          "</span>" +
+          '<span class="text-sm sm:text-base font-medium ' +
+          (isSelected ? "text-blue-950 font-semibold" : "text-slate-800") +
+          ' pt-0.5">' +
+          escapeHtml(optText) +
+          "</span>";
+
+        btn.addEventListener("click", function () {
+          userAnswers[index] = optIdx;
+          renderQuestion(index);
+          renderPalette();
+        });
+
+        container.appendChild(btn);
+      });
+
+      document.getElementById("prev-btn").disabled = index === 0;
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.textContent = index === activeQuestions.length - 1 ? "Save Response" : "Save & Next →";
+
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = "";
+
+      let answeredCount = 0;
+      let reviewCount = 0;
+
+      for (let i = 0; i < activeQuestions.length; i++) {
+        if (userAnswers[i] !== null) answeredCount++;
+        if (markedForReview[i]) reviewCount++;
+      }
+
+      document.getElementById("count-answered").textContent = answeredCount;
+      document.getElementById("count-review").textContent = reviewCount;
+      document.getElementById("count-unanswered").textContent = activeQuestions.length - answeredCount;
+
+      activeQuestions.forEach(function (q, i) {
+        if (paletteSubjectFilter !== "ALL" && q.subject !== paletteSubjectFilter) {
+          return;
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i + 1;
+
+        const isCurrent = i === currentQuestionIndex;
+        const isAnswered = userAnswers[i] !== null;
+        const isReview = markedForReview[i];
+
+        let colorClasses = "bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200";
+        if (isReview && isAnswered) {
+          colorClasses = "bg-purple-600 text-white border border-purple-700 ring-2 ring-emerald-400";
+        } else if (isReview) {
+          colorClasses = "bg-purple-600 text-white border border-purple-700";
+        } else if (isAnswered) {
+          colorClasses = "bg-emerald-600 text-white border border-emerald-700";
+        }
+
+        const activeRing = isCurrent ? " ring-2 ring-offset-2 ring-blue-600 font-extrabold" : " font-semibold";
+        btn.className = "h-9 rounded-lg text-xs flex items-center justify-center transition " + colorClasses + activeRing;
+
+        btn.addEventListener("click", function () {
+          renderQuestion(i);
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    /*************************************************************************
+     * 7. SUBMISSION, SCORING & RESULT DASHBOARD
+     *************************************************************************/
+    function openSubmitModal() {
+      let answeredCount = 0;
+      for (let i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] !== null) answeredCount++;
+      }
+      document.getElementById("modal-total-count").textContent = activeQuestions.length;
+      document.getElementById("modal-answered-count").textContent = answeredCount;
+      document.getElementById("modal-unanswered-count").textContent = activeQuestions.length - answeredCount;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeSubmitModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    function submitExam(autoSubmitted) {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      closeSubmitModal();
+      if (timerInterval) clearInterval(timerInterval);
+
+      const elapsedSec = Math.min(
+        EXAM_CONFIG.durationMinutes * 60,
+        Math.max(1, Math.round((Date.now() - examStartTime) / 1000))
+      );
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+      const timeTakenStr = String(mins).padStart(2, "0") + "m " + String(secs).padStart(2, "0") + "s";
+
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+      const subjectStats = {};
+      const details = [];
+
+      activeQuestions.forEach(function (q, i) {
+        if (!subjectStats[q.subject]) {
+          subjectStats[q.subject] = { total: 0, correct: 0, wrong: 0, unattempted: 0, score: 0 };
+        }
+        subjectStats[q.subject].total++;
+
+        const chosen = userAnswers[i];
+        let status = "unattempted";
+
+        if (chosen === null) {
+          unattempted++;
+          subjectStats[q.subject].unattempted++;
+        } else if (chosen === q.answer) {
+          correct++;
+          status = "correct";
+          subjectStats[q.subject].correct++;
+          subjectStats[q.subject].score += EXAM_CONFIG.POSITIVE_MARK;
+        } else {
+          wrong++;
+          status = "wrong";
+          subjectStats[q.subject].wrong++;
+          subjectStats[q.subject].score -= EXAM_CONFIG.NEGATIVE_MARK;
+        }
+
+        details.push({
+          qNum: i + 1,
+          subject: q.subject,
+          question: q.question,
+          options: q.options,
+          answer: q.answer,
+          chosen: chosen,
+          status: status,
+          explanation: q.explanation
+        });
+      });
+
+      const positiveMarks = correct * EXAM_CONFIG.POSITIVE_MARK;
+      const negativeMarks = wrong * EXAM_CONFIG.NEGATIVE_MARK;
+      const netScore = positiveMarks - negativeMarks;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+
+      lastReportData = {
+        student: studentInfo,
+        submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + (autoSubmitted ? " (Auto-Submitted)" : ""),
+        timeTaken: timeTakenStr,
+        total: activeQuestions.length,
+        correct: correct,
+        wrong: wrong,
+        unattempted: unattempted,
+        positiveMarks: positiveMarks,
+        negativeMarks: negativeMarks,
+        score: netScore,
+        accuracy: accuracy,
+        details: details
+      };
+
+      document.getElementById("res-exam-heading").textContent = EXAM_CONFIG.examTitle + " — Report";
+      document.getElementById("res-candidate-meta").textContent =
+        "Candidate: " + studentInfo.name + " (" + studentInfo.email + ") • Submitted: " + lastReportData.submittedAt;
+      document.getElementById("res-total-score").textContent = netScore.toFixed(2) + " / " + activeQuestions.length;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unattempted").textContent = unattempted;
+      document.getElementById("res-positive-marks").textContent = "+" + positiveMarks.toFixed(2);
+      document.getElementById("res-negative-marks").textContent = "-" + negativeMarks.toFixed(2);
+      document.getElementById("res-accuracy").textContent = accuracy + "%";
+      document.getElementById("res-time-taken").textContent = timeTakenStr;
+      document.getElementById("filter-all-btn").textContent = "All (" + activeQuestions.length + ")";
+
+      const breakdownContainer = document.getElementById("subject-breakdown");
+      breakdownContainer.innerHTML = "";
+      Object.keys(subjectStats).forEach(function (subj) {
+        const st = subjectStats[subj];
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-xl bg-slate-50 border border-slate-200";
+        card.innerHTML =
+          '<div class="flex items-center justify-between mb-2">' +
+          '<h3 class="font-bold text-sm text-slate-900">' + escapeHtml(subj) + "</h3>" +
+          '<span class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-extrabold">' +
+          st.score.toFixed(2) + " / " + st.total +
+          "</span>" +
+          "</div>" +
+          '<div class="flex items-center justify-between text-xs text-slate-600">' +
+          '<span class="text-emerald-700 font-semibold">Correct: ' + st.correct + "</span>" +
+          '<span class="text-rose-700 font-semibold">Wrong: ' + st.wrong + "</span>" +
+          '<span class="text-amber-700 font-semibold">Left: ' + st.unattempted + "</span>" +
+          "</div>";
+        breakdownContainer.appendChild(card);
+      });
+
+      renderReviewList("all");
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("flex");
+      const resScreen = document.getElementById("result-screen");
+      resScreen.classList.remove("hidden");
+      resScreen.classList.add("flex");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList(filter) {
+      if (!lastReportData) return;
+      const list = document.getElementById("review-list");
+      list.innerHTML = "";
+      const optionLabels = ["A", "B", "C", "D"];
+
+      lastReportData.details.forEach(function (item) {
+        if (filter !== "all" && item.status !== filter) return;
+
+        const badgeHtml =
+          item.status === "correct"
+            ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Correct (+1.00)</span>'
+            : item.status === "wrong"
+            ? '<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Incorrect (-' + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2) + ")</span>"
+            : '<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Unattempted (0.00)</span>';
+
+        const optsHtml = item.options.map(function (opt, idx) {
+          const isCorrect = idx === item.answer;
+          const isChosen = idx === item.chosen;
+          let rowClass = "p-3 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm flex items-center justify-between gap-2";
+          let tag = "";
+
+          if (isCorrect) {
+            rowClass = "p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold text-sm flex items-center justify-between gap-2";
+            tag = '<span class="text-xs font-bold text-emerald-700 shrink-0">Correct Answer</span>';
+          } else if (isChosen && !isCorrect) {
+            rowClass = "p-3 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-950 font-semibold text-sm flex items-center justify-between gap-2";
+            tag = '<span class="text-xs font-bold text-rose-700 shrink-0">Your Choice</span>';
+          }
+
+          return (
+            '<div class="' + rowClass + '">' +
+            "<span><strong>" + optionLabels[idx] + ".</strong> " + escapeHtml(opt) + "</span>" +
+            tag +
+            "</div>"
+          );
+        }).join("");
+
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3";
+        card.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2">' +
+          '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Q' + item.qNum + "</span>" +
+          '<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">' + escapeHtml(item.subject) + "</span>" +
+          "</div>" +
+          badgeHtml +
+          "</div>" +
+          '<p class="text-base font-semibold text-slate-900">' + escapeHtml(item.question) + "</p>" +
+          '<div class="space-y-2">' + optsHtml + "</div>" +
+          '<div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-blue-600 text-xs sm:text-sm text-slate-700">' +
+          "<strong>Explanation:</strong> " + escapeHtml(item.explanation) +
+          "</div>";
+
+        list.appendChild(card);
+      });
+    }
+
+    /*************************************************************************
+     * 8. DOWNLOADABLE HTML ANSWER SHEET GENERATOR
+     *************************************************************************/
+    function downloadAnswerSheet() {
+      if (!lastReportData) return;
+
+      const d = lastReportData;
+      const optionLabels = ["A", "B", "C", "D"];
+
+      const rowsHtml = d.details.map(function (item) {
+        const statusColor = item.status === "correct"
+          ? "#15803d"
+          : item.status === "wrong"
+          ? "#b91c1c"
+          : "#b45309";
+        const statusLabel = item.status === "correct"
+          ? "CORRECT (+1.00)"
+          : item.status === "wrong"
+          ? "WRONG (-" + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2) + ")"
+          : "UNATTEMPTED (0.00)";
+
+        const optsList = item.options.map(function (opt, idx) {
+          const isCorrect = idx === item.answer;
+          const isChosen = idx === item.chosen;
+          let badge = "";
+          let style = "padding:6px 10px;border-radius:6px;margin:4px 0;border:1px solid #e2e8f0;font-size:13px;";
+          if (isCorrect) {
+            style = "padding:6px 10px;border-radius:6px;margin:4px 0;border:1px solid #86efac;background:#f0fdf4;font-weight:bold;color:#14532d;font-size:13px;";
+            badge = " [CORRECT ANSWER]";
+          } else if (isChosen && !isCorrect) {
+            style = "padding:6px 10px;border-radius:6px;margin:4px 0;border:1px solid #fecdd3;background:#fff1f2;color:#881337;font-size:13px;";
+            badge = " [YOUR CHOICE]";
+          }
+          return '<div style="' + style + '"><strong>' + optionLabels[idx] + ".</strong> " + escapeHtml(opt) + badge + "</div>";
+        }).join("");
+
+        return (
+          '<div style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin-bottom:14px;background:#ffffff;page-break-inside:avoid;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;">' +
+          '<span style="font-weight:bold;color:#0f172a;">Q' + item.qNum + ". [" + escapeHtml(item.subject) + "]</span>" +
+          '<span style="font-weight:bold;color:' + statusColor + ';">' + statusLabel + "</span>" +
+          "</div>" +
+          '<p style="margin:0 0 10px 0;font-size:14px;font-weight:600;color:#0f172a;">' + escapeHtml(item.question) + "</p>" +
+          optsList +
+          '<div style="margin-top:8px;padding:8px 10px;background:#f8fafc;border-left:3px solid #2563eb;font-size:12px;color:#334155;">' +
+          "<strong>Explanation:</strong> " + escapeHtml(item.explanation) +
+          "</div>" +
+          "</div>"
+        );
+      }).join("");
+
+      const htmlDoc =
+        "<!DOCTYPE html>" +
+        '<html lang="en">' +
+        "<head>" +
+        '<meta charset="UTF-8" />' +
+        "<title>" + escapeHtml(EXAM_CONFIG.examTitle) + " - " + escapeHtml(d.student.name) + "</title>" +
+        "<style>" +
+        "body { font-family: Arial, Helvetica, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }" +
+        ".container { max-width: 850px; margin: 0 auto; }" +
+        ".header { background: #0f172a; color: #fff; padding: 20px 24px; border-radius: 12px; border-bottom: 4px solid #f59e0b; }" +
+        ".summary { display: table; width: 100%; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; margin: 16px 0; border-collapse: collapse; }" +
+        ".summary td { padding: 12px; text-align: center; border-right: 1px solid #e2e8f0; }" +
+        "@media print { body { background: #fff; padding: 0; } }" +
+        "</style>" +
+        "</head>" +
+        "<body>" +
+        '<div class="container">' +
+        '<div class="header">' +
+        '<div style="font-size:12px;color:#fbbf24;font-weight:bold;text-transform:uppercase;">' + escapeHtml(EXAM_CONFIG.academyName) + "</div>" +
+        '<h1 style="margin:6px 0;font-size:22px;">' + escapeHtml(EXAM_CONFIG.examTitle) + " — Answer Sheet &amp; Scorecard</h1>" +
+        '<div style="font-size:13px;color:#cbd5e1;">' +
+        "Candidate: <strong>" + escapeHtml(d.student.name) + "</strong> | Email: <strong>" + escapeHtml(d.student.email) + "</strong><br/>" +
+        "Submitted On: " + escapeHtml(d.submittedAt) + " | Time Taken: " + escapeHtml(d.timeTaken) +
+        "</div>" +
+        "</div>" +
+        '<table class="summary">' +
+        "<tr>" +
+        '<td><div style="font-size:11px;color:#64748b;">NET SCORE</div><div style="font-size:18px;font-weight:bold;color:#1d4ed8;">' + d.score.toFixed(2) + " / " + d.total + "</div></td>" +
+        '<td><div style="font-size:11px;color:#64748b;">CORRECT</div><div style="font-size:18px;font-weight:bold;color:#15803d;">' + d.correct + "</div></td>" +
+        '<td><div style="font-size:11px;color:#64748b;">WRONG</div><div style="font-size:18px;font-weight:bold;color:#b91c1c;">' + d.wrong + "</div></td>" +
+        '<td><div style="font-size:11px;color:#64748b;">POSITIVE / NEGATIVE</div><div style="font-size:16px;font-weight:bold;color:#0f172a;">+' + d.positiveMarks.toFixed(2) + " / -" + d.negativeMarks.toFixed(2) + "</div></td>" +
+        '<td><div style="font-size:11px;color:#64748b;">ACCURACY</div><div style="font-size:18px;font-weight:bold;color:#4338ca;">' + d.accuracy + "%</div></td>" +
+        "</tr>" +
+        "</table>" +
+        rowsHtml +
+        "</div>" +
+        "</body>" +
+        "</html>";
+
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = d.student.name.replace(/[^a-zA-Z0-9_-]/g, "_");
+      a.href = url;
+      a.download = "JELET_Academy_Result_" + safeName + ".html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /*************************************************************************
+     * 9. INITIALIZATION & EVENT LISTENERS
+     *************************************************************************/
+    function initPortal() {
+      const loginForm = document.getElementById("login-form");
+      if (loginForm) {
+        loginForm.addEventListener("submit", handleExamStart);
+      }
+
+      const startBtn = document.getElementById("start-exam-btn");
+      if (startBtn) {
+        startBtn.addEventListener("click", handleExamStart);
+      }
+
+      const togglePassBtn = document.getElementById("toggle-password");
+      if (togglePassBtn) {
+        togglePassBtn.addEventListener("click", function () {
+          const passInput = document.getElementById("exam-password");
+          passInput.type = passInput.type === "password" ? "text" : "password";
+        });
+      }
+
+      document.getElementById("clear-response-btn").addEventListener("click", function () {
+        userAnswers[currentQuestionIndex] = null;
+        markedForReview[currentQuestionIndex] = false;
+        renderQuestion(currentQuestionIndex);
+        renderPalette();
+      });
+
+      document.getElementById("mark-review-btn").addEventListener("click", function () {
+        markedForReview[currentQuestionIndex] = !markedForReview[currentQuestionIndex];
+        if (currentQuestionIndex < activeQuestions.length - 1) {
+          renderQuestion(currentQuestionIndex + 1);
+        } else {
+          renderQuestion(currentQuestionIndex);
+        }
+        renderPalette();
+      });
+
+      document.getElementById("prev-btn").addEventListener("click", function () {
+        if (currentQuestionIndex > 0) {
+          renderQuestion(currentQuestionIndex - 1);
+        }
+      });
+
+      document.getElementById("next-btn").addEventListener("click", function () {
+        if (currentQuestionIndex < activeQuestions.length - 1) {
+          renderQuestion(currentQuestionIndex + 1);
+        }
+      });
+
+      document.querySelectorAll(".subj-tab-btn").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          paletteSubjectFilter = tab.getAttribute("data-subj");
+          document.querySelectorAll(".subj-tab-btn").forEach(function (t) {
+            t.className = "subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition";
+          });
+          tab.className = "subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold transition";
+          renderPalette();
+        });
+      });
+
+      document.getElementById("open-submit-modal-btn").addEventListener("click", openSubmitModal);
+      document.getElementById("sidebar-submit-btn").addEventListener("click", openSubmitModal);
+      document.getElementById("cancel-submit-btn").addEventListener("click", closeSubmitModal);
+      document.getElementById("confirm-submit-btn").addEventListener("click", function () {
+        submitExam(false);
+      });
+
+      document.getElementById("download-sheet-btn").addEventListener("click", downloadAnswerSheet);
+
+      document.querySelectorAll(".review-filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const filter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".review-filter-btn").forEach(function (b) {
+            b.className = "review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300";
+          });
+          btn.className = "review-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white";
+          renderReviewList(filter);
+        });
+      });
+
+      syncFromGoogleSheet();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPortal);
+    } else {
+      initPortal();
+    }
+  </script>
+</body>
+</html>
