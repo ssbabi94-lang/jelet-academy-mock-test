@@ -1,0 +1,1573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JELET Academy — Compass & Contour Mock Test 02 (50 Marks)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans Bengali -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #e2e8f0;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #64748b;
+    }
+    @keyframes pulse-urgent {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    .timer-urgent {
+      animation: pulse-urgent 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: LOGIN / ENTRY SCREEN                                          -->
+  <!-- ===================================================================== -->
+  <div id="login-screen" class="flex-grow flex items-center justify-center p-4 sm:p-6 bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950">
+    <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden border border-slate-200">
+      <!-- Header Banner -->
+      <div class="bg-slate-900 px-6 py-7 text-center border-b-4 border-amber-500">
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wider uppercase">
+            JELET Academy • Prepared by Sandip Sir
+          </span>
+          <span id="sheet-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            50 Questions Ready
+          </span>
+        </div>
+        <h1 id="portal-exam-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+          Compass &amp; Contour Mock Test - 02
+        </h1>
+        <p class="mt-1.5 text-xs sm:text-sm text-slate-300 font-medium">
+          35 New Compass Survey MCQs + 15 New Contouring MCQs
+        </p>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-200">
+          <span id="login-qcount-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">50 Questions (50 Marks)</span>
+          <span id="login-duration-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">50 Minutes</span>
+          <span id="login-marking-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">+1.00 / -0.25 Marks</span>
+        </div>
+      </div>
+
+      <!-- Entry Form -->
+      <form id="login-form" class="p-6 sm:p-8 space-y-5" novalidate>
+        <!-- Error Alert Box -->
+        <div id="login-error" class="hidden rounded-xl bg-rose-50 border border-rose-200 p-3.5 text-sm text-rose-700 flex items-start gap-2.5">
+          <svg class="w-5 h-5 text-rose-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          <span id="login-error-text">Please fill in all fields accurately.</span>
+        </div>
+
+        <div>
+          <label for="student-name" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Student Full Name <span class="text-rose-500">*</span>
+          </label>
+          <input
+            type="text"
+            id="student-name"
+            required
+            placeholder="e.g. Subhajit Mondal"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+          />
+        </div>
+
+        <div>
+          <label for="student-email" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Student Email Address <span class="text-rose-500">*</span>
+          </label>
+          <input
+            type="email"
+            id="student-email"
+            required
+            placeholder="e.g. subhajit@example.com"
+            class="w-full px-4 py-3 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+          />
+        </div>
+
+        <div>
+          <label for="exam-password" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Exam Access Password <span class="text-rose-500">*</span>
+          </label>
+          <div class="relative">
+            <input
+              type="password"
+              id="exam-password"
+              required
+              placeholder="Enter password shared by Sandip Sir"
+              class="w-full px-4 py-3 pr-12 rounded-xl border border-slate-300 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600 transition"
+            />
+            <button
+              type="button"
+              id="toggle-password"
+              aria-label="Toggle password visibility"
+              class="absolute inset-y-0 right-0 px-3.5 flex items-center text-slate-500 hover:text-slate-800 focus:outline-none"
+            >
+              <svg id="eye-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1">
+          <p class="font-semibold text-slate-800">Exam Instructions:</p>
+          <ul class="list-disc list-inside space-y-1">
+            <li id="instruction-qcount">Total 50 MCQs: 35 Compass Survey (from PDF PYQs) + 15 Contouring.</li>
+            <li>Marking Scheme: <strong>+1.00</strong> for each correct answer, <strong>-0.25</strong> negative mark for each wrong answer, and <strong>0.00</strong> for unattempted.</li>
+            <li id="instruction-duration">Duration is strictly 50 minutes. Exam auto-submits when time runs out.</li>
+            <li>Use <strong>Mark for Review</strong> to flag tricky questions or <strong>Clear Response</strong> to avoid negative marking.</li>
+          </ul>
+        </div>
+
+        <button
+          type="submit"
+          id="start-exam-btn"
+          class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base shadow-lg shadow-blue-600/25 transition transform active:scale-[0.99] flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Start Exam</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: EXAM INTERFACE                                                -->
+  <!-- ===================================================================== -->
+  <div id="exam-screen" class="hidden flex-col min-h-screen">
+    <!-- Sticky Top Header -->
+    <header class="sticky top-0 z-30 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+        <!-- Brand & Student Info -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-extrabold flex items-center justify-center text-lg shadow">
+            JA
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-sm sm:text-base text-white">JELET Academy</span>
+              <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-semibold rounded-md bg-blue-600/30 text-blue-300 border border-blue-500/30">
+                Compass &amp; Contour 02 (50 Marks)
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 truncate max-w-[180px] sm:max-w-xs" id="header-student-name">
+              Candidate: Student
+            </p>
+          </div>
+        </div>
+
+        <!-- Timer & Submit Button -->
+        <div class="flex items-center gap-2.5 sm:gap-4">
+          <div id="timer-box" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 font-mono text-base sm:text-lg font-bold text-emerald-400">
+            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span id="timer-display">50:00</span>
+          </div>
+
+          <button
+            type="button"
+            id="open-submit-modal-btn"
+            class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm shadow transition"
+          >
+            Submit Exam
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Exam Workspace -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left / Center: Active Question Card (8 cols on lg) -->
+      <div class="lg:col-span-8 space-y-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-8">
+          <!-- Question Meta Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
+            <div class="flex items-center gap-2.5">
+              <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-bold">
+                Question <span id="q-number">1</span> of <span id="q-total-count">50</span>
+              </span>
+              <span id="q-subject-badge" class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
+                Compass Survey
+              </span>
+              <span id="q-review-tag" class="hidden px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold">
+                Marked for Review
+              </span>
+            </div>
+            <span id="q-marks-label" class="text-xs font-semibold text-slate-500">
+              Marks: +1.00 | Negative: -0.25
+            </span>
+          </div>
+
+          <!-- Question Text -->
+          <h2 id="q-text" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6">
+            Loading question...
+          </h2>
+
+          <!-- Options List -->
+          <div id="options-container" class="space-y-3">
+            <!-- Dynamically populated radio option cards -->
+          </div>
+
+          <!-- Question Action Controls -->
+          <div class="mt-8 pt-5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                id="clear-response-btn"
+                class="px-3.5 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition"
+              >
+                Clear Response
+              </button>
+              <button
+                type="button"
+                id="mark-review-btn"
+                class="px-3.5 py-2.5 rounded-xl border border-purple-300 bg-purple-50 text-purple-700 hover:bg-purple-100 text-xs sm:text-sm font-semibold transition"
+              >
+                Mark for Review &amp; Next
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2 ml-auto">
+              <button
+                type="button"
+                id="prev-btn"
+                class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold text-xs sm:text-sm disabled:opacity-40 disabled:cursor-not-allowed transition"
+              >
+                &larr; Previous
+              </button>
+              <button
+                type="button"
+                id="next-btn"
+                class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition"
+              >
+                Save &amp; Next &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Sidebar: Question Palette & Summary (4 cols on lg) -->
+      <aside class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sticky top-20">
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base">Question Palette</h3>
+          <span class="text-xs font-semibold text-slate-500">Jump to Q#</span>
+        </div>
+
+        <!-- Subject Filter Tabs -->
+        <div id="palette-subject-tabs" class="flex flex-wrap gap-1.5 mb-3">
+          <button type="button" data-subj="ALL" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold transition">All (50)</button>
+          <button type="button" data-subj="Compass Survey" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">Compass (35)</button>
+          <button type="button" data-subj="Contouring" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">Contour (15)</button>
+        </div>
+
+        <!-- Status Legend -->
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-emerald-600 inline-block shrink-0"></span>
+            <span class="text-slate-700 font-medium">Ans (<span id="count-answered">0</span>)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-purple-600 inline-block shrink-0"></span>
+            <span class="text-slate-700 font-medium">Review (<span id="count-review">0</span>)</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3 h-3 rounded bg-slate-200 border border-slate-300 inline-block shrink-0"></span>
+            <span class="text-slate-700 font-medium">Left (<span id="count-unanswered">50</span>)</span>
+          </div>
+        </div>
+
+        <!-- 1 to 50 Grid -->
+        <div id="palette-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-2 max-h-64 overflow-y-auto pr-1">
+          <!-- Dynamically populated buttons -->
+        </div>
+
+        <button
+          type="button"
+          id="sidebar-submit-btn"
+          class="mt-6 w-full py-3 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow transition"
+        >
+          Finish &amp; Submit Test
+        </button>
+      </aside>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CONFIRMATION MODAL                                                    -->
+  <!-- ===================================================================== -->
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+      <h3 class="text-xl font-bold text-slate-900">Submit Examination?</h3>
+      <p class="mt-2 text-sm text-slate-600">
+        Are you sure you want to submit your test? Once submitted, you cannot change your answers.
+      </p>
+      <div class="mt-4 bg-slate-50 rounded-xl p-4 border border-slate-200 grid grid-cols-3 text-center gap-2">
+        <div>
+          <p class="text-xs text-slate-500">Total</p>
+          <p id="modal-total-count" class="text-lg font-bold text-slate-900">50</p>
+        </div>
+        <div>
+          <p class="text-xs text-emerald-600 font-medium">Answered</p>
+          <p id="modal-answered-count" class="text-lg font-bold text-emerald-600">0</p>
+        </div>
+        <div>
+          <p class="text-xs text-amber-600 font-medium">Unanswered</p>
+          <p id="modal-unanswered-count" class="text-lg font-bold text-amber-600">50</p>
+        </div>
+      </div>
+      <div class="mt-6 flex items-center justify-end gap-3">
+        <button
+          type="button"
+          id="cancel-submit-btn"
+          class="px-4 py-2.5 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-100 font-semibold text-sm transition"
+        >
+          Resume Exam
+        </button>
+        <button
+          type="button"
+          id="confirm-submit-btn"
+          class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition"
+        >
+          Yes, Submit Now
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 3: RESULT, SCORECARD & DOWNLOADABLE ANSWER SHEET                 -->
+  <!-- ===================================================================== -->
+  <div id="result-screen" class="hidden flex-col min-h-screen bg-slate-100">
+    <!-- Top Banner -->
+    <div class="bg-slate-900 text-white py-8 px-4 sm:px-6 border-b-4 border-amber-500">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">JELET Academy • Prepared by Sandip Sir</span>
+          <h1 id="res-exam-heading" class="text-2xl sm:text-3xl font-extrabold mt-1">Exam Performance Report</h1>
+          <p id="res-candidate-meta" class="text-sm text-slate-300 mt-1">
+            Candidate Details
+          </p>
+        </div>
+        <button
+          type="button"
+          id="download-sheet-btn"
+          class="inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm sm:text-base shadow-lg transition transform active:scale-[0.99]"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+          </svg>
+          <span>Download Answer Sheet</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Scorecard Summary -->
+    <div class="max-w-5xl w-full mx-auto px-4 sm:px-6 -mt-6">
+      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-center">
+        <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 col-span-2 sm:col-span-1">
+          <p class="text-xs font-bold text-blue-700 uppercase">Net Score</p>
+          <p id="res-total-score" class="text-xl font-extrabold text-blue-900 mt-1">0.00 / 50</p>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+          <p class="text-xs font-semibold text-emerald-700 uppercase">Correct</p>
+          <p id="res-correct" class="text-xl font-extrabold text-emerald-700 mt-1">0</p>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+          <p class="text-xs font-semibold text-rose-700 uppercase">Incorrect</p>
+          <p id="res-wrong" class="text-xl font-extrabold text-rose-700 mt-1">0</p>
+        </div>
+        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+          <p class="text-xs font-semibold text-amber-700 uppercase">Unattempted</p>
+          <p id="res-unattempted" class="text-xl font-extrabold text-amber-700 mt-1">0</p>
+        </div>
+        <div class="p-3 rounded-xl bg-emerald-50/60 border border-emerald-200">
+          <p class="text-xs font-semibold text-emerald-800 uppercase">Positive (+1)</p>
+          <p id="res-positive-marks" class="text-lg font-extrabold text-emerald-800 mt-1">+0.00</p>
+        </div>
+        <div class="p-3 rounded-xl bg-rose-50/60 border border-rose-200">
+          <p class="text-xs font-semibold text-rose-800 uppercase">Negative (-0.25)</p>
+          <p id="res-negative-marks" class="text-lg font-extrabold text-rose-800 mt-1">-0.00</p>
+        </div>
+        <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200">
+          <p class="text-xs font-semibold text-indigo-800 uppercase">Accuracy</p>
+          <p id="res-accuracy" class="text-lg font-extrabold text-indigo-900 mt-1">0.0%</p>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+          <p class="text-xs font-semibold text-slate-600 uppercase">Time Taken</p>
+          <p id="res-time-taken" class="text-base font-extrabold text-slate-900 mt-1">00m 00s</p>
+        </div>
+      </div>
+
+      <!-- Subject-wise Breakdown -->
+      <div class="mt-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+        <h2 class="text-base font-bold text-slate-900 mb-4">Subject-Wise Performance Breakdown</h2>
+        <div id="subject-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <!-- Detailed Question-by-Question Review -->
+      <div class="mt-6 mb-12 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Detailed Response &amp; Answer Key Review</h2>
+          <div class="flex gap-2 text-xs font-semibold">
+            <button type="button" data-filter="all" id="filter-all-btn" class="review-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white">All (50)</button>
+            <button type="button" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300">Correct</button>
+            <button type="button" data-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300">Wrong</button>
+            <button type="button" data-filter="unattempted" class="review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300">Unattempted</button>
+          </div>
+        </div>
+
+        <div id="review-list" class="space-y-4">
+          <!-- Dynamically populated question review cards -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION LOGIC & 100-QUESTION BANK                                 -->
+  <!-- ===================================================================== -->
+  <script>
+    /*************************************************************************
+     * 1. EXAM CONFIGURATION (COMPASS & CONTOUR — 50 MARKS)
+     *************************************************************************/
+    const DEFAULT_EXAM_PASSWORD = "JELET50";
+    const DEFAULT_DURATION_MINUTES = 50;
+    const NEGATIVE_MARK = 0.25;
+    const POSITIVE_MARK = 1.0;
+
+    const EXAM_CONFIG = {
+      academyName: "JELET Academy (by Sandip Sir)",
+      examTitle: "Compass & Contour Mock Test - 02",
+      accessPassword: DEFAULT_EXAM_PASSWORD,
+      durationMinutes: DEFAULT_DURATION_MINUTES,
+      POSITIVE_MARK: POSITIVE_MARK,
+      NEGATIVE_MARK: NEGATIVE_MARK
+    };
+
+    /*************************************************************************
+     * 2. SECOND MOCK TEST — 50 BRAND NEW QUESTIONS
+     *    - 35 Questions: Compass Survey & Traversing (New Set)
+     *    - 15 Questions: Contouring (New Set)
+     *************************************************************************/
+    const FALLBACK_QUESTIONS = [
+      // --- SECTION A: COMPASS SURVEY & TRAVERSING (35 New Questions) ---
+      {
+        subject: "Compass Survey",
+        question: "In a Surveyor's compass, the magnetic needle is of which type?",
+        options: ["Broad form needle", "Edge bar needle", "Cylindrical needle", "Flat ribbon needle"],
+        answer: 1,
+        explanation: "A Surveyor's compass uses an edge bar needle, whereas a Prismatic compass uses a broad form needle."
+      },
+      {
+        subject: "Compass Survey",
+        question: "Which part of a Prismatic compass is used to read the graduated ring erect while sighting?",
+        options: ["Object vane", "Reflecting prism", "Damping spring", "Sighting slot"],
+        answer: 1,
+        explanation: "The reflecting prism bends the light rays and magnifies the inverted graduations so they are read erect."
+      },
+      {
+        subject: "Compass Survey",
+        question: "The line joining points of zero magnetic dip on the earth's surface is called:",
+        options: ["Isogonic line", "Agonic line", "Aclinic line", "Isoclinic line"],
+        answer: 2,
+        explanation: "An aclinic line (magnetic equator) joins points having zero dip. Isoclinic lines join points of equal dip."
+      },
+      {
+        subject: "Compass Survey",
+        question: "If the Fore Bearing of line PQ is 245° 30', what is its Back Bearing?",
+        options: ["65° 30'", "154° 30'", "114° 30'", "294° 30'"],
+        answer: 0,
+        explanation: "Since FB > 180°, BB = FB - 180° = 245° 30' - 180° = 65° 30'."
+      },
+      {
+        subject: "Compass Survey",
+        question: "Convert the Whole Circle Bearing 218° 45' into Reduced Bearing (Quadrantal Bearing):",
+        options: ["N 38° 45' E", "S 38° 45' W", "S 51° 15' W", "N 51° 15' E"],
+        answer: 1,
+        explanation: "218° 45' lies in the 3rd quadrant (SW), so RB = WCB - 180° = 38° 45' => S 38° 45' W."
+      },
+      {
+        subject: "Compass Survey",
+        question: "If the Reduced Bearing of a line is S 42° 10' E, what is its Whole Circle Bearing?",
+        options: ["42° 10'", "137° 50'", "222° 10'", "317° 50'"],
+        answer: 1,
+        explanation: "In the 2nd quadrant (SE), WCB = 180° - RB = 180° - 42° 10' = 137° 50'."
+      },
+      {
+        subject: "Compass Survey",
+        question: "When True Bearing = 75° and Magnetic Declination = 3° East, what is the Magnetic Bearing?",
+        options: ["78°", "72°", "258°", "252°"],
+        answer: 1,
+        explanation: "TB = MB + East Declination => MB = TB - Declination = 75° - 3° = 72°."
+      },
+      {
+        subject: "Compass Survey",
+        question: "When Magnetic Bearing = 112° and Magnetic Declination = 5° West, what is the True Bearing?",
+        options: ["117°", "107°", "292°", "287°"],
+        answer: 1,
+        explanation: "West declination is subtracted from Magnetic Bearing: TB = 112° - 5° = 107°."
+      },
+      {
+        subject: "Compass Survey",
+        question: "In a closed traverse, if the included angle at a station is measured clockwise from the back station to the forward station, the sum of all exterior angles is:",
+        options: ["(2n - 4) × 90°", "(2n + 4) × 90°", "n × 180°", "(n - 2) × 180°"],
+        answer: 1,
+        explanation: "Sum of exterior angles of a closed traverse of n sides = (2n + 4) right angles."
+      },
+      {
+        subject: "Compass Survey",
+        question: "If the included angle between back line BA and forward line BC is θ, and FB of BA is φ_b while FB of BC is φ_f, then:",
+        options: ["θ = φ_f - φ_b", "θ = φ_b - φ_f", "θ = 180° + φ_f - φ_b", "θ = 360° - φ_f + φ_b"],
+        answer: 0,
+        explanation: "Included angle (clockwise) = (FB of forward line) - (BB of back line) = φ_f - φ_b (adjusted by ±360° if needed)."
+      },
+      {
+        subject: "Compass Survey",
+        question: "Which variation in magnetic declination is irregular and unpredictable due to magnetic storms?",
+        options: ["Secular variation", "Annual variation", "Diurnal variation", "Irregular variation"],
+        answer: 3,
+        explanation: "Irregular variations are caused by sudden magnetic storms or sunspots and cannot be predicted."
+      },
+      {
+        subject: "Compass Survey",
+        question: "Secular variation in magnetic declination is best described as:",
+        options: [
+          "A slow, gradual swing over a long cycle of 100 to 300+ years",
+          "A daily oscillation between morning and afternoon",
+          "A yearly variation caused by Earth's orbit",
+          "A sudden 10° jump during a thunderstorm"
+        ],
+        answer: 0,
+        explanation: "Secular variation is a long-term, slow continuous change in magnetic declination over centuries."
+      },
+      {
+        subject: "Compass Survey",
+        question: "A horsehair or fine vertical wire is provided in which part of a compass?",
+        options: ["Eye vane", "Object vane", "Prism housing", "Agate cap"],
+        answer: 1,
+        explanation: "The object vane (window vane) contains a vertical horsehair or fine wire to bisect the target station."
+      },
+      {
+        subject: "Compass Survey",
+        question: "Why is a lifting lever provided in a Prismatic compass?",
+        options: [
+          "To lift the magnetic needle off the pivot when not in use to prevent jewel wear",
+          "To adjust the magnetic declination",
+          "To rotate the tripod head",
+          "To illuminate the ring at night"
+        ],
+        answer: 0,
+        explanation: "Pressing the folding object vane lifts the needle off the pivot point, protecting the jewel bearing during transport."
+      },
+      {
+        subject: "Compass Survey",
+        question: "In a Surveyor's compass, the graduations are engraved:",
+        options: ["Inverted from 0° to 360°", "Erect from 0° to 90° in each quadrant", "Counter-clockwise from 0° to 360°", "Only at cardinal points"],
+        answer: 1,
+        explanation: "A Surveyor's compass has erect quadrantal graduations from 0° to 90° read directly with the naked eye."
+      },
+      {
+        subject: "Compass Survey",
+        question: "When checking a closed compass traverse for local attraction, if FB of AB = 45° and BB of BA = 226°, the discrepancy is:",
+        options: ["0°", "1°", "2°", "180°"],
+        answer: 1,
+        explanation: "|BB - FB| = |226° - 45°| = 181°, which differs from 180° by 1°."
+      },
+      {
+        subject: "Compass Survey",
+        question: "Which method is used to determine the corrected bearings of a compass traverse affected by local attraction?",
+        options: [
+          "Included angle method and individual line correction method",
+          "Bowditch's graphical method only",
+          "Radiation method",
+          "Three-point resection"
+        ],
+        answer: 0,
+        explanation: "Local attraction is adjusted either by computing included angles (which remain unaffected) or by correcting bearings starting from an unaffected line."
+      },
+      {
+        subject: "Compass Survey",
+        question: "A line AB is free from local attraction. If its FB is 68° 30' and BB is 248° 30', what is the true/corrected BB of line BC if observed FB of BC is 110° 00' and observed BB of CB is 292° 00'?",
+        options: ["290° 00'", "292° 00'", "288° 00'", "112° 00'"],
+        answer: 0,
+        explanation: "Station B is free from local attraction because AB is unaffected, so true BB of BC = 110° + 180° = 290° 00'."
+      },
+      {
+        subject: "Compass Survey",
+        question: "The Latitude (L) of a traverse line of length l and reduced bearing α is given by:",
+        options: ["l sin α", "l cos α", "l tan α", "l cot α"],
+        answer: 1,
+        explanation: "Latitude is the N-S projection: L = l cos α (North = +, South = -)."
+      },
+      {
+        subject: "Compass Survey",
+        question: "The Departure (D) of a traverse line of length l and reduced bearing α is given by:",
+        options: ["l cos α", "l sin α", "l sec α", "l cosec α"],
+        answer: 1,
+        explanation: "Departure is the E-W projection: D = l sin α (East = +, West = -)."
+      },
+      {
+        subject: "Compass Survey",
+        question: "In Bowditch's rule (Compass rule), the correction to latitude or departure of any line is proportional to:",
+        options: [
+          "Length of that line",
+          "Absolute value of that line's latitude or departure",
+          "Square of the length of that line",
+          "Sine of the bearing"
+        ],
+        answer: 0,
+        explanation: "Bowditch's rule distributes closing error in direct proportion to the length of each traverse line: c = e_total × (l / Σl)."
+      },
+      {
+        subject: "Compass Survey",
+        question: "In the Transit rule, the correction to the latitude of a line is proportional to:",
+        options: [
+          "Length of the line",
+          "Latitude of that line (|L| / Σ|L|)",
+          "Departure of that line",
+          "Back bearing of the line"
+        ],
+        answer: 1,
+        explanation: "Transit rule applies latitude correction proportional to |L| / Σ|L| and departure correction proportional to |D| / Σ|D|."
+      },
+      {
+        subject: "Compass Survey",
+        question: "If ΣL = +0.6 m and ΣD = -0.8 m for a closed traverse, the magnitude of closing error is:",
+        options: ["0.2 m", "1.0 m", "1.4 m", "0.48 m"],
+        answer: 1,
+        explanation: "Closing error e = √((0.6)² + (-0.8)²) = √(0.36 + 0.64) = 1.0 m."
+      },
+      {
+        subject: "Compass Survey",
+        question: "Relative accuracy of a closed traverse is expressed as:",
+        options: ["e / Perimeter", "Perimeter / e", "e × Area", "ΣL / ΣD"],
+        answer: 1,
+        explanation: "Relative precision/accuracy = 1 / (Perimeter / e), commonly written as 1 : (Σl / e)."
+      },
+      {
+        subject: "Compass Survey",
+        question: "Which of the following is NOT a standard missing quantity pair solvable in a closed traverse?",
+        options: [
+          "Length and bearing of one side",
+          "Lengths of two adjacent sides",
+          "Bearings of two adjacent sides",
+          "Lengths and bearings of all sides"
+        ],
+        answer: 3,
+        explanation: "Only two missing elements can be solved from ΣL = 0 and ΣD = 0 (not all sides)."
+      },
+      {
+        subject: "Compass Survey",
+        question: "A compass traverse is generally NOT recommended for areas with:",
+        options: [
+          "High accuracy requirements or heavy iron/magnetic deposits",
+          "Open rural fields",
+          "Preliminary reconnaissance",
+          "Short forest paths"
+        ],
+        answer: 0,
+        explanation: "Magnetic compasses suffer from local attraction near iron ore, steel bridges, and power lines, and have a 30' least count."
+      },
+      {
+        subject: "Compass Survey",
+        question: "The pivot on which the magnetic needle balances is typically tipped with:",
+        options: ["Hardened steel or iridium", "Lead", "Soft copper", "Zinc"],
+        answer: 0,
+        explanation: "A sharp, wear-resistant pivot (hardened steel/iridium) reduces friction so the needle can align freely."
+      },
+      {
+        subject: "Compass Survey",
+        question: "What is the 'Dip' of a magnetic needle?",
+        options: [
+          "Horizontal angle between true and magnetic north",
+          "Vertical angle made by a freely suspended needle with the horizontal plane",
+          "Difference between FB and BB",
+          "Angular error due to prism tilt"
+        ],
+        answer: 1,
+        explanation: "Dip (magnetic inclination) is the vertical angle between the horizontal plane and the Earth's magnetic field lines."
+      },
+      {
+        subject: "Compass Survey",
+        question: "If a line's Fore Bearing is 0° 00', its Back Bearing is:",
+        options: ["0° 00'", "90° 00'", "180° 00'", "360° 00'"],
+        answer: 2,
+        explanation: "0° + 180° = 180° 00'."
+      },
+      {
+        subject: "Compass Survey",
+        question: "Which quadrant corresponds to a Whole Circle Bearing between 270° and 360°?",
+        options: ["North-East", "South-East", "South-West", "North-West"],
+        answer: 3,
+        explanation: "270° to 360° is the North-West (4th) quadrant."
+      },
+      {
+        subject: "Compass Survey",
+        question: "In a Prismatic compass, the sun glasses (colored shades) are used to:",
+        options: [
+          "Protect the eye when sighting bright objects or the sun",
+          "Increase magnetic strength",
+          "Measure vertical angles",
+          "Dry the compass box"
+        ],
+        answer: 0,
+        explanation: "Sunglasses are swung in front of the prism to reduce glare when sighting luminous targets or the sun."
+      },
+      {
+        subject: "Compass Survey",
+        question: "What is a 'Deflection Angle' in traversing?",
+        options: [
+          "Angle between the prolongation of the previous line and the forward line",
+          "Angle between magnetic and true north",
+          "Angle of dip",
+          "Angle of slope"
+        ],
+        answer: 0,
+        explanation: "A deflection angle is measured right (clockwise) or left (counter-clockwise) from the extended previous line to the next line."
+      },
+      {
+        subject: "Compass Survey",
+        question: "If a traverse has a 'Radiation' setup from one central station, what is measured to each corner?",
+        options: [
+          "Bearing and horizontal distance",
+          "Only vertical angle",
+          "Only magnetic dip",
+          "Only latitude"
+        ],
+        answer: 0,
+        explanation: "Radiation locates points using radial distances and bearings/angles from a single occupied station."
+      },
+      {
+        subject: "Compass Survey",
+        question: "A negative latitude indicates a line directed toward:",
+        options: ["North", "South", "East", "West"],
+        answer: 1,
+        explanation: "By standard sign convention, North is (+) Latitude and South is (-) Latitude."
+      },
+      {
+        subject: "Compass Survey",
+        question: "A positive departure indicates a line directed toward:",
+        options: ["North", "South", "East", "West"],
+        answer: 2,
+        explanation: "By standard sign convention, East is (+) Departure and West is (-) Departure."
+      },
+
+      // --- SECTION B: CONTOURING (15 New Questions) ---
+      {
+        subject: "Contouring",
+        question: "For a building site / engineering layout plan at a large scale (e.g., 1 : 1,000), a suitable contour interval is typically:",
+        options: ["0.2 m to 0.5 m", "5 m to 10 m", "25 m to 50 m", "100 m"],
+        answer: 0,
+        explanation: "Large-scale site plans require small contour intervals (typically 0.2 m to 0.5 m) to show minor grade changes."
+      },
+      {
+        subject: "Contouring",
+        question: "For a small-scale topographical map (e.g., 1 : 250,000) of mountainous terrain, the contour interval is generally:",
+        options: ["0.5 m", "1 m", "25 m to 50 m (or larger)", "0.1 m"],
+        answer: 2,
+        explanation: "Smaller-scale maps of rugged terrain use larger contour intervals to avoid overcrowding lines."
+      },
+      {
+        subject: "Contouring",
+        question: "Which contouring method is best suited for undulating/hilly areas where grid squares are impractical?",
+        options: ["Square method", "Cross-section method", "Tacheometric / indirect method", "Direct radial only"],
+        answer: 2,
+        explanation: "Tacheometric contouring is ideal for hilly, broken, or inaccessible ground where direct leveling is slow."
+      },
+      {
+        subject: "Contouring",
+        question: "The 'Square method' of contouring is most appropriate for:",
+        options: [
+          "Open, gently undulating country with moderate relief",
+          "Deep river gorges",
+          "Dense tropical forests",
+          "Vertical sea cliffs"
+        ],
+        answer: 0,
+        explanation: "Dividing the area into squares (e.g., 10 m or 20 m grids) works well on moderately undulating, open terrain."
+      },
+      {
+        subject: "Contouring",
+        question: "The 'Cross-section method' of contouring is most commonly used for:",
+        options: [
+          "Linear engineering projects like highways, canals, and railways",
+          "City cadastral plots",
+          "Mapping ocean trenches",
+          "Astronomical surveys"
+        ],
+        answer: 0,
+        explanation: "Cross-sections taken perpendicular to a centerline are standard for route surveys (roads, railways, canals)."
+      },
+      {
+        subject: "Contouring",
+        question: "In contour interpolation, 'Estimation' is:",
+        options: [
+          "The fastest method, relying on eye judgment between spot levels",
+          "Strictly graphical using parallel lines",
+          "Exact arithmetic calculation only",
+          "Impossible on slopes"
+        ],
+        answer: 0,
+        explanation: "Estimation uses visual judgment for rough/small-scale work; arithmetic and graphical methods are more precise."
+      },
+      {
+        subject: "Contouring",
+        question: "Every fifth contour line is usually made thicker and labeled with its RL. This is called:",
+        options: ["Intermediate contour", "Index contour", "Supplementary contour", "Depression contour"],
+        answer: 1,
+        explanation: "Index contours (every 5th contour) are emphasized for rapid elevation reading."
+      },
+      {
+        subject: "Contouring",
+        question: "A dashed or dotted contour line drawn at half the normal contour interval is called a:",
+        options: ["Index contour", "Supplementary contour", "Datum line", "Base contour"],
+        answer: 1,
+        explanation: "Supplementary (or fractional) contours help depict subtle terrain features between standard intervals."
+      },
+      {
+        subject: "Contouring",
+        question: "Which statement about contour lines and drainage is CORRECT?",
+        options: [
+          "Contours always point downstream in valleys",
+          "Contours point upstream (toward higher ground) in valleys and bend outward along ridges",
+          "Contours run parallel to streams",
+          "Contours never intersect ridges"
+        ],
+        answer: 1,
+        explanation: "V-shaped contours point upstream in valleys and U/V-shaped contours bulge toward lower ground on ridges."
+      },
+      {
+        subject: "Contouring",
+        question: "Two contours of the same elevation can:",
+        options: [
+          "Never exist on the same map",
+          "Form two separate closed loops representing two peaks or basins of equal height",
+          "Cross each other at 90°",
+          "Merge into a vertical cliff"
+        ],
+        answer: 1,
+        explanation: "Distinct hills or depressions can share the same contour value as separate closed loops."
+      },
+      {
+        subject: "Contouring",
+        question: "A 'Saddle' on a contour map is located:",
+        options: [
+          "Between two summits along a ridge",
+          "At the bottom of a vertical shaft",
+          "Inside every pond",
+          "On flat coastal plains"
+        ],
+        answer: 0,
+        explanation: "A saddle is a low pass/dip between two higher peaks along a ridge."
+      },
+      {
+        subject: "Contouring",
+        question: "If the horizontal equivalent between two consecutive contours (CI = 2 m) is 40 m, the ground slope is:",
+        options: ["1 in 20 (5%)", "1 in 10 (10%)", "1 in 80 (1.25%)", "1 in 2 (50%)"],
+        answer: 0,
+        explanation: "Slope = CI / HE = 2 / 40 = 1 in 20 = 5%."
+      },
+      {
+        subject: "Contouring",
+        question: "Which reservoir capacity formula assumes the volume between two contours is a frustum of a cone?",
+        options: [
+          "Prismoidal formula only",
+          "Conical / Frustum formula: V = (h/3)(A1 + A2 + √(A1·A2))",
+          "Bowditch formula",
+          "Simpson's 3/8 rule only"
+        ],
+        answer: 1,
+        explanation: "The frustum (cone) formula V = (h/3)(A1 + A2 + √(A1·A2)) estimates volume between successive contour areas."
+      },
+      {
+        subject: "Contouring",
+        question: "Contours cannot end abruptly in the middle of a map except:",
+        options: [
+          "At the border/edge of the map sheet",
+          "On a gentle slope",
+          "At a bench mark",
+          "At a station peg"
+        ],
+        answer: 0,
+        explanation: "Contours are continuous closed curves; they only terminate at the boundary of the surveyed sheet."
+      },
+      {
+        subject: "Contouring",
+        question: "A contour gradient of 1 in 50 means that for every 50 m of horizontal travel along the contour line, the elevation:",
+        options: [
+          "Changes by 1 m (constant uniform grade)",
+          "Changes by 50 m",
+          "Remains strictly 0 m",
+          "Increases exponentially"
+        ],
+        answer: 0,
+        explanation: "A contour gradient maintains a uniform inclined grade (1 vertical in 50 horizontal) across the terrain."
+      }
+    ];
+
+    /*************************************************************************
+     * 3. APPLICATION STATE
+     *************************************************************************/
+    let activeQuestions = FALLBACK_QUESTIONS.slice();
+    let studentInfo = { name: "", email: "" };
+    let currentQuestionIndex = 0;
+    let userAnswers = new Array(activeQuestions.length).fill(null);
+    let markedForReview = new Array(activeQuestions.length).fill(false);
+    let paletteSubjectFilter = "ALL";
+    let remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
+    let timerInterval = null;
+    let examStartTime = null;
+    let examSubmitted = false;
+    let lastReportData = null;
+
+    /*************************************************************************
+     * 4. UI BADGE UPDATE
+     *************************************************************************/
+    function updateLoginBadges() {
+      const count = activeQuestions.length;
+      document.getElementById("portal-exam-title").textContent = EXAM_CONFIG.examTitle;
+      document.getElementById("login-qcount-badge").textContent = count + " Questions (" + count + " Marks)";
+      document.getElementById("login-duration-badge").textContent = EXAM_CONFIG.durationMinutes + " Minutes";
+      document.getElementById("login-marking-badge").textContent =
+        "+" + EXAM_CONFIG.POSITIVE_MARK.toFixed(2) + " / -" + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2) + " Marks";
+      document.getElementById("instruction-qcount").textContent =
+        "Total " + count + " MCQs: 35 Compass Survey (from PDF PYQs) + 15 Contouring.";
+      document.getElementById("instruction-duration").textContent =
+        "Duration is strictly " + EXAM_CONFIG.durationMinutes + " minutes. Exam auto-submits when time runs out.";
+    }
+
+    /*************************************************************************
+     * 5. LOGIN, PASSWORD TOGGLE & EXAM START HANDLER
+     *************************************************************************/
+    function showLoginError(msg) {
+      const box = document.getElementById("login-error");
+      const textEl = document.getElementById("login-error-text");
+      if (textEl) textEl.textContent = msg;
+      if (box) box.classList.remove("hidden");
+    }
+
+    function hideLoginError() {
+      const box = document.getElementById("login-error");
+      if (box) box.classList.add("hidden");
+    }
+
+    function handleExamStart(e) {
+      if (e && typeof e.preventDefault === "function") {
+        e.preventDefault();
+      }
+      hideLoginError();
+
+      const nameVal = (document.getElementById("student-name").value || "").trim();
+      const emailVal = (document.getElementById("student-email").value || "").trim();
+      const passVal = (document.getElementById("exam-password").value || "").trim();
+
+      if (!nameVal) {
+        showLoginError("Please enter your full name.");
+        document.getElementById("student-name").focus();
+        return;
+      }
+      if (!emailVal || emailVal.indexOf("@") === -1) {
+        showLoginError("Please enter a valid email address.");
+        document.getElementById("student-email").focus();
+        return;
+      }
+      if (passVal !== EXAM_CONFIG.accessPassword) {
+        showLoginError("Incorrect Exam Password. Please enter the exact password shared by Sandip Sir (e.g., JELET50).");
+        document.getElementById("exam-password").focus();
+        return;
+      }
+
+      studentInfo = { name: nameVal, email: emailVal };
+      userAnswers = new Array(activeQuestions.length).fill(null);
+      markedForReview = new Array(activeQuestions.length).fill(false);
+      currentQuestionIndex = 0;
+      remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
+      examSubmitted = false;
+      examStartTime = Date.now();
+
+      document.getElementById("header-student-name").textContent = "Candidate: " + studentInfo.name;
+      document.getElementById("q-total-count").textContent = activeQuestions.length;
+      document.getElementById("q-marks-label").textContent =
+        "Marks: +" + EXAM_CONFIG.POSITIVE_MARK.toFixed(2) + " | Negative: -" + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2);
+
+      document.getElementById("login-screen").classList.add("hidden");
+      const examScreen = document.getElementById("exam-screen");
+      examScreen.classList.remove("hidden");
+      examScreen.classList.add("flex");
+
+      renderQuestion(0);
+      renderPalette();
+      startTimer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /*************************************************************************
+     * 6. TIMER, QUESTION NAVIGATION & PALETTE RENDERING
+     *************************************************************************/
+    function formatTime(secs) {
+      const m = Math.floor(secs / 60);
+      const s = secs % 60;
+      return String(m).padStart(2, "0") + ":" + String(s).padStart(2, "0");
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      const display = document.getElementById("timer-display");
+      const timerBox = document.getElementById("timer-box");
+      display.textContent = formatTime(remainingSeconds);
+
+      timerInterval = setInterval(function () {
+        if (examSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        remainingSeconds--;
+        if (remainingSeconds <= 0) {
+          remainingSeconds = 0;
+          display.textContent = "00:00";
+          clearInterval(timerInterval);
+          submitExam(true);
+          return;
+        }
+        display.textContent = formatTime(remainingSeconds);
+        if (remainingSeconds <= 300) {
+          timerBox.classList.remove("text-emerald-400");
+          timerBox.classList.add("text-rose-400", "border-rose-500/50", "timer-urgent");
+        }
+      }, 1000);
+    }
+
+    function renderQuestion(index) {
+      currentQuestionIndex = index;
+      const q = activeQuestions[index];
+      const optionLabels = ["A", "B", "C", "D"];
+
+      document.getElementById("q-number").textContent = index + 1;
+      document.getElementById("q-subject-badge").textContent = q.subject;
+      document.getElementById("q-text").textContent = q.question;
+
+      const reviewTag = document.getElementById("q-review-tag");
+      if (markedForReview[index]) {
+        reviewTag.classList.remove("hidden");
+      } else {
+        reviewTag.classList.add("hidden");
+      }
+
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+
+      q.options.forEach(function (optText, optIdx) {
+        const isSelected = userAnswers[index] === optIdx;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = isSelected
+          ? "w-full text-left p-4 rounded-xl border-2 border-blue-600 bg-blue-50/80 flex items-start gap-3.5 transition shadow-sm"
+          : "w-full text-left p-4 rounded-xl border border-slate-200 hover:border-blue-400 hover:bg-slate-50 flex items-start gap-3.5 transition";
+
+        btn.innerHTML =
+          '<span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ' +
+          (isSelected ? "bg-blue-600 text-white" : "bg-slate-100 text-slate-700 border border-slate-300") +
+          '">' +
+          optionLabels[optIdx] +
+          "</span>" +
+          '<span class="text-sm sm:text-base font-medium ' +
+          (isSelected ? "text-blue-950 font-semibold" : "text-slate-800") +
+          ' pt-0.5">' +
+          escapeHtml(optText) +
+          "</span>";
+
+        btn.addEventListener("click", function () {
+          userAnswers[index] = optIdx;
+          renderQuestion(index);
+          renderPalette();
+        });
+
+        container.appendChild(btn);
+      });
+
+      document.getElementById("prev-btn").disabled = index === 0;
+      const nextBtn = document.getElementById("next-btn");
+      nextBtn.textContent = index === activeQuestions.length - 1 ? "Save Response" : "Save & Next →";
+
+      renderPalette();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("palette-grid");
+      grid.innerHTML = "";
+
+      let answeredCount = 0;
+      let reviewCount = 0;
+
+      for (let i = 0; i < activeQuestions.length; i++) {
+        if (userAnswers[i] !== null) answeredCount++;
+        if (markedForReview[i]) reviewCount++;
+      }
+
+      document.getElementById("count-answered").textContent = answeredCount;
+      document.getElementById("count-review").textContent = reviewCount;
+      document.getElementById("count-unanswered").textContent = activeQuestions.length - answeredCount;
+
+      activeQuestions.forEach(function (q, i) {
+        if (paletteSubjectFilter !== "ALL" && q.subject !== paletteSubjectFilter) {
+          return;
+        }
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = i + 1;
+
+        const isCurrent = i === currentQuestionIndex;
+        const isAnswered = userAnswers[i] !== null;
+        const isReview = markedForReview[i];
+
+        let colorClasses = "bg-slate-100 text-slate-700 border border-slate-300 hover:bg-slate-200";
+        if (isReview && isAnswered) {
+          colorClasses = "bg-purple-600 text-white border border-purple-700 ring-2 ring-emerald-400";
+        } else if (isReview) {
+          colorClasses = "bg-purple-600 text-white border border-purple-700";
+        } else if (isAnswered) {
+          colorClasses = "bg-emerald-600 text-white border border-emerald-700";
+        }
+
+        const activeRing = isCurrent ? " ring-2 ring-offset-2 ring-blue-600 font-extrabold" : " font-semibold";
+        btn.className = "h-9 rounded-lg text-xs flex items-center justify-center transition " + colorClasses + activeRing;
+
+        btn.addEventListener("click", function () {
+          renderQuestion(i);
+        });
+
+        grid.appendChild(btn);
+      });
+    }
+
+    /*************************************************************************
+     * 7. SUBMISSION, SCORING & RESULT DASHBOARD
+     *************************************************************************/
+    function openSubmitModal() {
+      let answeredCount = 0;
+      for (let i = 0; i < userAnswers.length; i++) {
+        if (userAnswers[i] !== null) answeredCount++;
+      }
+      document.getElementById("modal-total-count").textContent = activeQuestions.length;
+      document.getElementById("modal-answered-count").textContent = answeredCount;
+      document.getElementById("modal-unanswered-count").textContent = activeQuestions.length - answeredCount;
+      document.getElementById("confirm-modal").classList.remove("hidden");
+    }
+
+    function closeSubmitModal() {
+      document.getElementById("confirm-modal").classList.add("hidden");
+    }
+
+    function submitExam(autoSubmitted) {
+      if (examSubmitted) return;
+      examSubmitted = true;
+      closeSubmitModal();
+      if (timerInterval) clearInterval(timerInterval);
+
+      const elapsedSec = Math.min(
+        EXAM_CONFIG.durationMinutes * 60,
+        Math.max(1, Math.round((Date.now() - examStartTime) / 1000))
+      );
+      const mins = Math.floor(elapsedSec / 60);
+      const secs = elapsedSec % 60;
+      const timeTakenStr = String(mins).padStart(2, "0") + "m " + String(secs).padStart(2, "0") + "s";
+
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+      const subjectStats = {};
+      const details = [];
+
+      activeQuestions.forEach(function (q, i) {
+        if (!subjectStats[q.subject]) {
+          subjectStats[q.subject] = { total: 0, correct: 0, wrong: 0, unattempted: 0, score: 0 };
+        }
+        subjectStats[q.subject].total++;
+
+        const chosen = userAnswers[i];
+        let status = "unattempted";
+
+        if (chosen === null) {
+          unattempted++;
+          subjectStats[q.subject].unattempted++;
+        } else if (chosen === q.answer) {
+          correct++;
+          status = "correct";
+          subjectStats[q.subject].correct++;
+          subjectStats[q.subject].score += EXAM_CONFIG.POSITIVE_MARK;
+        } else {
+          wrong++;
+          status = "wrong";
+          subjectStats[q.subject].wrong++;
+          subjectStats[q.subject].score -= EXAM_CONFIG.NEGATIVE_MARK;
+        }
+
+        details.push({
+          qNum: i + 1,
+          subject: q.subject,
+          question: q.question,
+          options: q.options,
+          answer: q.answer,
+          chosen: chosen,
+          status: status,
+          explanation: q.explanation
+        });
+      });
+
+      const positiveMarks = correct * EXAM_CONFIG.POSITIVE_MARK;
+      const negativeMarks = wrong * EXAM_CONFIG.NEGATIVE_MARK;
+      const netScore = positiveMarks - negativeMarks;
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : "0.0";
+
+      lastReportData = {
+        student: studentInfo,
+        submittedAt: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }) + (autoSubmitted ? " (Auto-Submitted)" : ""),
+        timeTaken: timeTakenStr,
+        total: activeQuestions.length,
+        correct: correct,
+        wrong: wrong,
+        unattempted: unattempted,
+        positiveMarks: positiveMarks,
+        negativeMarks: negativeMarks,
+        score: netScore,
+        accuracy: accuracy,
+        details: details
+      };
+
+      document.getElementById("res-exam-heading").textContent = EXAM_CONFIG.examTitle + " — Report";
+      document.getElementById("res-candidate-meta").textContent =
+        "Candidate: " + studentInfo.name + " (" + studentInfo.email + ") • Submitted: " + lastReportData.submittedAt;
+      document.getElementById("res-total-score").textContent = netScore.toFixed(2) + " / " + activeQuestions.length;
+      document.getElementById("res-correct").textContent = correct;
+      document.getElementById("res-wrong").textContent = wrong;
+      document.getElementById("res-unattempted").textContent = unattempted;
+      document.getElementById("res-positive-marks").textContent = "+" + positiveMarks.toFixed(2);
+      document.getElementById("res-negative-marks").textContent = "-" + negativeMarks.toFixed(2);
+      document.getElementById("res-accuracy").textContent = accuracy + "%";
+      document.getElementById("res-time-taken").textContent = timeTakenStr;
+      document.getElementById("filter-all-btn").textContent = "All (" + activeQuestions.length + ")";
+
+      const breakdownContainer = document.getElementById("subject-breakdown");
+      breakdownContainer.innerHTML = "";
+      Object.keys(subjectStats).forEach(function (subj) {
+        const st = subjectStats[subj];
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-xl bg-slate-50 border border-slate-200";
+        card.innerHTML =
+          '<div class="flex items-center justify-between mb-2">' +
+          '<h3 class="font-bold text-sm text-slate-900">' + escapeHtml(subj) + "</h3>" +
+          '<span class="px-2.5 py-0.5 rounded-md bg-blue-100 text-blue-800 text-xs font-extrabold">' +
+          st.score.toFixed(2) + " / " + st.total +
+          "</span>" +
+          "</div>" +
+          '<div class="flex items-center justify-between text-xs text-slate-600">' +
+          '<span class="text-emerald-700 font-semibold">Correct: ' + st.correct + "</span>" +
+          '<span class="text-rose-700 font-semibold">Wrong: ' + st.wrong + "</span>" +
+          '<span class="text-amber-700 font-semibold">Left: ' + st.unattempted + "</span>" +
+          "</div>";
+        breakdownContainer.appendChild(card);
+      });
+
+      renderReviewList("all");
+
+      document.getElementById("exam-screen").classList.add("hidden");
+      document.getElementById("exam-screen").classList.remove("flex");
+      const resScreen = document.getElementById("result-screen");
+      resScreen.classList.remove("hidden");
+      resScreen.classList.add("flex");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderReviewList(filter) {
+      if (!lastReportData) return;
+      const list = document.getElementById("review-list");
+      list.innerHTML = "";
+      const optionLabels = ["A", "B", "C", "D"];
+
+      lastReportData.details.forEach(function (item) {
+        if (filter !== "all" && item.status !== filter) return;
+
+        const badgeHtml =
+          item.status === "correct"
+            ? '<span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Correct (+1.00)</span>'
+            : item.status === "wrong"
+            ? '<span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Incorrect (-' + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2) + ")</span>"
+            : '<span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold">Unattempted (0.00)</span>';
+
+        const optsHtml = item.options.map(function (opt, idx) {
+          const isCorrect = idx === item.answer;
+          const isChosen = idx === item.chosen;
+          let rowClass = "p-3 rounded-xl border border-slate-200 bg-white text-slate-700 text-sm flex items-center justify-between gap-2";
+          let tag = "";
+
+          if (isCorrect) {
+            rowClass = "p-3 rounded-xl border-2 border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold text-sm flex items-center justify-between gap-2";
+            tag = '<span class="text-xs font-bold text-emerald-700 shrink-0">Correct Answer</span>';
+          } else if (isChosen && !isCorrect) {
+            rowClass = "p-3 rounded-xl border-2 border-rose-400 bg-rose-50 text-rose-950 font-semibold text-sm flex items-center justify-between gap-2";
+            tag = '<span class="text-xs font-bold text-rose-700 shrink-0">Your Choice</span>';
+          }
+
+          return (
+            '<div class="' + rowClass + '">' +
+            "<span><strong>" + optionLabels[idx] + ".</strong> " + escapeHtml(opt) + "</span>" +
+            tag +
+            "</div>"
+          );
+        }).join("");
+
+        const card = document.createElement("div");
+        card.className = "bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 space-y-3";
+        card.innerHTML =
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+          '<div class="flex items-center gap-2">' +
+          '<span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-xs font-bold">Q' + item.qNum + "</span>" +
+          '<span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">' + escapeHtml(item.subject) + "</span>" +
+          "</div>" +
+          badgeHtml +
+          "</div>" +
+          '<p class="text-base font-semibold text-slate-900">' + escapeHtml(item.question) + "</p>" +
+          '<div class="space-y-2">' + optsHtml + "</div>" +
+          '<div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-blue-600 text-xs sm:text-sm text-slate-700">' +
+          "<strong>Explanation:</strong> " + escapeHtml(item.explanation) +
+          "</div>";
+
+        list.appendChild(card);
+      });
+    }
+
+    /*************************************************************************
+     * 8. DOWNLOADABLE HTML ANSWER SHEET GENERATOR
+     *************************************************************************/
+    function downloadAnswerSheet() {
+      if (!lastReportData) return;
+
+      const d = lastReportData;
+      const optionLabels = ["A", "B", "C", "D"];
+
+      const rowsHtml = d.details.map(function (item) {
+        const statusColor = item.status === "correct"
+          ? "#15803d"
+          : item.status === "wrong"
+          ? "#b91c1c"
+          : "#b45309";
+        const statusLabel = item.status === "correct"
+          ? "CORRECT (+1.00)"
+          : item.status === "wrong"
+          ? "WRONG (-" + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2) + ")"
+          : "UNATTEMPTED (0.00)";
+
+        const optsList = item.options.map(function (opt, idx) {
+          const isCorrect = idx === item.answer;
+          const isChosen = idx === item.chosen;
+          let badge = "";
+          let style = "padding:6px 10px;border-radius:6px;margin:4px 0;border:1px solid #e2e8f0;font-size:13px;";
+          if (isCorrect) {
+            style = "padding:6px 10px;border-radius:6px;margin:4px 0;border:1px solid #86efac;background:#f0fdf4;font-weight:bold;color:#14532d;font-size:13px;";
+            badge = " [CORRECT ANSWER]";
+          } else if (isChosen && !isCorrect) {
+            style = "padding:6px 10px;border-radius:6px;margin:4px 0;border:1px solid #fecdd3;background:#fff1f2;color:#881337;font-size:13px;";
+            badge = " [YOUR CHOICE]";
+          }
+          return '<div style="' + style + '"><strong>' + optionLabels[idx] + ".</strong> " + escapeHtml(opt) + badge + "</div>";
+        }).join("");
+
+        return (
+          '<div style="border:1px solid #cbd5e1;border-radius:10px;padding:14px;margin-bottom:14px;background:#ffffff;page-break-inside:avoid;">' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:12px;">' +
+          '<span style="font-weight:bold;color:#0f172a;">Q' + item.qNum + ". [" + escapeHtml(item.subject) + "]</span>" +
+          '<span style="font-weight:bold;color:' + statusColor + ';">' + statusLabel + "</span>" +
+          "</div>" +
+          '<p style="margin:0 0 10px 0;font-size:14px;font-weight:600;color:#0f172a;">' + escapeHtml(item.question) + "</p>" +
+          optsList +
+          '<div style="margin-top:8px;padding:8px 10px;background:#f8fafc;border-left:3px solid #2563eb;font-size:12px;color:#334155;">' +
+          "<strong>Explanation:</strong> " + escapeHtml(item.explanation) +
+          "</div>" +
+          "</div>"
+        );
+      }).join("");
+
+      const htmlDoc =
+        "<!DOCTYPE html>" +
+        '<html lang="en">' +
+        "<head>" +
+        '<meta charset="UTF-8" />' +
+        "<title>" + escapeHtml(EXAM_CONFIG.examTitle) + " - " + escapeHtml(d.student.name) + "</title>" +
+        "<style>" +
+        "body { font-family: Arial, Helvetica, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }" +
+        ".container { max-width: 850px; margin: 0 auto; }" +
+        ".header { background: #0f172a; color: #fff; padding: 20px 24px; border-radius: 12px; border-bottom: 4px solid #f59e0b; }" +
+        ".summary { display: table; width: 100%; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; margin: 16px 0; border-collapse: collapse; }" +
+        ".summary td { padding: 12px; text-align: center; border-right: 1px solid #e2e8f0; }" +
+        "@media print { body { background: #fff; padding: 0; } }" +
+        "</style>" +
+        "</head>" +
+        "<body>" +
+        '<div class="container">' +
+        '<div class="header">' +
+        '<div style="font-size:12px;color:#fbbf24;font-weight:bold;text-transform:uppercase;">' + escapeHtml(EXAM_CONFIG.academyName) + "</div>" +
+        '<h1 style="margin:6px 0;font-size:22px;">' + escapeHtml(EXAM_CONFIG.examTitle) + " — Answer Sheet &amp; Scorecard</h1>" +
+        '<div style="font-size:13px;color:#cbd5e1;">' +
+        "Candidate: <strong>" + escapeHtml(d.student.name) + "</strong> | Email: <strong>" + escapeHtml(d.student.email) + "</strong><br/>" +
+        "Submitted On: " + escapeHtml(d.submittedAt) + " | Time Taken: " + escapeHtml(d.timeTaken) +
+        "</div>" +
+        "</div>" +
+        '<table class="summary">' +
+        "<tr>" +
+        '<td><div style="font-size:11px;color:#64748b;">NET SCORE</div><div style="font-size:18px;font-weight:bold;color:#1d4ed8;">' + d.score.toFixed(2) + " / " + d.total + "</div></td>" +
+        '<td><div style="font-size:11px;color:#64748b;">CORRECT</div><div style="font-size:18px;font-weight:bold;color:#15803d;">' + d.correct + "</div></td>" +
+        '<td><div style="font-size:11px;color:#64748b;">WRONG</div><div style="font-size:18px;font-weight:bold;color:#b91c1c;">' + d.wrong + "</div></td>" +
+        '<td><div style="font-size:11px;color:#64748b;">POSITIVE / NEGATIVE</div><div style="font-size:16px;font-weight:bold;color:#0f172a;">+' + d.positiveMarks.toFixed(2) + " / -" + d.negativeMarks.toFixed(2) + "</div></td>" +
+        '<td><div style="font-size:11px;color:#64748b;">ACCURACY</div><div style="font-size:18px;font-weight:bold;color:#4338ca;">' + d.accuracy + "%</div></td>" +
+        "</tr>" +
+        "</table>" +
+        rowsHtml +
+        "</div>" +
+        "</body>" +
+        "</html>";
+
+      const blob = new Blob([htmlDoc], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const safeName = d.student.name.replace(/[^a-zA-Z0-9_-]/g, "_");
+      a.href = url;
+      a.download = "JELET_Academy_Compass_Contour_02_Result_" + safeName + ".html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    /*************************************************************************
+     * 9. INITIALIZATION & EVENT LISTENERS
+     *************************************************************************/
+    function initPortal() {
+      updateLoginBadges();
+
+      const loginForm = document.getElementById("login-form");
+      if (loginForm) {
+        loginForm.addEventListener("submit", handleExamStart);
+      }
+
+      const startBtn = document.getElementById("start-exam-btn");
+      if (startBtn) {
+        startBtn.addEventListener("click", handleExamStart);
+      }
+
+      const togglePassBtn = document.getElementById("toggle-password");
+      if (togglePassBtn) {
+        togglePassBtn.addEventListener("click", function () {
+          const passInput = document.getElementById("exam-password");
+          passInput.type = passInput.type === "password" ? "text" : "password";
+        });
+      }
+
+      document.getElementById("clear-response-btn").addEventListener("click", function () {
+        userAnswers[currentQuestionIndex] = null;
+        markedForReview[currentQuestionIndex] = false;
+        renderQuestion(currentQuestionIndex);
+        renderPalette();
+      });
+
+      document.getElementById("mark-review-btn").addEventListener("click", function () {
+        markedForReview[currentQuestionIndex] = !markedForReview[currentQuestionIndex];
+        if (currentQuestionIndex < activeQuestions.length - 1) {
+          renderQuestion(currentQuestionIndex + 1);
+        } else {
+          renderQuestion(currentQuestionIndex);
+        }
+        renderPalette();
+      });
+
+      document.getElementById("prev-btn").addEventListener("click", function () {
+        if (currentQuestionIndex > 0) {
+          renderQuestion(currentQuestionIndex - 1);
+        }
+      });
+
+      document.getElementById("next-btn").addEventListener("click", function () {
+        if (currentQuestionIndex < activeQuestions.length - 1) {
+          renderQuestion(currentQuestionIndex + 1);
+        }
+      });
+
+      document.querySelectorAll(".subj-tab-btn").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          paletteSubjectFilter = tab.getAttribute("data-subj");
+          document.querySelectorAll(".subj-tab-btn").forEach(function (t) {
+            t.className = "subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition";
+          });
+          tab.className = "subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold transition";
+          renderPalette();
+        });
+      });
+
+      document.getElementById("open-submit-modal-btn").addEventListener("click", openSubmitModal);
+      document.getElementById("sidebar-submit-btn").addEventListener("click", openSubmitModal);
+      document.getElementById("cancel-submit-btn").addEventListener("click", closeSubmitModal);
+      document.getElementById("confirm-submit-btn").addEventListener("click", function () {
+        submitExam(false);
+      });
+
+      document.getElementById("download-sheet-btn").addEventListener("click", downloadAnswerSheet);
+
+      document.querySelectorAll(".review-filter-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const filter = btn.getAttribute("data-filter");
+          document.querySelectorAll(".review-filter-btn").forEach(function (b) {
+            b.className = "review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300";
+          });
+          btn.className = "review-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white";
+          renderReviewList(filter);
+        });
+      });
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initPortal);
+    } else {
+      initPortal();
+    }
+  </script>
+</body>
+</html>
