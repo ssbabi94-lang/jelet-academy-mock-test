@@ -12,23 +12,36 @@
 <section id="work" class="panel hidden"><h2>উত্তরপত্র জমা দিন</h2><p class="muted">একটি PDF, JPG অথবা PNG ফাইল; সর্বোচ্চ ১৮ MB।</p><label class="filelabel" for="file">ফাইল নির্বাচন করুন</label><input id="file" type="file" accept="application/pdf,image/png,image/jpeg"><p id="fileName" class="meta">কোনো ফাইল নির্বাচন করা হয়নি</p><label for="marks">পূর্ণমান: </label><select id="marks"><option>5</option><option>7</option><option>8</option><option selected>10</option></select><button id="submit" class="primary" disabled>খাতা জমা দিন ও মূল্যায়ন করুন</button><div id="status" class="status hidden" role="status"></div></section>
 <section id="result" class="panel hidden"><h2>মূল্যায়ন রিপোর্ট</h2><div id="report" class="result"></div><button id="print" style="margin-top:16px">রিপোর্ট প্রিন্ট / PDF</button></section>
 <footer class="meta" style="text-align:center">Prepared by Sandip Sir · JELET Academy</footer></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const URL='https://ksldwwmrldwsoemhnlbe.supabase.co';
 const KEY='sb_publishable_IwH_wgT1tfxDoY5ZtCdgPQ_QaHCZsp0';
 const $=id=>document.getElementById(id);
-const loginStatus=document.getElementById('loginStatus');
-if(!window.supabase){loginStatus.textContent='লগইন পরিষেবা লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি আবার খুলুন।';document.getElementById('login').disabled=true;}
-
-const supabase=window.supabase?.createClient(URL,KEY);
-$('login').onclick=async()=>{
- const b=$('login');b.disabled=true;loginStatus.textContent='Google-এ সংযোগ করা হচ্ছে…';
+let supabase=null;
+const loginButton=$('login');
+const loginStatus=$('loginStatus');
+function loadSupabase(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=()=>resolve();s.onerror=()=>reject(new Error('SDK load failed'));document.head.appendChild(s);});}
+async function initializeLogin(){
+ loginButton.disabled=true;
+ loginStatus.textContent='লগইন পরিষেবা প্রস্তুত হচ্ছে…';
  try{
-  if(!supabase)throw new Error('লগইন পরিষেবা লোড হয়নি। পেজটি refresh করুন।');
+  try{await loadSupabase('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');}
+  catch(first){await loadSupabase('https://unpkg.com/@supabase/supabase-js@2');}
+  if(!window.supabase)throw new Error('Supabase SDK পাওয়া যায়নি।');
+  supabase=window.supabase.createClient(URL,KEY);
+  loginButton.disabled=false;
+  loginStatus.textContent='লগইন শুরু করতে Google বোতামে চাপ দিন।';
+ }catch(e){loginStatus.textContent='লগইন পরিষেবা লোড হয়নি। নেটওয়ার্কে CDN access বন্ধ থাকতে পারে।';}
+}
+loginButton.addEventListener('click',async()=>{
+ if(!supabase){loginStatus.textContent='লগইন পরিষেবা এখনও প্রস্তুত নয়।';return;}
+ loginButton.disabled=true;
+ loginStatus.textContent='Google-এ সংযোগ করা হচ্ছে…';
+ try{
   const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://exam.jeletacademy.online/answer-checking-portal/'}});
   if(error)throw error;
- }catch(e){loginStatus.textContent='লগইন শুরু হয়নি: '+(e?.message||String(e));b.disabled=false;}
-};
+ }catch(e){loginStatus.textContent='লগইন শুরু হয়নি: '+(e?.message||String(e));loginButton.disabled=false;}
+});
+initializeLogin();
 let chosen=null;
 function say(t){$('status').textContent=t;$('status').classList.remove('hidden')}
 async function refresh(){if(!supabase)return;const {data:{session},error}=await supabase.auth.getSession();if(error){loginStatus.textContent='সেশন পরীক্ষা করা যায়নি: '+error.message;return;}const yes=!!session;$('authBox').classList.toggle('hidden',yes);$('userBox').classList.toggle('hidden',!yes);$('work').classList.toggle('hidden',!yes);if(yes)$('userEmail').textContent=session.user.email||'Google account';}
