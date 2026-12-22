@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b32"><title>খাতা মূল্যায়ন | JELET Academy</title>
+<style>
+:root{font-family:system-ui,'Noto Sans Bengali',sans-serif;color:#17231f;background:#f3f7f4}*{box-sizing:border-box}body{margin:0;padding:20px}.wrap{max-width:760px;margin:28px auto}.panel{background:#fff;border:1px solid #dce8df;border-radius:18px;padding:22px;margin:14px 0;box-shadow:0 8px 28px #123b320b}.brand{font-weight:800;color:#174b3c}h1{font-size:25px;margin:12px 0 6px}p{line-height:1.6;color:#5d6c63}button,.filelabel{border:0;border-radius:10px;padding:12px 16px;background:#174b3c;color:white;font-weight:700;cursor:pointer}button:disabled{opacity:.55}.google{background:#fff;color:#26352d;border:1px solid #d5e0d8;width:100%}.primary{width:100%;margin-top:14px}.filelabel{display:inline-block}.muted{font-size:13px}.hidden{display:none!important}input[type=file]{display:none}select{padding:10px;border:1px solid #ccd9d0;border-radius:9px;background:#fff}.status{padding:12px;border-radius:10px;background:#eef5f0;margin-top:12px;white-space:pre-wrap}.result{white-space:pre-wrap;line-height:1.8}.meta{font-size:13px;color:#66766d}
+</style>
+</head>
+<body><div class="wrap">
+<header class="panel"><div class="brand">JELET ACADEMY</div><h1>অনলাইন খাতা মূল্যায়ন</h1><p>Google দিয়ে লগইন করে উত্তরপত্রের PDF অথবা ছবি জমা দিন। মূল্যায়নের রিপোর্ট এখানেই পাবেন।</p><div id="authBox"><button id="login" class="google">Google দিয়ে লগইন করুন</button></div><div id="userBox" class="hidden"><span id="userEmail" class="meta"></span> <button id="logout" style="float:right">Logout</button></div></header>
+<section id="work" class="panel hidden"><h2>উত্তরপত্র জমা দিন</h2><p class="muted">একটি PDF, JPG অথবা PNG ফাইল; সর্বোচ্চ ১৮ MB।</p><label class="filelabel" for="file">ফাইল নির্বাচন করুন</label><input id="file" type="file" accept="application/pdf,image/png,image/jpeg"><p id="fileName" class="meta">কোনো ফাইল নির্বাচন করা হয়নি</p><label for="marks">পূর্ণমান: </label><select id="marks"><option>5</option><option>7</option><option>8</option><option selected>10</option></select><button id="submit" class="primary" disabled>খাতা জমা দিন ও মূল্যায়ন করুন</button><div id="status" class="status hidden" role="status"></div></section>
+<section id="result" class="panel hidden"><h2>মূল্যায়ন রিপোর্ট</h2><div id="report" class="result"></div><button id="print" style="margin-top:16px">রিপোর্ট প্রিন্ট / PDF</button></section>
+<footer class="meta" style="text-align:center">Prepared by Sandip Sir · JELET Academy</footer></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const URL='https://ksldwwmrldwsoemhnlbe.supabase.co';
+const KEY='sb_publishable_IwH_wgT1tfxDoY5ZtCdgPQ_QaHCZsp0';
+const supabase=window.supabase.createClient(URL,KEY);
+const $=id=>document.getElementById(id);let chosen=null;
+function say(t){$('status').textContent=t;$('status').classList.remove('hidden')}
+async function refresh(){const {data:{session}}=await supabase.auth.getSession();const yes=!!session;$('authBox').classList.toggle('hidden',yes);$('userBox').classList.toggle('hidden',!yes);$('work').classList.toggle('hidden',!yes);if(yes)$('userEmail').textContent=session.user.email||'Google account';}
+$('login').onclick=async()=>{const {error}=await supabase.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});if(error)alert(error.message)};
+$('logout').onclick=async()=>{await supabase.auth.signOut();$('result').classList.add('hidden');await refresh()};
+$('file').onchange=e=>{chosen=e.target.files[0]||null;$('fileName').textContent=chosen?chosen.name+' ('+(chosen.size/1048576).toFixed(2)+' MB)':'কোনো ফাইল নির্বাচন করা হয়নি';$('submit').disabled=!chosen};
+$('submit').onclick=async()=>{if(!chosen)return;if(chosen.size>18*1024*1024){say('ফাইল ১৮ MB-এর বেশি। ছোট ফাইল দিন।');return}if(!['application/pdf','image/png','image/jpeg'].includes(chosen.type)){say('শুধুমাত্র PDF, PNG বা JPG ফাইল দিন।');return}
+const {data:{session}}=await supabase.auth.getSession();if(!session){say('সেশন শেষ হয়েছে। আবার Google দিয়ে লগইন করুন।');await refresh();return}
+const btn=$('submit');btn.disabled=true;btn.textContent='মূল্যায়ন চলছে…';say('উত্তরপত্র পাঠানো হয়েছে। মূল্যায়ন শেষ হওয়া পর্যন্ত অপেক্ষা করুন।');
+try{const fd=new FormData();fd.append('file',chosen);fd.append('marks',$('marks').value);fd.append('filename',chosen.name);
+const res=await fetch(URL+'/functions/v1/evaluate-answer',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:KEY},body:fd});const data=await res.json();if(!res.ok)throw new Error(data.error||'মূল্যায়ন করা যায়নি');$('report').textContent=data.evaluation;$('result').classList.remove('hidden');$('result').scrollIntoView({behavior:'smooth'});say('মূল্যায়ন সম্পন্ন। রিপোর্ট নিচে দেওয়া হয়েছে।');
+}catch(e){say('সমস্যা: '+e.message)}finally{btn.disabled=false;btn.textContent='খাতা জমা দিন ও মূল্যায়ন করুন'}};
+$('print').onclick=()=>window.print();supabase.auth.onAuthStateChange(()=>refresh());refresh();
+</script></body></html>
