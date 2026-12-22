@@ -16,6 +16,7 @@
 <script>
 const URL='https://ksldwwmrldwsoemhnlbe.supabase.co';
 const KEY='sb_publishable_IwH_wgT1tfxDoY5ZtCdgPQ_QaHCZsp0';
+const $=id=>document.getElementById(id);
 const loginStatus=document.getElementById('loginStatus');
 if(!window.supabase){loginStatus.textContent='লগইন পরিষেবা লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজটি আবার খুলুন।';document.getElementById('login').disabled=true;}
 
@@ -28,7 +29,7 @@ $('login').onclick=async()=>{
   if(error)throw error;
  }catch(e){loginStatus.textContent='লগইন শুরু হয়নি: '+(e?.message||String(e));b.disabled=false;}
 };
-const $=id=>document.getElementById(id);let chosen=null;
+let chosen=null;
 function say(t){$('status').textContent=t;$('status').classList.remove('hidden')}
 async function refresh(){if(!supabase)return;const {data:{session},error}=await supabase.auth.getSession();if(error){loginStatus.textContent='সেশন পরীক্ষা করা যায়নি: '+error.message;return;}const yes=!!session;$('authBox').classList.toggle('hidden',yes);$('userBox').classList.toggle('hidden',!yes);$('work').classList.toggle('hidden',!yes);if(yes)$('userEmail').textContent=session.user.email||'Google account';}
 $('logout').onclick=async()=>{await supabase.auth.signOut();$('result').classList.add('hidden');await refresh()};
