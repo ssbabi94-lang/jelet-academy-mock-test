@@ -24,13 +24,30 @@ async function initializeLogin(){
  loginButton.disabled=true;
  loginStatus.textContent='লগইন পরিষেবা প্রস্তুত হচ্ছে…';
  try{
-  try{await loadSupabase('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');}
-  catch(first){await loadSupabase('https://unpkg.com/@supabase/supabase-js@2');}
-  if(!window.supabase)throw new Error('Supabase SDK পাওয়া যায়নি।');
-  supabase=window.supabase.createClient(URL,KEY);
+  let createClient=null;
+  try{
+   await loadSupabase('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2');
+   createClient=window.supabase?.createClient;
+  }catch(first){}
+  if(!createClient){
+   try{
+    await loadSupabase('https://unpkg.com/@supabase/supabase-js@2');
+    createClient=window.supabase?.createClient;
+   }catch(second){}
+  }
+  if(!createClient){
+   const mod=await import('https://esm.sh/@supabase/supabase-js@2');
+   createClient=mod.createClient;
+  }
+  if(!createClient)throw new Error('Supabase SDK পাওয়া যায়নি।');
+  supabase=createClient(URL,KEY);
+  supabase.auth.onAuthStateChange(()=>refresh());
+  await refresh();
   loginButton.disabled=false;
   loginStatus.textContent='লগইন শুরু করতে Google বোতামে চাপ দিন।';
- }catch(e){loginStatus.textContent='লগইন পরিষেবা লোড হয়নি। নেটওয়ার্কে CDN access বন্ধ থাকতে পারে।';}
+ }catch(e){
+  loginStatus.textContent='লগইন পরিষেবা লোড হয়নি। এই নেটওয়ার্কে প্রয়োজনীয় JavaScript পরিষেবা ব্লক হচ্ছে।';
+ }
 }
 loginButton.addEventListener('click',async()=>{
  if(!supabase){loginStatus.textContent='লগইন পরিষেবা এখনও প্রস্তুত নয়।';return;}
@@ -53,5 +70,5 @@ const btn=$('submit');btn.disabled=true;btn.textContent='মূল্যায়�
 try{const fd=new FormData();fd.append('file',chosen);fd.append('marks',$('marks').value);fd.append('filename',chosen.name);
 const res=await fetch(URL+'/functions/v1/evaluate-answer',{method:'POST',headers:{Authorization:'Bearer '+session.access_token,apikey:KEY},body:fd});const data=await res.json();if(!res.ok)throw new Error(data.error||'মূল্যায়ন করা যায়নি');$('report').textContent=data.evaluation;$('result').classList.remove('hidden');$('result').scrollIntoView({behavior:'smooth'});say('মূল্যায়ন সম্পন্ন। রিপোর্ট নিচে দেওয়া হয়েছে।');
 }catch(e){say('সমস্যা: '+e.message)}finally{btn.disabled=false;btn.textContent='খাতা জমা দিন ও মূল্যায়ন করুন'}};
-$('print').onclick=()=>window.print();if(supabase){supabase.auth.onAuthStateChange(()=>refresh());refresh();}
+$('print').onclick=()=>window.print();
 </script></body></html>
