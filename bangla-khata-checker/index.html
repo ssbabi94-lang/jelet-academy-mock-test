@@ -1,299 +1,77 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>বাংলা খাতা মূল্যায়ন পোর্টাল | JELET Academy</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>বাংলা খাতা মূল্যায়ন | JELET Academy</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-body { font-family: 'Noto Sans Bengali', sans-serif; }
-@media print {
-.no-print { display: none !important; }
-body { background: white !important; }
-}
+body{font-family:'Noto Sans Bengali',sans-serif}
+@media print{.no-print{display:none!important}body{background:#fff!important}#pdfContent{box-shadow:none!important;border:0!important}}
 </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen">
-<header class="bg-indigo-900 text-white shadow-md no-print">
-<div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-<div>
-<h1 class="text-xl sm:text-2xl font-bold tracking-wide">JELET Academy — বাংলা বর্ণনামূলক খাতা চেকার</h1>
-<p class="text-indigo-200 text-sm">WBPSC Sub Surveyor ও প্রতিযোগিতামূলক পরীক্ষার মান অনুযায়ী মূল্যায়ন • Prepared by Sandip Sir, JELET Academy</p>
-</div>
-<div class="flex items-center gap-3">
-<span id="limitBadge" class="bg-indigo-700 px-3 py-1 rounded-full text-xs font-semibold">আজকের বাকি সুযোগ: ৩/৩</span>
-<button onclick="openSetupModal()" class="bg-white/15 hover:bg-white/25 px-3 py-1 rounded-lg text-xs font-medium transition">API / প্রোফাইল</button>
-</div>
-</div>
-</header>
-<main class="max-w-5xl mx-auto px-4 py-6 space-y-6">
-<section id="setupCard" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 no-print">
-<div class="max-w-xl mx-auto space-y-4">
-<h2 class="text-lg font-bold text-indigo-900">প্রোফাইল সেটআপ (এই ব্রাউজারে)</h2>
-<p class="text-sm text-slate-600">
-এই পোর্টালে খাতা চেক আপনার ব্রাউজার থেকেই শুরু হয়। আপনার নাম, ইমেইল ও Google AI Studio API Key এই ব্রাউজারের localStorage-এ সংরক্ষিত থাকবে। API Key সরাসরি Google Gemini API-তে পাঠানো হয়; JELET Academy-র কোনো সার্ভারে পাঠানো হয় না। নিজের ব্যক্তিগত ডিভাইসেই ব্যবহার করুন।
-</p>
-<div class="grid sm:grid-cols-2 gap-3">
-<div>
-<label class="block text-xs font-semibold mb-1 text-slate-700">আপনার নাম</label>
-<input id="studentName" type="text" placeholder="যেমন: অনির্বাণ রায়" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-</div>
-<div>
-<label class="block text-xs font-semibold mb-1 text-slate-700">আপনার Gmail আইডি</label>
-<input id="studentEmail" type="email" placeholder="example@gmail.com" class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-</div>
-</div>
-<div>
-<label class="block text-xs font-semibold mb-1 text-slate-700">নিজস্ব ফ্রি API Key (Google AI Studio থেকে)</label>
-<input id="userApiKey" type="password" placeholder="AIzaSy..." class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none">
-<p class="text-xs text-slate-500 mt-1">
-কীভাবে পাবেন? <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-indigo-600 underline font-medium">aistudio.google.com/app/apikey</a> -এ নিজের Gmail দিয়ে লগইন করে "Create API key"-তে ক্লিক করুন।
-</p>
-</div>
-<button onclick="saveSetup()" class="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-semibold py-2.5 rounded-lg transition">
-সেভ করে খাতা চেক শুরু করুন
-</button>
-</div>
-</section>
+<header class="bg-indigo-900 text-white shadow-md no-print"><div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
+<div><h1 class="text-xl sm:text-2xl font-bold">JELET Academy — বাংলা খাতা মূল্যায়ন</h1><p class="text-indigo-200 text-sm">Prepared by Sandip Sir, JELET Academy</p></div>
+<div class="flex items-center gap-3"><span id="limitBadge" class="bg-indigo-700 px-3 py-1 rounded-full text-xs">আজকের বাকি সুযোগ: ৩/৩</span><button onclick="openSetup()" class="bg-white/15 px-3 py-1 rounded-lg text-xs">প্রোফাইল / API</button></div>
+</div></header>
+<main class="max-w-4xl mx-auto px-4 py-6 space-y-6">
+<section id="setupCard" class="bg-white rounded-2xl shadow-sm border p-6 no-print"><div class="max-w-xl mx-auto space-y-4">
+<h2 class="text-lg font-bold text-indigo-900">শিক্ষার্থীর প্রোফাইল</h2>
+<div><label class="block text-sm font-semibold mb-1">আপনার নাম</label><input id="studentName" class="w-full border rounded-lg px-3 py-2" placeholder="আপনার নাম লিখুন"></div>
+<div><label class="block text-sm font-semibold mb-1">Google AI Studio API Key</label><input id="userApiKey" type="password" class="w-full border rounded-lg px-3 py-2" placeholder="AIzaSy...">
+<p class="text-xs text-slate-500 mt-1">প্রথমবার একবারই দিতে হবে। নিজের Google AI Studio API Key ব্যবহার করুন। <a class="text-indigo-600 underline" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">API Key তৈরি / দেখুন</a>। এই ব্রাউজারে সংরক্ষিত থাকবে।</p></div>
+<p class="text-xs text-amber-700 bg-amber-50 rounded-lg p-3">নিরাপত্তা: API Key এই ব্রাউজারে থাকে এবং সরাসরি Google Gemini-তে পাঠানো হয়; JELET Academy সার্ভারে পাঠানো হয় না। পাবলিক/শেয়ারড ডিভাইসে ব্যবহার করবেন না।</p>
+<button onclick="saveSetup()" class="w-full bg-indigo-800 hover:bg-indigo-900 text-white font-semibold py-3 rounded-lg">সেভ করে পোর্টালে প্রবেশ করুন</button>
+</div></section>
 <section id="workspace" class="hidden space-y-6">
-<div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4 no-print">
-<div class="flex flex-wrap items-center justify-between gap-2">
-<h2 class="text-lg font-bold text-indigo-900">প্রশ্ন ও উত্তর জমা দিন</h2>
-<div class="flex items-center gap-2 text-sm">
-<label class="font-semibold text-slate-700">পূর্ণমান:</label>
-<select id="fullMarks" class="border border-slate-300 rounded-lg px-2 py-1 text-sm">
-<option value="10">১০ নম্বর</option>
-<option value="15">১৫ নম্বর</option>
-<option value="20">২০ নম্বর</option>
-<option value="25" selected>২৫ নম্বর</option>
-</select>
+<div class="bg-white rounded-2xl shadow-sm border p-5 sm:p-6 space-y-5 no-print">
+<div class="flex flex-wrap justify-between items-center gap-3"><h2 class="text-lg font-bold text-indigo-900">আপনার উত্তরপত্র আপলোড করুন</h2>
+<div class="flex items-center gap-2"><label for="fullMarks" class="text-sm font-semibold">পূর্ণমান:</label><select id="fullMarks" class="border rounded-lg px-3 py-2 text-sm"><option value="5">৫ নম্বর</option><option value="7">৭ নম্বর</option><option value="8">৮ নম্বর</option><option value="10" selected>১০ নম্বর</option></select></div></div>
+<div class="border-2 border-dashed border-indigo-300 rounded-xl p-6 text-center bg-indigo-50/40">
+<div class="text-3xl mb-2">📄</div><label for="answerFile" class="inline-block cursor-pointer bg-indigo-700 hover:bg-indigo-800 text-white font-semibold px-5 py-3 rounded-lg">PDF / ছবি আপলোড করুন</label>
+<input id="answerFile" type="file" class="hidden" accept="application/pdf,image/png,image/jpeg">
+<p class="text-sm text-slate-600 mt-3">সমর্থিত ফরম্যাট: PDF, PNG, JPG, JPEG</p><p class="text-xs text-slate-500 mt-1">একটি PDF অথবা একটি ছবি আপলোড করুন (সর্বোচ্চ ১৮ MB)।</p>
+<div id="fileInfo" class="hidden mt-4 text-sm font-medium text-emerald-700"></div>
+<button id="removeFile" onclick="clearFile()" class="hidden mt-2 text-xs text-red-600 underline">ফাইল সরান</button>
 </div>
-</div>
-<div>
-<label class="block text-sm font-semibold mb-1 text-slate-700">প্রশ্ন (যেমন: পত্র রচনা / প্রতিবেদন / বঙ্গানুবাদ / সারাংশ)</label>
-<textarea id="questionInput" rows="2" placeholder="এখানে মূল প্রশ্নটি লিখুন বা পেস্ট করুন (শব্দসীমাসহ)..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none"></textarea>
-</div>
-<div>
-<label class="block text-sm font-semibold mb-1 text-slate-700">আপনার লেখা উত্তর</label>
-<textarea id="answerInput" rows="10" placeholder="এখানে আপনার সম্পূর্ণ বাংলা উত্তরটি লিখুন বা পেস্ট করুন..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-indigo-500 outline-none leading-relaxed"></textarea>
-<div class="flex justify-between text-xs text-slate-500 mt-1">
-<span id="wordCount">শব্দসংখ্যা: ০</span>
-<span>দৈনিক সীমা: প্রতিদিন সর্বোচ্চ ৩টি খাতা</span>
-</div>
-</div>
-<button id="checkBtn" onclick="evaluateAnswer()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow transition flex items-center justify-center gap-2">
-<span>খাতা মূল্যায়ন করুন</span>
-</button>
-<div id="statusMsg" class="hidden text-sm text-center py-2 rounded-lg"></div>
+<button id="checkBtn" onclick="evaluateAnswer()" disabled class="w-full bg-emerald-600 disabled:bg-slate-300 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl">আপলোড করা খাতা জমা দিন ও মূল্যায়ন করুন</button>
+<div id="statusMsg" class="hidden text-sm text-center py-3 px-3 rounded-lg"></div>
+<p class="text-xs text-slate-500 text-center">দৈনিক সর্বোচ্চ ৩টি খাতা মূল্যায়ন করা যাবে।</p>
 </div>
 <div id="resultSection" class="hidden space-y-4">
-<div class="flex justify-end gap-2 no-print">
-<button onclick="downloadPDF()" class="bg-indigo-800 hover:bg-indigo-900 text-white px-4 py-2 rounded-lg text-sm font-semibold shadow">
-PDF রিপোর্ট ডাউনলোড করুন
-</button>
-<button onclick="window.print()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 px-4 py-2 rounded-lg text-sm font-semibold">
-প্রিন্ট করুন
-</button>
-</div>
-<div id="pdfContent" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
-<div class="border-b-2 border-indigo-900 pb-4 mb-5 flex justify-between items-start gap-4">
-<div>
-<h2 class="text-xl font-bold text-indigo-900">JELET Academy — খাতা মূল্যায়ন রিপোর্ট</h2>
-<p class="text-xs text-slate-500">Prepared by Sandip Sir, JELET Academy | WBPSC Descriptive Evaluation</p>
-</div>
-<div class="text-right text-xs text-slate-600">
-<p><strong>পরীক্ষার্থী:</strong> <span id="repName">-</span></p>
-<p><strong>ইমেইল:</strong> <span id="repEmail">-</span></p>
-<p><strong>তারিখ:</strong> <span id="repDate">-</span></p>
-</div>
-</div>
-<div class="mb-4 bg-slate-50 border border-slate-200 rounded-lg p-3 text-sm">
-<p class="font-bold text-slate-700">প্রশ্ন:</p>
-<p id="repQuestion" class="text-slate-800 mt-0.5"></p>
-</div>
-<div id="evaluationOutput" class="prose max-w-none text-sm leading-relaxed text-slate-800 space-y-3 whitespace-pre-wrap"></div>
-<div class="mt-6 pt-3 border-t border-slate-200 text-center text-xs text-slate-400">
-Prepared by Sandip Sir, JELET Academy — এই রিপোর্টটি JELET Academy-এর অনলাইন মূল্যায়ন পোর্টালের মাধ্যমে প্রস্তুত করা হয়েছে।
-</div>
-</div>
-</div>
-</section>
-</main>
+<div class="flex justify-end gap-2 no-print"><button onclick="downloadPDF()" class="bg-indigo-800 text-white px-4 py-2 rounded-lg text-sm font-semibold">রেজাল্ট PDF ডাউনলোড</button><button onclick="window.print()" class="bg-slate-200 px-4 py-2 rounded-lg text-sm">প্রিন্ট</button></div>
+<div id="pdfContent" class="bg-white rounded-2xl shadow-sm border p-6 sm:p-8">
+<div class="border-b-2 border-indigo-900 pb-4 mb-5 flex justify-between gap-4"><div><h2 class="text-xl font-bold text-indigo-900">JELET Academy — খাতা মূল্যায়ন রিপোর্ট</h2><p class="text-xs text-slate-500">Prepared by Sandip Sir, JELET Academy</p></div><div class="text-right text-xs text-slate-600"><p><b>পরীক্ষার্থী:</b> <span id="repName"></span></p><p><b>তারিখ:</b> <span id="repDate"></span></p><p><b>পূর্ণমান:</b> <span id="repMarks"></span></p><p><b>ফাইল:</b> <span id="repFile"></span></p></div></div>
+<div id="evaluationOutput" class="text-sm leading-8 whitespace-pre-wrap break-words"></div>
+<div class="mt-6 pt-3 border-t text-center text-xs text-slate-400">এই রিপোর্টটি JELET Academy-এর অনলাইন মূল্যায়ন পোর্টালের মাধ্যমে প্রস্তুত করা হয়েছে।</div>
+</div></div>
+</section></main>
 <script>
-const DAILY_LIMIT = 3;
-function getTodayKey() {
-const d = new Date();
-return `jelet_eval_count_${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
-}
-function getUsedCount() {
-return parseInt(localStorage.getItem(getTodayKey()) || "0", 10);
-}
-function updateLimitBadge() {
-const used = getUsedCount();
-const left = Math.max(0, DAILY_LIMIT - used);
-const badge = document.getElementById("limitBadge");
-badge.textContent = `আজকের বাকি সুযোগ: ${left}/${DAILY_LIMIT}`;
-badge.className = left > 0
-? "bg-indigo-700 px-3 py-1 rounded-full text-xs font-semibold"
-: "bg-red-600 px-3 py-1 rounded-full text-xs font-semibold";
-}
-function loadSavedSetup() {
-const name = localStorage.getItem("jelet_name") || "";
-const email = localStorage.getItem("jelet_email") || "";
-const key = localStorage.getItem("jelet_key") || "";
-document.getElementById("studentName").value = name;
-document.getElementById("studentEmail").value = email;
-document.getElementById("userApiKey").value = key;
-if (name && email && key) {
-document.getElementById("setupCard").classList.add("hidden");
-document.getElementById("workspace").classList.remove("hidden");
-}
-updateLimitBadge();
-}
-function openSetupModal() {
-document.getElementById("setupCard").classList.remove("hidden");
-}
-function saveSetup() {
-const name = document.getElementById("studentName").value.trim();
-const email = document.getElementById("studentEmail").value.trim();
-const key = document.getElementById("userApiKey").value.trim();
-if (!name || !email || !key) {
-alert("দয়া করে নাম, Gmail আইডি এবং API Key — তিনটিই সঠিকভাবে দিন।");
-return;
-}
-localStorage.setItem("jelet_name", name);
-localStorage.setItem("jelet_email", email);
-localStorage.setItem("jelet_key", key);
-document.getElementById("setupCard").classList.add("hidden");
-document.getElementById("workspace").classList.remove("hidden");
-updateLimitBadge();
-}
-document.getElementById("answerInput").addEventListener("input", function () {
-const text = this.value.trim();
-const words = text ? text.split(/\s+/).length : 0;
-document.getElementById("wordCount").textContent = `শব্দসংখ্যা: ${words}`;
-});
-function showStatus(msg, isError = false) {
-const el = document.getElementById("statusMsg");
-el.textContent = msg;
-el.className = isError
-? "text-sm text-center py-2 px-3 rounded-lg bg-red-50 text-red-700 border border-red-200"
-: "text-sm text-center py-2 px-3 rounded-lg bg-indigo-50 text-indigo-700 border border-indigo-200";
-el.classList.remove("hidden");
-}
-async function evaluateAnswer() {
-const used = getUsedCount();
-if (used >= DAILY_LIMIT) {
-showStatus("আপনার আজকের ৩টি খাতা চেকের সীমা শেষ হয়ে গেছে। আগামীকাল আবার চেষ্টা করুন।", true);
-return;
-}
-const apiKey = localStorage.getItem("jelet_key");
-const question = document.getElementById("questionInput").value.trim();
-const answer = document.getElementById("answerInput").value.trim();
-const fullMarks = document.getElementById("fullMarks").value;
-if (!apiKey) {
-openSetupModal();
-showStatus("আগে আপনার API Key সেভ করুন।", true);
-return;
-}
-if (!question || !answer) {
-showStatus("প্রশ্ন এবং উত্তর — দুটিই লেখা বাধ্যতামূলক।", true);
-return;
-}
-const btn = document.getElementById("checkBtn");
-btn.disabled = true;
-btn.innerHTML = "<span>খাতা মূল্যায়ন করা হচ্ছে, অনুগ্রহ করে অপেক্ষা করুন...</span>";
-showStatus("আপনার উত্তরটি WBPSC-এর মান অনুযায়ী যাচাই করা হচ্ছে...");
-const promptText = `
-তুমি WBPSC (পশ্চিমবঙ্গ পাবলিক সার্ভিস কমিশন) বাংলা বর্ণনামূলক (Descriptive) পরীক্ষার একজন অভিজ্ঞ পরীক্ষক।
-পূর্ণমান: ${fullMarks} নম্বর।
-প্রশ্ন:
-${question}
-পরীক্ষার্থীর উত্তর:
-${answer}
-দয়া করে নিচের ফরম্যাটে পরিষ্কার ও সহজ বাংলায় খাতাটি মূল্যায়ন করো (কোনো markdown # বা অতিরিক্ত * চিহ্ন ছাড়া প্লেইন সুন্দর টেক্সটে সাজিয়ে দাও):
-১. সম্ভাব্য প্রাপ্ত নম্বর: (যেমন: X / ${fullMarks}) এবং এক লাইনে সার্বিক মন্তব্য।
-২. কাঠামো ও নিয়মাবলি যাচাই: (পরিচয় গোপন রাখা, প্রাপক/বিষয়/সমাপ্তি, অনুচ্ছেদ বিন্যাস ইত্যাদি ঠিক আছে কিনা)।
-৩. শব্দসীমা ও প্রাসঙ্গিকতা: (শব্দসীমা মানা হয়েছে কিনা ও বক্তব্য প্রাসঙ্গিক কিনা)।
-৪. ভাষা, বানান ও ব্যাকরণগত ভুল: (যদি কোনো ভুল বা অপ্রমিত প্রয়োগ থাকে, তা নির্দিষ্ট করে দেখাও ও সঠিক রূপ লেখো)।
-৫. কীভাবে নম্বর আরও বাড়ানো যাবে: (৩–৪টি নির্দিষ্ট ও বাস্তবসম্মত উন্নতির পরামর্শ)।
-`;
-try {
-const controller = new AbortController();
-const timeoutId = setTimeout(() => controller.abort(), 90000);
-let response;
-try {
-response = await fetch(
-`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
-{
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] }),
-signal: controller.signal
-}
-);
-} catch (networkError) {
-if (networkError.name === "AbortError") throw new Error("সময় শেষ হয়ে গেছে। ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।");
-throw new Error("Google API-তে সংযোগ করা যায়নি। ইন্টারনেট ও API Key restriction পরীক্ষা করুন।");
-} finally {
-clearTimeout(timeoutId);
-}
-let data;
-try {
-data = await response.json();
-} catch (_) {
-throw new Error("Google API থেকে সঠিক JSON response পাওয়া যায়নি। আবার চেষ্টা করুন।");
-}
-if (!response.ok) {
-const apiMessage = data?.error?.message || "অজানা API ত্রুটি";
-if (response.status === 400 || response.status === 403) throw new Error(`API Key, permission বা request-এ সমস্যা (${response.status}): ${apiMessage}`);
-if (response.status === 429) throw new Error("Google API rate limit শেষ হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।");
-throw new Error(`Google Gemini API ত্রুটি (${response.status}): ${apiMessage}`);
-}
-const resultText = data?.candidates?.[0]?.content?.parts?.map(part => part.text || "").filter(Boolean).join("\n\n");
-if (!resultText) {
-const reason = data?.promptFeedback?.blockReason || data?.candidates?.[0]?.finishReason;
-throw new Error(reason ? `Google নিরাপত্তা/কনটেন্ট নীতির কারণে উত্তর তৈরি হয়নি (${reason})। প্রশ্ন বা উত্তর সম্পাদনা করে আবার চেষ্টা করুন।` : "Gemini থেকে কোনো মূল্যায়ন পাওয়া যায়নি। আবার চেষ্টা করুন।");
-}
-localStorage.setItem(getTodayKey(), String(used + 1));
-updateLimitBadge();
-document.getElementById("repName").textContent = localStorage.getItem("jelet_name") || "-";
-document.getElementById("repEmail").textContent = localStorage.getItem("jelet_email") || "-";
-document.getElementById("repDate").textContent = new Date().toLocaleDateString("bn-IN");
-document.getElementById("repQuestion").textContent = question;
-document.getElementById("evaluationOutput").textContent = resultText;
-document.getElementById("resultSection").classList.remove("hidden");
-document.getElementById("statusMsg").classList.add("hidden");
-document.getElementById("resultSection").scrollIntoView({ behavior: "smooth" });
-} catch (err) {
-showStatus("ত্রুটি: " + err.message, true);
-} finally {
-btn.disabled = false;
-btn.innerHTML = "<span>খাতা মূল্যায়ন করুন</span>";
-}
-}
-function downloadPDF() {
-const element = document.getElementById("pdfContent");
-const name = (localStorage.getItem("jelet_name") || "student").replace(/\\s+/g, "_");
-if (typeof window.html2pdf !== "function") {
-showStatus("PDF লাইব্রেরি লোড হয়নি। Print বাটনে ক্লিক করে 'Save as PDF' নির্বাচন করুন।", true);
-window.print();
-return;
-}
-const opt = {
-margin: 10,
-filename: `JELET_Academy_Bengali_Report_${name}.pdf`,
-image: { type: "jpeg", quality: 0.98 },
-html2canvas: { scale: 2, useCORS: true },
-jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-};
-window.html2pdf().set(opt).from(element).save().catch(() => {
-showStatus("PDF তৈরি করা যায়নি। Print বাটনে ক্লিক করে 'Save as PDF' নির্বাচন করুন।", true);
-});
-}
-loadSavedSetup();
-</script>
-</body>
-</html>
+const DAILY_LIMIT=3, MAX_FILE_BYTES=18*1024*1024;
+let selectedFile=null;
+function todayKey(){const d=new Date();return 'jelet_eval_count_'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function usedCount(){return Number(localStorage.getItem(todayKey())||0)}
+function updateBadge(){const left=Math.max(0,DAILY_LIMIT-usedCount()),el=document.getElementById('limitBadge');el.textContent='আজকের বাকি সুযোগ: '+left+'/'+DAILY_LIMIT;el.className=(left?'bg-indigo-700':'bg-red-600')+' px-3 py-1 rounded-full text-xs'}
+function loadSetup(){const n=localStorage.getItem('jelet_name')||'',k=localStorage.getItem('jelet_key')||'';document.getElementById('studentName').value=n;document.getElementById('userApiKey').value=k;if(n&&k){document.getElementById('setupCard').classList.add('hidden');document.getElementById('workspace').classList.remove('hidden')}updateBadge()}
+function openSetup(){document.getElementById('setupCard').classList.remove('hidden');document.getElementById('workspace').classList.add('hidden')}
+function saveSetup(){const n=document.getElementById('studentName').value.trim(),k=document.getElementById('userApiKey').value.trim();if(!n||!k){alert('আপনার নাম এবং API Key দিন।');return}localStorage.setItem('jelet_name',n);localStorage.setItem('jelet_key',k);document.getElementById('setupCard').classList.add('hidden');document.getElementById('workspace').classList.remove('hidden');updateBadge()}
+function status(msg,err=false){const e=document.getElementById('statusMsg');e.textContent=msg;e.className='text-sm text-center py-3 px-3 rounded-lg '+(err?'bg-red-50 text-red-700':'bg-indigo-50 text-indigo-700')}
+document.getElementById('answerFile').addEventListener('change',e=>{const f=e.target.files&&e.target.files[0];selectedFile=null;document.getElementById('checkBtn').disabled=true;document.getElementById('fileInfo').classList.add('hidden');document.getElementById('removeFile').classList.add('hidden');if(!f)return;const allowed=['application/pdf','image/png','image/jpeg'];if(!allowed.includes(f.type)){status('শুধুমাত্র PDF, PNG, JPG বা JPEG ফাইল আপলোড করুন।',true);e.target.value='';return}if(f.size>MAX_FILE_BYTES){status('ফাইলটি ১৮ MB-এর বেশি। ছোট ফাইল আপলোড করুন।',true);e.target.value='';return}selectedFile=f;const info=document.getElementById('fileInfo');info.textContent='নির্বাচিত ফাইল: '+f.name+' ('+(f.size/1024/1024).toFixed(2)+' MB)';info.classList.remove('hidden');document.getElementById('removeFile').classList.remove('hidden');document.getElementById('checkBtn').disabled=false;document.getElementById('statusMsg').classList.add('hidden')});
+function clearFile(){selectedFile=null;document.getElementById('answerFile').value='';document.getElementById('fileInfo').classList.add('hidden');document.getElementById('removeFile').classList.add('hidden');document.getElementById('checkBtn').disabled=true}
+function toBase64(file){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(String(r.result).split(',')[1]);r.onerror=()=>reject(new Error('ফাইল পড়া যায়নি। আবার আপলোড করুন।'));r.readAsDataURL(file)})}
+async function evaluateAnswer(){if(!selectedFile){status('আগে উত্তরপত্রের PDF অথবা ছবি আপলোড করুন।',true);return}if(usedCount()>=DAILY_LIMIT){status('আজকের ৩টি খাতা মূল্যায়নের সীমা শেষ। আগামীকাল আবার চেষ্টা করুন।',true);return}
+const key=localStorage.getItem('jelet_key'),name=localStorage.getItem('jelet_name')||'শিক্ষার্থী',marks=document.getElementById('fullMarks').value;if(!key){openSetup();status('প্রথমে প্রোফাইল সেটআপ করুন।',true);return}
+const file=selectedFile,btn=document.getElementById('checkBtn');btn.disabled=true;btn.textContent='খাতা মূল্যায়ন করা হচ্ছে...';status('আপলোড করা উত্তরপত্র পড়া ও মূল্যায়ন করা হচ্ছে। অনুগ্রহ করে অপেক্ষা করুন।');
+try{const b64=await toBase64(file);const prompt='তুমি WBPSC ও পশ্চিমবঙ্গের প্রতিযোগিতামূলক পরীক্ষার বাংলা বর্ণনামূলক খাতার অভিজ্ঞ পরীক্ষক। সংযুক্ত PDF/ছবিতে পরীক্ষার্থীর হাতে লেখা উত্তরপত্র আছে। পূর্ণমান '+marks+'। পুরো ফাইলের সব পৃষ্ঠা মনোযোগ দিয়ে পড়বে। প্রশ্ন উত্তরপত্রে থাকলে সেটি শনাক্ত করবে; না থাকলে উত্তর থেকে বিষয় বুঝে মূল্যায়ন করবে এবং প্রশ্ন অনুপস্থিত—এ কথা উল্লেখ করবে। হাতের লেখা অস্পষ্ট হলে অনুমান করে ভুল তথ্য লিখবে না; অস্পষ্ট অংশ জানাবে। প্রাসঙ্গিকতা, তথ্যের সঠিকতা, ভাষা, বানান, ব্যাকরণ, উপস্থাপনা ও পরীক্ষার মান বিবেচনা করে বাস্তবসম্মত নম্বর দেবে; পূর্ণমানের বেশি নম্বর দেবে না। সুন্দর বাংলায় রিপোর্ট দাও: ১) প্রাপ্ত নম্বর / '+marks+' ও সার্বিক মন্তব্য; ২) উত্তরের বিষয়বস্তু ও যথার্থতা; ৩) ভাষা, বানান ও ব্যাকরণগত ভুল (সংশোধনসহ); ৪) উপস্থাপনা ও কাঠামো; ৫) নম্বর বাড়ানোর নির্দিষ্ট পরামর্শ। কোনো ভুল পৃষ্ঠা বা অদেখা লেখা সম্পর্কে দাবি করবে না।';
+const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),120000);let response,data;
+try{response=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{parts:[{text:prompt},{inlineData:{mimeType:file.type,data:b64}}]}],generationConfig:{temperature:0.2}}),signal:controller.signal})}finally{clearTimeout(timer)}
+try{data=await response.json()}catch(_){throw new Error('Google API থেকে সঠিক উত্তর পাওয়া যায়নি।')}
+if(!response.ok)throw new Error('Gemini API ত্রুটি ('+response.status+'): '+(data?.error?.message||'API Key বা permission পরীক্ষা করুন।'));
+const output=data?.candidates?.[0]?.content?.parts?.map(p=>p.text||'').filter(Boolean).join('\n\n');if(!output)throw new Error('AI মূল্যায়ন তৈরি করতে পারেনি। ফাইল পরিষ্কার কি না দেখে আবার চেষ্টা করুন।');
+localStorage.setItem(todayKey(),String(usedCount()+1));updateBadge();document.getElementById('repName').textContent=name;document.getElementById('repDate').textContent=new Date().toLocaleDateString('bn-IN');document.getElementById('repMarks').textContent=marks;document.getElementById('repFile').textContent=file.name;document.getElementById('evaluationOutput').textContent=output;document.getElementById('resultSection').classList.remove('hidden');document.getElementById('statusMsg').classList.add('hidden');document.getElementById('resultSection').scrollIntoView({behavior:'smooth'});
+}catch(err){status('ত্রুটি: '+(err.name==='AbortError'?'সময় শেষ। ইন্টারনেট পরীক্ষা করে আবার চেষ্টা করুন।':err.message),true)}finally{btn.disabled=!selectedFile;btn.textContent='আপলোড করা খাতা জমা দিন ও মূল্যায়ন করুন'}}
+function downloadPDF(){const el=document.getElementById('pdfContent'),safe=(localStorage.getItem('jelet_name')||'student').replace(/[^\p{L}\p{N}_-]+/gu,'_');if(typeof window.html2pdf!=='function'){status('PDF লাইব্রেরি লোড হয়নি। Print করে Save as PDF নির্বাচন করুন।',true);window.print();return}window.html2pdf().set({margin:10,filename:'JELET_Academy_Report_'+safe+'.pdf',image:{type:'jpeg',quality:.98},html2canvas:{scale:2,useCORS:true},jsPDF:{unit:'mm',format:'a4',orientation:'portrait'}}).from(el).save().catch(()=>{status('PDF তৈরি হয়নি। Print করে Save as PDF নির্বাচন করুন।',true)})}
+loadSetup();
+</script></body></html>
