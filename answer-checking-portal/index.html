@@ -44,7 +44,7 @@ async function initializeLogin(){
 }
 loginButton.addEventListener('click',async()=>{
  loginButton.disabled=true;loginStatus.textContent='Google-এ সংযোগ করা হচ্ছে…';
- try{const verifier=randomVerifier();sessionStorage.setItem('jelet_pkce_verifier',verifier);const ch=await challenge(verifier);const u=new URL(URL+'/auth/v1/authorize');u.searchParams.set('provider','google');u.searchParams.set('redirect_to',REDIRECT);u.searchParams.set('code_challenge',ch);u.searchParams.set('code_challenge_method','s256');location.href=u.toString()}
+ try{const verifier=randomVerifier();sessionStorage.setItem('jelet_pkce_verifier',verifier);const ch=await challenge(verifier);const u=new window.URL(URL+'/auth/v1/authorize');u.searchParams.set('provider','google');u.searchParams.set('redirect_to',REDIRECT);u.searchParams.set('code_challenge',ch);u.searchParams.set('code_challenge_method','s256');location.href=u.toString()}
  catch(e){loginStatus.textContent='লগইন শুরু হয়নি: '+e.message;loginButton.disabled=false}
 });
 initializeLogin();
