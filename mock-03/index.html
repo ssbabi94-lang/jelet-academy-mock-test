@@ -228,10 +228,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
             <div class="flex items-center gap-2.5">
               <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-bold">
-                Question <span id="q-number">1</span> of <span id="q-total-count">30</span>
+                Question <span id="q-number">1</span> of <span id="q-total-count">50</span>
               </span>
               <span id="q-subject-badge" class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
-                Land Law &amp; Records
+                Curve Setting
               </span>
               <span id="q-review-tag" class="hidden px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold">
                 Marked for Review
@@ -471,7 +471,7 @@
   <!-- ===================================================================== -->
   <script>
     /*************************************************************************
-     * 1. GOOGLE SHEET & EXAM CONFIGURATION (MOCK TEST 02 — 50 MARKS)
+     * 1. GOOGLE SHEET & EXAM CONFIGURATION (MOCK TEST 03 — 50 MARKS)
      *************************************************************************/
     const GOOGLE_SHEET_ID = "";
     const GOOGLE_SHEET_CSV_URLS = [];
@@ -490,7 +490,7 @@
     };
 
     /*************************************************************************
-     * 2. BUILT-IN 50-QUESTION BANK (BRAND NEW SET FOR MOCK TEST 02)
+     * 2. BUILT-IN 50-QUESTION BANK (50-QUESTION CURVE SETTING PYQ BANK)
      *************************************************************************/
     const FALLBACK_QUESTIONS = [
   {
@@ -1182,7 +1182,7 @@
       document.getElementById("login-marking-badge").textContent =
         "+" + EXAM_CONFIG.POSITIVE_MARK.toFixed(2) + " / -" + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2) + " Marks";
       document.getElementById("instruction-qcount").textContent =
-        "Total " + count + " MCQs covering Land Law & Land Records, Curve Setting & Curve Setting.";
+        "Total " + count + " Curve Setting MCQs covering circular curves, transition curves and curve setting methods.";
       document.getElementById("instruction-duration").textContent =
         "Duration is strictly " + EXAM_CONFIG.durationMinutes + " minutes. Exam auto-submits when time runs out.";
     }
@@ -1820,11 +1820,6 @@
       const loginForm = document.getElementById("login-form");
       if (loginForm) {
         loginForm.addEventListener("submit", handleExamStart);
-      }
-
-      const startBtn = document.getElementById("start-exam-btn");
-      if (startBtn) {
-        startBtn.addEventListener("click", handleExamStart);
       }
 
       const togglePassBtn = document.getElementById("toggle-password");
