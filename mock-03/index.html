@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JELET Academy — WBPSC Sub Surveyor Mock Test 03 (100 Marks)</title>
+  <title>JELET Academy — WBPSC Sub Surveyor Mock Test</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans Bengali -->
@@ -38,6 +38,23 @@
     .timer-urgent {
       animation: pulse-urgent 1s cubic-bezier(0.4, 0, 0.6, 1) infinite;
     }
+   
+    *, *::before, *::after { box-sizing:border-box; }
+    .hidden { display:none !important; }
+    body { overflow-wrap:anywhere; }
+    #exam-screen main > *, #options-container button > span:last-child { min-width:0; }
+    #confirm-modal > div { max-height:90vh; overflow:auto; }
+    @media(max-width:767px) {
+      #login-form input { font-size:16px; }
+      #exam-screen main { padding:12px; gap:12px; }
+      #exam-screen aside { position:static; padding:12px; }
+      #exam-screen header > div { gap:8px; padding:8px 12px; }
+      #exam-screen header > div > div:last-child { flex-wrap:wrap; }
+      #q-text { scroll-margin-top:140px; }
+      #palette-grid button, #exam-screen button, #confirm-modal button { min-height:44px; }
+      #result-screen .review-filter-btn { white-space:normal; padding:8px; }
+    }
+    @media(prefers-reduced-motion:reduce) { .timer-urgent { animation:none; } }
   </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-blue-600 selection:text-white">
@@ -55,18 +72,18 @@
           </span>
           <span id="sheet-sync-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold">
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-            100 Questions Ready
+            50 Questions Ready
           </span>
         </div>
         <h1 id="portal-exam-title" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
           WBPSC Sub Surveyor Mock Test - 03
         </h1>
         <p class="mt-1.5 text-xs sm:text-sm text-slate-300 font-medium">
-          70 Surveyor PYQ (KPSC) + 30 Land Law, Cadastral &amp; Cartography
+          Advertisement No. 22/2024 • Curve Setting &amp; Transition Curves
         </p>
         <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5 text-xs text-slate-200">
-          <span id="login-qcount-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">100 Questions (100 Marks)</span>
-          <span id="login-duration-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">100 Minutes</span>
+          <span id="login-qcount-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">50 Questions (50 Marks)</span>
+          <span id="login-duration-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">50 Minutes</span>
           <span id="login-marking-badge" class="bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700 font-medium">+1.00 / -0.25 Marks</span>
         </div>
       </div>
@@ -136,9 +153,9 @@
         <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 space-y-1">
           <p class="font-semibold text-slate-800">Exam Instructions:</p>
           <ul class="list-disc list-inside space-y-1">
-            <li id="instruction-qcount">Total 100 MCQs: 70 from Surveyor PYQ PDF + 10 Land Law + 10 Cadastral Survey + 10 Cartography.</li>
+            <li id="instruction-qcount">Total 50 MCQs on Curve Setting, Circular Curves, Transition Curves &amp; Vertical Curves.</li>
             <li>Marking Scheme: <strong>+1.00</strong> for each correct answer, <strong>-0.25</strong> negative mark for each wrong answer, and <strong>0.00</strong> for unattempted.</li>
-            <li id="instruction-duration">Duration is strictly 100 minutes. Exam auto-submits when time runs out.</li>
+            <li id="instruction-duration">Duration is strictly 50 minutes. Exam auto-submits when time runs out.</li>
             <li>Use <strong>Mark for Review</strong> to flag tricky questions or <strong>Clear Response</strong> to avoid negative marking.</li>
           </ul>
         </div>
@@ -173,7 +190,7 @@
             <div class="flex items-center gap-2">
               <span class="font-bold text-sm sm:text-base text-white">JELET Academy</span>
               <span class="hidden sm:inline-block px-2 py-0.5 text-[11px] font-semibold rounded-md bg-blue-600/30 text-blue-300 border border-blue-500/30">
-                Mock Test - 03 (100 Marks)
+                WBPSC Sub Surveyor
               </span>
             </div>
             <p class="text-xs text-slate-300 truncate max-w-[180px] sm:max-w-xs" id="header-student-name">
@@ -188,7 +205,7 @@
             <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
-            <span id="timer-display">100:00</span>
+            <span id="timer-display">50:00</span>
           </div>
 
           <button
@@ -211,10 +228,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-5 border-b border-slate-100">
             <div class="flex items-center gap-2.5">
               <span class="px-3 py-1 rounded-lg bg-slate-900 text-white text-xs sm:text-sm font-bold">
-                Question <span id="q-number">1</span> of <span id="q-total-count">100</span>
+                Question <span id="q-number">1</span> of <span id="q-total-count">30</span>
               </span>
               <span id="q-subject-badge" class="px-3 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-semibold">
-                Surveyor PYQ
+                Land Law &amp; Records
               </span>
               <span id="q-review-tag" class="hidden px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 border border-purple-200 text-xs font-bold">
                 Marked for Review
@@ -282,13 +299,7 @@
         </div>
 
         <!-- Subject Filter Tabs -->
-        <div id="palette-subject-tabs" class="flex flex-wrap gap-1.5 mb-3">
-          <button type="button" data-subj="ALL" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold transition">All</button>
-          <button type="button" data-subj="Surveyor PYQ" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">PYQ (70)</button>
-          <button type="button" data-subj="Land Law & Land Records" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">Land Law</button>
-          <button type="button" data-subj="Cadastral Survey" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">Cadastral</button>
-          <button type="button" data-subj="Cartography" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">Cartography</button>
-        </div>
+        <div id="palette-subject-tabs" class="flex flex-wrap gap-1.5 mb-3"><button type="button" data-subj="ALL" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold transition">All</button><button type="button" data-subj="Curve Setting" class="subj-tab-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 hover:bg-slate-200 text-[11px] font-semibold transition">Curve Setting (50)</button></div>
 
         <!-- Status Legend -->
         <div class="grid grid-cols-3 gap-1.5 text-[11px] mb-4 bg-slate-50 p-2.5 rounded-xl border border-slate-100">
@@ -302,11 +313,11 @@
           </div>
           <div class="flex items-center gap-1.5">
             <span class="w-3 h-3 rounded bg-slate-200 border border-slate-300 inline-block shrink-0"></span>
-            <span class="text-slate-700 font-medium">Left (<span id="count-unanswered">100</span>)</span>
+            <span class="text-slate-700 font-medium">Left (<span id="count-unanswered">50</span>)</span>
           </div>
         </div>
 
-        <!-- 1 to 100 Grid -->
+        <!-- 1 to N Grid -->
         <div id="palette-grid" class="grid grid-cols-6 sm:grid-cols-10 lg:grid-cols-6 gap-2 max-h-64 overflow-y-auto pr-1">
           <!-- Dynamically populated buttons -->
         </div>
@@ -334,7 +345,7 @@
       <div class="mt-4 bg-slate-50 rounded-xl p-4 border border-slate-200 grid grid-cols-3 text-center gap-2">
         <div>
           <p class="text-xs text-slate-500">Total</p>
-          <p id="modal-total-count" class="text-lg font-bold text-slate-900">100</p>
+          <p id="modal-total-count" class="text-lg font-bold text-slate-900">50</p>
         </div>
         <div>
           <p class="text-xs text-emerald-600 font-medium">Answered</p>
@@ -342,7 +353,7 @@
         </div>
         <div>
           <p class="text-xs text-amber-600 font-medium">Unanswered</p>
-          <p id="modal-unanswered-count" class="text-lg font-bold text-amber-600">100</p>
+          <p id="modal-unanswered-count" class="text-lg font-bold text-amber-600">50</p>
         </div>
       </div>
       <div class="mt-6 flex items-center justify-end gap-3">
@@ -396,7 +407,7 @@
       <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 text-center">
         <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 col-span-2 sm:col-span-1">
           <p class="text-xs font-bold text-blue-700 uppercase">Net Score</p>
-          <p id="res-total-score" class="text-xl font-extrabold text-blue-900 mt-1">0.00 / 100</p>
+          <p id="res-total-score" class="text-xl font-extrabold text-blue-900 mt-1">0.00 / 50</p>
         </div>
         <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
           <p class="text-xs font-semibold text-emerald-700 uppercase">Correct</p>
@@ -431,7 +442,7 @@
       <!-- Subject-wise Breakdown -->
       <div class="mt-6 bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
         <h2 class="text-base font-bold text-slate-900 mb-4">Subject-Wise Performance Breakdown</h2>
-        <div id="subject-breakdown" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div id="subject-breakdown" class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <!-- Dynamically populated -->
         </div>
       </div>
@@ -441,7 +452,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h2 class="text-lg sm:text-xl font-bold text-slate-900">Detailed Response &amp; Answer Key Review</h2>
           <div class="flex gap-2 text-xs font-semibold">
-            <button type="button" data-filter="all" id="filter-all-btn" class="review-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white">All (100)</button>
+            <button type="button" data-filter="all" id="filter-all-btn" class="review-filter-btn px-3 py-1.5 rounded-lg bg-slate-900 text-white">All (50)</button>
             <button type="button" data-filter="correct" class="review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300">Correct</button>
             <button type="button" data-filter="wrong" class="review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300">Wrong</button>
             <button type="button" data-filter="unattempted" class="review-filter-btn px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300">Unattempted</button>
@@ -456,14 +467,16 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- APPLICATION LOGIC & 100-QUESTION BANK                                 -->
+  <!-- APPLICATION LOGIC, GOOGLE SHEET SYNC & QUESTION BANK                  -->
   <!-- ===================================================================== -->
   <script>
     /*************************************************************************
-     * 1. EXAM CONFIGURATION (MOCK TEST 03 — 100 MARKS)
+     * 1. GOOGLE SHEET & EXAM CONFIGURATION (MOCK TEST 02 — 50 MARKS)
      *************************************************************************/
-    const DEFAULT_EXAM_PASSWORD = "JELET100";
-    const DEFAULT_DURATION_MINUTES = 100;
+    const GOOGLE_SHEET_ID = "";
+    const GOOGLE_SHEET_CSV_URLS = [];
+    const DEFAULT_EXAM_PASSWORD = "JELET50";
+    const DEFAULT_DURATION_MINUTES = 50;
     const NEGATIVE_MARK = 0.25;
     const POSITIVE_MARK = 1.0;
 
@@ -477,761 +490,610 @@
     };
 
     /*************************************************************************
-     * 2. COMPLETE 100-QUESTION BANK
-     *    - 70 Questions sampled from KPSC Surveyor PYQ PDF (Part 01)
-     *    - 10 Questions: Land Law & Land Records
-     *    - 10 Questions: Cadastral Survey
-     *    - 10 Questions: Cartography
+     * 2. BUILT-IN 50-QUESTION BANK (BRAND NEW SET FOR MOCK TEST 02)
      *************************************************************************/
     const FALLBACK_QUESTIONS = [
-      // --- SECTION A: SURVEYOR PYQ FROM PDF (70 Questions) ---
-      {
-        subject: "Surveyor PYQ",
-        question: "CADD stands for:",
-        options: [
-          "Computer Aided Design and Drafting",
-          "Computer Aided Drawing and Design",
-          "Computer Aided Design and Demonstration",
-          "None of these"
-        ],
-        answer: 0,
-        explanation: "CADD stands for Computer Aided Design and Drafting."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The command in AutoCAD that allows to draw lines at right angles only is:",
-        options: ["Perpend", "Right", "Set", "Ortho"],
-        answer: 3,
-        explanation: "Ortho mode (F8) restricts cursor movement to horizontal and vertical directions (right angles)."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Which command is used to set drawing boundaries in AutoCAD?",
-        options: ["Trim", "Limit", "Exclude", "Border"],
-        answer: 1,
-        explanation: "The LIMITS command sets an invisible rectangular drawing boundary in the current space."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Which command is used to erase a part of an object between two points?",
-        options: ["Close", "Finish", "Complete", "Break"],
-        answer: 3,
-        explanation: "The BREAK command splits an object or erases a segment between two specified points."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "To erase a previously drawn line, which option in the LINE command can be used?",
-        options: ["Erase", "Undo", "Forget", "Remove"],
-        answer: 1,
-        explanation: "The Undo (U) option inside the LINE command removes the most recently drawn line segment."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The command used to join two non-parallel lines by drawing a beveled line is:",
-        options: ["Extend", "Trim", "Chamfer", "Rotate"],
-        answer: 2,
-        explanation: "CHAMFER connects two non-parallel lines with a straight beveled edge."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Function key F10 is used in AutoCAD to toggle:",
-        options: ["Snap ON/OFF", "Grid ON/OFF", "Ortho ON/OFF", "Polar tracking"],
-        answer: 3,
-        explanation: "F10 toggles Polar Tracking ON/OFF in AutoCAD."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Which command is used to exit from a drawing file in AutoCAD?",
-        options: ["Exit", "Quit", "Escape", "None of these"],
-        answer: 1,
-        explanation: "QUIT exits AutoCAD or closes the current drawing session."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Letters and numerals in engineering drawing are designated by their:",
-        options: ["Width", "Height", "Style", "None of these"],
-        answer: 1,
-        explanation: "According to BIS standards, lettering size is designated by the height of capital letters."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Standard size of A2 sheet (trimmed) in mm is:",
-        options: ["841 x 1189", "594 x 841", "297 x 420", "420 x 594"],
-        answer: 3,
-        explanation: "The trimmed size of an A2 drawing sheet is 420 mm x 594 mm."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Which instrument is used to erase a particular spot of a line without erasing the nearby line?",
-        options: ["Eraser", "Trimmer", "Erasing shield", "Sand paper"],
-        answer: 2,
-        explanation: "An erasing shield is a thin metal plate with slots used to isolate the area to be erased."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "It is a curved ruler used for drawing irregular curves:",
-        options: ["Flexible curve", "Stencil", "French curve", "Compass"],
-        answer: 2,
-        explanation: "French curves are rigid plastic templates used to draw smooth irregular curves."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Single stroke lettering recommended by Bureau of Indian Standards for use in engineering drawings is:",
-        options: ["IS 9608-83", "IS 9609-83", "IS 9600-86", "IS 9607-85"],
-        answer: 1,
-        explanation: "IS 9609-1983 specifies lettering standards for engineering drawings."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "When the section plane is inclined to the axis of the cone and cuts all the generators, the section obtained is:",
-        options: ["Ellipse", "Parabola", "Hyperbola", "Helix"],
-        answer: 0,
-        explanation: "When a cutting plane is inclined to the axis and cuts all generators of a cone, it produces an ellipse."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "In first angle projection method, the object is placed:",
-        options: [
-          "Between the observer and the plane of projection",
-          "Behind the plane of projection",
-          "Below the horizontal plane",
-          "None of the above"
-        ],
-        answer: 0,
-        explanation: "In first angle projection, the object lies between the observer and the plane of projection."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "A line is parallel to both the HP and VP. Its projection is:",
-        options: ["Two parallel lines", "Line and a point", "Two points", "Two inclined lines"],
-        answer: 0,
-        explanation: "A line parallel to both HP and VP shows its true length as two lines parallel to the XY reference line."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Orthographic projection is also known as:",
-        options: ["Oblique projection", "Perpendicular projection", "Cavalier projection", "Cabinet projection"],
-        answer: 1,
-        explanation: "In orthographic projection, projectors are parallel to each other and perpendicular to the projection plane."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The fundamental principle of surveying is to work from the:",
-        options: ["Whole to the part", "Part to the whole", "Lower level to higher level", "Higher level to lower level"],
-        answer: 0,
-        explanation: "Working from the whole to the part prevents accumulation of errors."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The surveying used to determine additional details such as boundaries of fields is called:",
-        options: ["City survey", "Location survey", "Cadastral survey", "Topographical survey"],
-        answer: 2,
-        explanation: "Cadastral survey establishes and records property and field boundaries."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The obstacle which obstructs vision but not chaining is a:",
-        options: ["River", "Pond", "Hill", "Both A & B"],
-        answer: 2,
-        explanation: "A hill (rising ground) blocks line of sight (vision) but allows chaining over it."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "In a whole circle bearing system, N 25 deg 15' E corresponds to:",
-        options: ["115 deg 15'", "154 deg 45'", "25 deg 15'", "334 deg 45'"],
-        answer: 2,
-        explanation: "In the first quadrant (NE), Whole Circle Bearing equals the Reduced Bearing directly."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The horizontal angle between the true meridian and magnetic meridian is known as:",
-        options: ["True bearing", "Dip", "Local attraction", "Declination"],
-        answer: 3,
-        explanation: "Magnetic declination is the horizontal angle between true north and magnetic north."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The optical square is used for setting out which angle?",
-        options: ["0 deg", "45 deg", "60 deg", "90 deg"],
-        answer: 3,
-        explanation: "An optical square uses two mirrors inclined at 45 deg to set out right angles (90 deg)."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The theodolite is an instrument used for measuring very accurately:",
-        options: ["Horizontal angle only", "Vertical angle only", "Horizontal and vertical angles", "Linear measurements"],
-        answer: 2,
-        explanation: "A theodolite precisely measures both horizontal and vertical angles."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "A line joining the optical center of the object glass and the center of the eyepiece is called:",
-        options: ["Fundamental line", "Axis of telescope", "Axis of level tube", "Line of collimation"],
-        answer: 1,
-        explanation: "The axis of the telescope connects the optical center of the objective lens to the optical center of the eyepiece."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "An axis about which the telescope can be rotated in a horizontal plane is called:",
-        options: ["Horizontal axis", "Vertical axis", "Axis of the telescope", "Line of collimation"],
-        answer: 1,
-        explanation: "Rotation in the horizontal plane occurs about the vertical axis of the theodolite."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The power of a telescope to form distinguishable images of objects separated by small angular distance is called its:",
-        options: ["Definition", "Brightness", "Sensitivity", "Resolving power"],
-        answer: 3,
-        explanation: "Resolving power defines the ability of a telescope to distinguish two closely spaced objects."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The deflection angle may have any value between:",
-        options: ["0 deg & 45 deg", "0 deg & 90 deg", "0 deg & 120 deg", "0 deg & 180 deg"],
-        answer: 3,
-        explanation: "A deflection angle ranges from 0 deg to 180 deg, measured right or left from the prolongation of the previous line."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The projection of a traverse line on a line parallel to the meridian is known as:",
-        options: ["Latitude", "Departure", "Bearing", "Angle"],
-        answer: 0,
-        explanation: "Latitude is the projection on the North-South (meridian) line; Departure is on the East-West line."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "A staff reading taken on a Benchmark is 2.627 m. Its reduced level is 150 m. What is the height of instrument?",
-        options: ["152.627 m", "147.373 m", "152.672 m", "147.337 m"],
-        answer: 0,
-        explanation: "HI = RL + BS = 150.000 + 2.627 = 152.627 m."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "EDM stands for:",
-        options: [
-          "Electronic distance measurement",
-          "Electrical digital measurement",
-          "Electronic digital measurement",
-          "None of these"
-        ],
-        answer: 0,
-        explanation: "EDM stands for Electronic Distance Measurement."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The most commonly used modern instrument in surveying is:",
-        options: ["Digital theodolite", "Total station", "Auto level", "None of these"],
-        answer: 1,
-        explanation: "Total Station integrates an electronic theodolite, EDM, and microprocessor."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Sandstone is a:",
-        options: ["Sedimentary rock", "Metamorphic rock", "Igneous rock", "Volcanic rock"],
-        answer: 0,
-        explanation: "Sandstone is a sedimentary rock composed of cemented sand grains."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Well seasoned timber may contain moisture up to:",
-        options: ["4% to 6%", "6% to 8%", "8% to 10%", "10% to 12%"],
-        answer: 3,
-        explanation: "Well-seasoned timber typically has a moisture content of 10% to 12%."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Most commonly used solvent in oil paint is:",
-        options: ["Petroleum", "Spirit", "Coal-tar", "Turpentine"],
-        answer: 3,
-        explanation: "Turpentine is the standard thinner/solvent used in oil paints."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The percentage of silica in good brick earth should vary from:",
-        options: ["50 to 60%", "40 to 50%", "30 to 40%", "20 to 30%"],
-        answer: 0,
-        explanation: "Good brick earth contains 50% to 60% silica to prevent cracking, shrinking, and warping."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Soundness test of cement is carried out to determine:",
-        options: ["Ultimate strength", "Quantity of free lime", "Durability", "Initial setting"],
-        answer: 1,
-        explanation: "Le-Chatelier soundness test detects excess free lime causing volume expansion."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Rankine's formula is used to find out:",
-        options: [
-          "Maximum depth of foundation",
-          "Minimum depth of foundation",
-          "Minimum width of foundation",
-          "Volume of foundation"
-        ],
-        answer: 1,
-        explanation: "Rankine's formula determines the minimum required depth of a foundation."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "A temporary structure constructed to support workmen, materials, etc. is:",
-        options: ["Shoring", "Underpinning", "Timbering", "Scaffolding"],
-        answer: 3,
-        explanation: "Scaffolding is a temporary platform erected for construction workers and materials."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Foundation which covers the entire area beneath a structure is:",
-        options: ["Raft foundation", "Pile foundation", "Well foundation", "Pier foundation"],
-        answer: 0,
-        explanation: "A raft (mat) foundation is a continuous slab covering the entire footprint beneath a building."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "For RCC construction, the maximum size of coarse aggregate is generally limited to:",
-        options: ["15 mm", "20 mm", "30 mm", "10 mm"],
-        answer: 1,
-        explanation: "20 mm nominal maximum size aggregate is standard for general RCC work."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "A full brick laid with its length perpendicular to the face of the wall is called a:",
-        options: ["Facing", "Queen closer", "Header", "King closer"],
-        answer: 2,
-        explanation: "A header shows its shorter face (width x height) on the wall surface."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The part of the building constructed below ground level is:",
-        options: ["Super structure", "Plinth", "Sub structure", "Cellar"],
-        answer: 2,
-        explanation: "The substructure lies below ground level (foundation up to plinth)."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "For computing the quantity of earthwork using prismoidal formula, the number of required sectional areas must be:",
-        options: ["Any number", "Odd", "Four", "Even"],
-        answer: 1,
-        explanation: "Prismoidal formula (Simpson's 1/3 rule) requires an odd number of sections."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The value of a property at the end of its utility period without being dismantled is:",
-        options: ["Book value", "Scrap value", "Salvage value", "Market value"],
-        answer: 2,
-        explanation: "Salvage value is the end-of-life value without dismantling; scrap value is after dismantling."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "All the work executed shall be measured and entered in a permanent record called:",
-        options: ["Account Book", "Field Book", "Personal Book", "M Book"],
-        answer: 3,
-        explanation: "Measurement Book (M Book) is the permanent official record of executed quantities."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "While submitting a tender, the contractor deposits 2% of estimated cost as:",
-        options: ["Securing Money", "Profit Money", "Capital Money", "Earnest Money"],
-        answer: 3,
-        explanation: "Earnest Money Deposit (EMD) is typically 2% of the estimated cost submitted with a tender."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "In analysis of rates, contractor's profit is generally taken at the rate of:",
-        options: ["1%", "10%", "5%", "20%"],
-        answer: 1,
-        explanation: "Standard contractor's profit in rate analysis is 10%."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The total depth of water required by a crop during the entire period the crop is in the field is known as:",
-        options: ["Delta", "Duty", "Base Period", "Crop Period"],
-        answer: 0,
-        explanation: "Delta is the total depth of water (in cm or m) required by a crop throughout its base period."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "When the bed level of a canal is higher than the highest flood level (HFL) of the drainage, the cross drainage work is called:",
-        options: ["Aqueduct", "Super passage", "Canal siphon", "Siphon aqueduct"],
-        answer: 0,
-        explanation: "An aqueduct carries the irrigation canal over the natural drainage stream."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The most efficient trapezoidal channel cross section is in the form of:",
-        options: ["Semi circular", "Half hexagonal", "Rectangular", "Triangular"],
-        answer: 1,
-        explanation: "Half a regular hexagon gives the minimum wetted perimeter for a given trapezoidal area."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "D.P.C. (Damp Proof Course) is generally provided at:",
-        options: ["Foundation level", "Basement level", "Plinth level", "Base level"],
-        answer: 2,
-        explanation: "DPC is provided at plinth level to prevent capillary rise of ground moisture."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The undersurface of an arch is known as:",
-        options: ["Soffit", "Intrados", "Extrados", "Crown"],
-        answer: 0,
-        explanation: "Soffit refers to the concave inner undersurface of an arch."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "1 HP in metric system is equal to how many Watts?",
-        options: ["736", "746", "560", "78"],
-        answer: 0,
-        explanation: "1 Metric HP = 735.5 Watts (approx. 736 W); 1 Mechanical/Imperial HP = 746 W."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The ratio of lateral strain to linear strain is called:",
-        options: ["Strain ratio", "Bulk modulus", "Working stress", "Poisson's ratio"],
-        answer: 3,
-        explanation: "Poisson's ratio = - (lateral strain / linear strain)."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "SI prefix of 10^-6 is:",
-        options: ["Micro", "Mega", "Milli", "Nano"],
-        answer: 0,
-        explanation: "10^-6 corresponds to Micro."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "1 inch is equal to how many centimetres?",
-        options: ["0.3937", "30.48", "2.54", "25.40"],
-        answer: 2,
-        explanation: "1 inch = 2.54 cm (25.4 mm)."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "In CAD, the command used to enlarge or reduce the size of a drawing to the required ratio is:",
-        options: ["STRETCH", "EXTEND", "SCALE", "None of the above"],
-        answer: 2,
-        explanation: "The SCALE command resizes selected objects proportionally by a scale factor."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Command used to create multiple copies of an object in a rectangular or circular pattern is:",
-        options: ["Copy", "Mirror", "Array", "None of these"],
-        answer: 2,
-        explanation: "The ARRAY command generates rectangular, polar, or path patterns of objects."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "In a metric survey chain, the number of links per metre is:",
-        options: ["2", "5", "8", "10"],
-        answer: 1,
-        explanation: "A 20 m metric chain has 100 links (20 cm each), giving 5 links per metre."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Fractional parts of the smallest division of the main scale can be measured using:",
-        options: ["Plain scale", "Vernier scale", "Diagonal scale", "Comparative scale"],
-        answer: 1,
-        explanation: "A vernier scale accurately reads fractional subdivisions of a main scale division."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "When 1 cm on a map represents 10 m on the ground, the representative fraction (R.F.) of the scale is:",
-        options: ["1/10", "1/100", "1/1000", "1/10000"],
-        answer: 2,
-        explanation: "10 m = 1,000 cm. Therefore R.F. = 1 cm / 1,000 cm = 1/1000."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "One hectare of area is equivalent to:",
-        options: ["10^3 m^2", "10^4 m^2", "10^2 m^2", "10^5 m^2"],
-        answer: 1,
-        explanation: "1 hectare = 100 m x 100 m = 10,000 m^2 (10^4 m^2)."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "Simpson's rule is used to determine the area when the number of offsets is:",
-        options: ["Even", "Odd", "2", "3"],
-        answer: 1,
-        explanation: "Simpson's rule requires an odd number of ordinates/offsets."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The curvature of earth is taken into account when the extent of survey is more than:",
-        options: ["80 sq km", "500 sq km", "260 sq km", "1500 sq km"],
-        answer: 2,
-        explanation: "Surveys exceeding about 250–260 sq km require geodetic surveying (earth curvature considered)."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "The error due to bad ranging in chain surveying is:",
-        options: ["Cumulative negative", "Cumulative positive", "Systematic error", "Compensative error"],
-        answer: 1,
-        explanation: "Bad ranging makes the measured line longer than the true line, causing cumulative positive error."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "A triangle is said to be well-conditioned if none of its angles is less than:",
-        options: ["20 deg", "40 deg", "45 deg", "30 deg"],
-        answer: 3,
-        explanation: "A well-conditioned triangle has no angle less than 30 deg or greater than 120 deg."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "In a surveyor's compass, the Zero is marked at the:",
-        options: ["Both north and south ends", "South end", "East end", "North end"],
-        answer: 0,
-        explanation: "A surveyor's compass reads quadrant bearings from 0 deg at North and South to 90 deg at East and West."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "If 'n' is the number of sides, the sum of exterior angles in a closed traverse is:",
-        options: ["(n-2) x 90", "(2n-4) x 90", "(2n+4) x 90", "(4n-2) x 90"],
-        answer: 2,
-        explanation: "Sum of exterior angles of any closed polygon = (2n + 4) x 90 deg."
-      },
-      {
-        subject: "Surveyor PYQ",
-        question: "At the equator, the amount of magnetic dip is:",
-        options: ["0 deg", "45 deg", "60 deg", "90 deg"],
-        answer: 0,
-        explanation: "Magnetic dip is 0 deg at the magnetic equator and 90 deg at the magnetic poles."
-      },
-
-      // --- SECTION B: LAND LAW & LAND RECORDS (10 Questions) ---
-      {
-        subject: "Land Law & Land Records",
-        question: "Under Section 14M of the West Bengal Land Reforms Act, 1955, what is the ceiling limit of irrigated land for a family consisting of 2 to 5 members?",
-        options: ["2.50 standard hectares", "5.00 standard hectares", "7.00 standard hectares", "9.80 standard hectares"],
-        answer: 1,
-        explanation: "Under Section 14M(1)(b), a raiyat with a family of 2 to 5 members can hold up to 5.00 standard hectares of irrigated land."
-      },
-      {
-        subject: "Land Law & Land Records",
-        question: "Which section of the WBLR Act, 1955 governs the conversion of land classification (e.g., from Sali to Bastu)?",
-        options: ["Section 4C", "Section 14C", "Section 50", "Section 16"],
-        answer: 0,
-        explanation: "Section 4C of the WBLR Act, 1955 requires prior permission of the Collector (DL&LRO/BL&LRO) for changing the character or mode of use of land."
-      },
-      {
-        subject: "Land Law & Land Records",
-        question: "Under Section 50 of the WBLR Act, 1955, who is responsible for maintaining and updating the Record-of-Rights (Khatian) through mutation?",
-        options: ["BL&LRO (Prescribed Authority)", "Gram Pradhan", "Sub-Registrar", "Block Development Officer"],
-        answer: 0,
-        explanation: "Under Section 50, the prescribed authority (BL&LRO / Revenue Officer) maintains and keeps the Record-of-Rights up to date."
-      },
-      {
-        subject: "Land Law & Land Records",
-        question: "What does the abbreviation 'CS Khatian' stand for in West Bengal land records?",
-        options: ["Cadastral Survey Khatian", "Central Settlement Khatian", "Civil Survey Khatian", "Collectorate Sheet Khatian"],
-        answer: 0,
-        explanation: "CS stands for Cadastral Survey (first comprehensive survey in Bengal conducted between 1888 and 1940 under the Bengal Tenancy Act, 1885)."
-      },
-      {
-        subject: "Land Law & Land Records",
-        question: "Which Act abolished the Zamindari (intermediary) system in West Bengal?",
-        options: [
-          "West Bengal Estates Acquisition Act, 1953",
-          "West Bengal Land Reforms Act, 1955",
-          "Bengal Tenancy Act, 1885",
-          "West Bengal Survey Act, 1875"
-        ],
-        answer: 0,
-        explanation: "The WBEA Act, 1953 abolished intermediaries and vested estates directly in the State Government."
-      },
-      {
-        subject: "Land Law & Land Records",
-        question: "In West Bengal land records, what does 'Sali' land classification denote?",
-        options: ["Single-crop or double-crop paddy/agricultural land", "Homestead dwelling land", "Small waterbody or pond", "Barren sandy riverbank"],
-        answer: 0,
-        explanation: "'Sali' refers to fertile low-lying agricultural land suitable for Aman paddy cultivation."
-      },
-      {
-        subject: "Land Law & Land Records",
-        question: "Under the WBLR Act, 1955, what is 'Danga' land?",
-        options: ["High/upland agricultural or dry land", "Deep permanent tank", "Irrigated wetland", "Marshy swamp"],
-        answer: 0,
-        explanation: "'Danga' denotes comparatively high, dry land not usually submerged during monsoon."
-      },
-      {
-        subject: "Land Law & Land Records",
-        question: "What is 'RS Khatian' prepared under the West Bengal Estates Acquisition Act, 1953?",
-        options: ["Revisional Settlement Khatian", "Regional Survey Khatian", "Revenue Sheet Khatian", "Rural Settlement Khatian"],
-        answer: 0,
-        explanation: "RS stands for Revisional Settlement conducted under the WBEA Act, 1953 (primarily 1954–1962)."
-      },
-      {
-        subject: "Land Law & Land Records",
-        question: "In West Bengal land administration, what is 'Khatian No. 1' reserved for?",
-        options: ["State Government (Collector) vested/Khas land", "Municipal market land", "Temple debutter land", "Private residential plots"],
-        answer: 0,
-        explanation: "Khatian No. 1 represents vested/Khas land owned directly by the Government of West Bengal."
-      },
-      {
-        subject: "Land Law & Land Records",
-        question: "What is the official printed copy of a finally published Record-of-Rights (Khatian) issued to a raiyat commonly called?",
-        options: ["Parcha", "Dakhila", "Badar", "Kistwar"],
-        answer: 0,
-        explanation: "'Parcha' (ROR certified copy) is the official extract of Khatian details issued to the landowner."
-      },
-
-      // --- SECTION C: CADASTRAL SURVEY (10 Questions) ---
-      {
-        subject: "Cadastral Survey",
-        question: "What is the standard scale of a rural Mouza cadastral map in West Bengal?",
-        options: ["16 inches = 1 mile (R.F. 1 : 3,960)", "8 inches = 1 mile (R.F. 1 : 7,920)", "32 inches = 1 mile (R.F. 1 : 1,980)", "1 inch = 1 mile (R.F. 1 : 63,360)"],
-        answer: 0,
-        explanation: "Standard rural Mouza maps in West Bengal are drawn at 16 inches = 1 mile (R.F. = 1 : 3,960)."
-      },
-      {
-        subject: "Cadastral Survey",
-        question: "What is the exact total length and number of links in a standard Gunter's Chain?",
-        options: ["66 feet and 100 links", "100 feet and 100 links", "33 feet and 50 links", "66 feet and 66 links"],
-        answer: 0,
-        explanation: "A Gunter's Chain is 66 feet long (22 yards) divided into 100 links of 0.66 ft (7.92 inches) each."
-      },
-      {
-        subject: "Cadastral Survey",
-        question: "In West Bengal standard land measurement, 1 Acre is equal to how many Decimals (Shatak) and square feet?",
-        options: ["100 Decimals = 43,560 sq. ft.", "60 Decimals = 28,800 sq. ft.", "33 Decimals = 14,400 sq. ft.", "100 Decimals = 10,000 sq. ft."],
-        answer: 0,
-        explanation: "1 Acre = 100 Decimals = 10 square Gunter's chains = 43,560 sq. ft."
-      },
-      {
-        subject: "Cadastral Survey",
-        question: "In West Bengal, 1 Bigha equals:",
-        options: ["20 Katha = 14,400 sq. ft. (approx. 33 Decimals)", "16 Katha = 10,000 sq. ft.", "10 Katha = 7,200 sq. ft.", "40 Katha = 28,800 sq. ft."],
-        answer: 0,
-        explanation: "In West Bengal, 1 Bigha = 20 Katha = 14,400 sq. ft. (approximately 33.05 Decimals)."
-      },
-      {
-        subject: "Cadastral Survey",
-        question: "In settlement operations, what is the exact sequence of field stages before draft publication?",
-        options: [
-          "Kistwar -> Khanapuri -> Bujharat -> Attestation (Tasdik)",
-          "Khanapuri -> Kistwar -> Attestation -> Bujharat",
-          "Bujharat -> Kistwar -> Khanapuri -> Attestation",
-          "Attestation -> Bujharat -> Kistwar -> Khanapuri"
-        ],
-        answer: 0,
-        explanation: "The correct order is Kistwar (map plotting), Khanapuri (preliminary record writing), Bujharat (local explanation/verification), and Attestation (Tasdik)."
-      },
-      {
-        subject: "Cadastral Survey",
-        question: "Which stage of cadastral settlement involves plotting plot boundaries on a map sheet in the field?",
-        options: ["Kistwar", "Khanapuri", "Bujharat", "Tasdik"],
-        answer: 0,
-        explanation: "Kistwar is the field survey stage of plotting individual Dag boundaries on the Mouza sheet."
-      },
-      {
-        subject: "Cadastral Survey",
-        question: "What does 'Khanapuri' mean in cadastral settlement?",
-        options: [
-          "Filling up preliminary columns of the draft Khatian with plot numbers, possession, and classification",
-          "Triangulation using a theodolite",
-          "Printing final Mouza maps",
-          "Collecting annual Khajna"
-        ],
-        answer: 0,
-        explanation: "Khanapuri literally means 'filling up the columns' of the preliminary Record-of-Rights after Kistwar."
-      },
-      {
-        subject: "Cadastral Survey",
-        question: "On a Mouza map, a 'Tri-Junction Pillar' (Tin-Simana) marks:",
-        options: ["The common boundary point where three Mouzas meet", "A deep tube well", "A bridge abutment", "A village school"],
-        answer: 0,
-        explanation: "A Tri-Junction Pillar (symbolized by a triangle with a dot) denotes the meeting point of three adjoining Mouzas."
-      },
-      {
-        subject: "Cadastral Survey",
-        question: "In plane table surveying, which method is best suited for plotting inaccessible points (such as across a river)?",
-        options: ["Intersection method", "Radiation method", "Traversing method", "Chain triangulation"],
-        answer: 0,
-        explanation: "The Intersection method locates inaccessible points by drawing rays from two known stations without measuring directly to the point."
-      },
-      {
-        subject: "Cadastral Survey",
-        question: "On a 16 inches = 1 mile Mouza map, 1 sq. inch on the map represents how many Acres on the ground?",
-        options: ["2.5 Acres", "1.0 Acre", "5.0 Acres", "10.0 Acres"],
-        answer: 0,
-        explanation: "Since 1 inch = 5 Gunter's chains, 1 sq. inch = 25 sq. chains = 25 / 10 = 2.5 Acres."
-      },
-
-      // --- SECTION D: CARTOGRAPHY (10 Questions) ---
-      {
-        subject: "Cartography",
-        question: "What is the width of each longitudinal zone in the UTM (Universal Transverse Mercator) projection?",
-        options: ["6 degrees of longitude", "3 degrees of longitude", "10 degrees of longitude", "15 degrees of longitude"],
-        answer: 0,
-        explanation: "The UTM system divides the globe (80 deg S to 84 deg N) into 60 longitudinal zones of 6 deg each."
-      },
-      {
-        subject: "Cartography",
-        question: "West Bengal predominantly falls under which UTM Zone?",
-        options: ["Zone 45N", "Zone 43N", "Zone 44N", "Zone 47N"],
-        answer: 0,
-        explanation: "UTM Zone 45N spans 84 deg E to 90 deg E, covering nearly all of West Bengal."
-      },
-      {
-        subject: "Cartography",
-        question: "When contour lines cross a river valley on a topographic map, they form a V-shape pointing:",
-        options: ["Upstream (toward higher elevation)", "Downstream (toward lower elevation)", "Perpendicular to the river", "In random directions"],
-        answer: 0,
-        explanation: "Contour lines crossing a valley bend in a V-shape pointing upstream toward higher ground."
-      },
-      {
-        subject: "Cartography",
-        question: "Closely spaced contour lines on a topographic map indicate:",
-        options: ["Steep slope", "Gentle slope", "Flat plain", "Water body"],
-        answer: 0,
-        explanation: "The closer the contour lines, the steeper the terrain slope."
-      },
-      {
-        subject: "Cartography",
-        question: "Which historical geodetic reference ellipsoid was adopted by the Survey of India for Indian triangulation and topographic mapping?",
-        options: ["Everest 1830", "WGS-84", "Clarke 1866", "GRS-80"],
-        answer: 0,
-        explanation: "Survey of India historically used the Everest 1830 ellipsoid (later updated to Everest Modified)."
-      },
-      {
-        subject: "Cartography",
-        question: "On Survey of India topographic maps, which color is conventionally used to depict contour lines and relief?",
-        options: ["Brown", "Blue", "Green", "Red"],
-        answer: 0,
-        explanation: "Brown represents contours/relief, blue represents water bodies, green represents vegetation, and red represents roads/settlements."
-      },
-      {
-        subject: "Cartography",
-        question: "In GIS, which data model represents geographic features using discrete points, lines, and polygons?",
-        options: ["Vector data model", "Raster data model", "Grid matrix model", "TIN pixel model"],
-        answer: 0,
-        explanation: "Vector data uses coordinates (X, Y) to store features as points, lines, and polygons."
-      },
-      {
-        subject: "Cartography",
-        question: "What does 'Map Scale' (Representative Fraction) 1 : 50,000 mean?",
-        options: [
-          "1 cm on the map represents 500 metres on the ground",
-          "1 cm on the map represents 50 metres on the ground",
-          "1 cm on the map represents 5 km on the ground",
-          "1 cm on the map represents 50 km on the ground"
-        ],
-        answer: 0,
-        explanation: "50,000 cm = 500 m = 0.5 km on the ground."
-      },
-      {
-        subject: "Cartography",
-        question: "A line connecting points of equal elevation above Mean Sea Level (MSL) on a map is called:",
-        options: ["Contour line", "Isobar", "Isohyet", "Isotherm"],
-        answer: 0,
-        explanation: "A contour line joins points having equal reduced level/elevation."
-      },
-      {
-        subject: "Cartography",
-        question: "Which modern global datum is used natively by GPS satellites and modern GNSS receivers?",
-        options: ["WGS-84", "Everest 1830", "NAD-27", "Airy 1830"],
-        answer: 0,
-        explanation: "GPS operates on the World Geodetic System 1984 (WGS-84) datum."
-      }
-    ];
+  {
+    "subject": "Curve Setting",
+    "question": "A reverse curve of equal radius is provided between two parallel straights separated by 30 m. If the central angle of each curve is 60°, what is the radius of each curve?",
+    "options": [
+      "51.96 m",
+      "30 m",
+      "60 m",
+      "15 m"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2031. Topic: Reverse curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "Calculate the tangent length of a simple circular curve of radius 430 m and deflection angle 60°.",
+    "options": [
+      "300.60 m",
+      "200.26 m",
+      "248.26 m",
+      "430.00 m"
+    ],
+    "answer": 2,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2033. Topic: Simple circular curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "For railway and highway works, the angle between the tangent and the chord is known as:",
+    "options": [
+      "Included angle",
+      "Exterior angle",
+      "Deflection angle",
+      "Horizontal angle"
+    ],
+    "answer": 2,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2037. Topic: Curve geometry."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "Which condition is desirable for a transition curve?",
+    "options": [
+      "It should meet the straight tangentially",
+      "It should meet the circular curve tangentially",
+      "Its curvature should change gradually",
+      "All of these"
+    ],
+    "answer": 3,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2042. Topic: Transition curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The minimum radius of a simple circular curve for a 30 m arc, using the standard relation, is approximately:",
+    "options": [
+      "1718.9 m",
+      "1146.0 m",
+      "573.0 m",
+      "300.0 m"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2044. Topic: Simple circular curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The sharpness of a curve is designated by its:",
+    "options": [
+      "Radius",
+      "Degree of curve",
+      "Length of tangent",
+      "Versine"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2045. Topic: Degree of curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A curve of varying radius is known as a:",
+    "options": [
+      "Simple curve",
+      "Transition curve",
+      "Compound curve",
+      "Reverse curve"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2047. Topic: Transition curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "Which of the following is a linear method of setting out a curve?",
+    "options": [
+      "Rankine method",
+      "Two-theodolite method",
+      "Offsets from a chord",
+      "Deflection-angle method"
+    ],
+    "answer": 2,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2049. Topic: Setting out."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "In the two-theodolite method of setting out a curve, the instruments are set up at:",
+    "options": [
+      "The two tangent points",
+      "The point of intersection and the tangent point",
+      "Two points on the curve",
+      "Any two convenient points"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2051. Topic: Setting out."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "For a 2° curve based on a 20 m chord, the radius is approximately:",
+    "options": [
+      "573 m",
+      "1,146 m",
+      "286.5 m",
+      "1,718.9 m"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2052. Topic: Degree of curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "If the length of an arc or chord defining a curve is 30 m, the radius for a 1° curve (arc definition) is approximately:",
+    "options": [
+      "573 m",
+      "1,718.9 m",
+      "286.5 m",
+      "1,146 m"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2054. Topic: Degree of curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A curve consisting of two circular arcs of different radii on opposite sides of a common tangent is called a:",
+    "options": [
+      "Simple curve",
+      "Compound curve",
+      "Reverse curve",
+      "Transition curve"
+    ],
+    "answer": 2,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2055. Topic: Types of curves."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A chord shorter than the normal chord is called a:",
+    "options": [
+      "Long chord",
+      "Sub-chord",
+      "Normal chord",
+      "Tangential chord"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2056. Topic: Chord terminology."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The long chord of a simple circular curve is given by:",
+    "options": [
+      "2R sin(Δ/2)",
+      "R tan(Δ/2)",
+      "R(1 − cos(Δ/2))",
+      "πRΔ/180"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2057. Topic: Curve elements."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The tangent length of a simple circular curve is:",
+    "options": [
+      "R sin(Δ/2)",
+      "R tan(Δ/2)",
+      "2R sin(Δ/2)",
+      "πRΔ/180"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2059. Topic: Curve elements."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The shift of a transition curve of length L and circular radius R is:",
+    "options": [
+      "L²/(24R)",
+      "L²/(6R)",
+      "L/(24R)",
+      "24R/L²"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2060. Topic: Transition curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The length of a circular curve is obtained from radius R and deflection angle Δ by:",
+    "options": [
+      "RΔ/2",
+      "πRΔ/180",
+      "2R tan(Δ/2)",
+      "R sin Δ"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2061. Topic: Curve elements."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A set of curves provided on the same side of a common tangent is called a:",
+    "options": [
+      "Reverse curve",
+      "Compound curve",
+      "Transition curve",
+      "Vertical curve"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2062. Topic: Types of curves."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The gradient of 1 in 100 means:",
+    "options": [
+      "1 m rise or fall in 100 m horizontal distance",
+      "100 m rise in 1 m",
+      "1° inclination",
+      "1% curvature"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2063. Topic: Vertical curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A transition curve is introduced between a straight and a circular curve to provide:",
+    "options": [
+      "A sudden change of curvature",
+      "A gradual change of curvature",
+      "A constant radius throughout",
+      "A reduction in tangent length"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2064. Topic: Transition curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A transition curve has a radius that changes from:",
+    "options": [
+      "Zero to infinity",
+      "A finite value to zero",
+      "Infinity to the radius of the circular curve",
+      "A constant value throughout"
+    ],
+    "answer": 2,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2065. Topic: Transition curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A compound curve consists of:",
+    "options": [
+      "Two or more arcs of equal radii meeting",
+      "Two or more arcs of different radii meeting",
+      "Two straight lines meeting",
+      "A straight and a spiral only"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2067. Topic: Types of curves."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The point at which a circular curve begins from the back tangent is called:",
+    "options": [
+      "Point of intersection",
+      "Point of curvature (PC)",
+      "Point of tangency (PT)",
+      "Vertex"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2068. Topic: Curve terminology."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "For a simple circular curve of radius R and deflection angle Δ, the tangent length T is:",
+    "options": [
+      "R tan(Δ/2)",
+      "2R tan Δ",
+      "R tan² Δ",
+      "R tan Δ"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2069. Topic: Curve elements."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The autogenous curve for automobiles is:",
+    "options": [
+      "Clothoid spiral",
+      "True spiral",
+      "Cubic parabola",
+      "Bernoulli's lemniscate"
+    ],
+    "answer": 3,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2070. Topic: Transition curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A curve whose radius changes gradually along its length is called a:",
+    "options": [
+      "Simple curve",
+      "Compound curve",
+      "Reverse curve",
+      "Transition curve"
+    ],
+    "answer": 3,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2071. Topic: Transition curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The angle subtended by a long chord at the centre of a circular curve is equal to:",
+    "options": [
+      "Half the deflection angle",
+      "The deflection angle",
+      "Twice the deflection angle",
+      "None of these"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2072. Topic: Curve geometry."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A curve having a radius that varies gradually is also known as a:",
+    "options": [
+      "Transition curve",
+      "Simple circular curve",
+      "Compound curve",
+      "Vertical curve"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2073. Topic: Transition curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The mid-ordinate of a simple circular curve of radius R and deflection angle Δ is:",
+    "options": [
+      "R(1 − cos(Δ/2))",
+      "R tan(Δ/2)",
+      "2R sin(Δ/2)",
+      "R(sec(Δ/2) − 1)"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2075. Topic: Curve elements."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The long chord of a circular curve joins:",
+    "options": [
+      "The two tangent points",
+      "The vertex and midpoint",
+      "The PC and midpoint",
+      "Any two successive stations"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2076. Topic: Curve terminology."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The apex distance of a simple circular curve is given by:",
+    "options": [
+      "R(sec(Δ/2) − 1)",
+      "R tan(Δ/2)",
+      "R sin(Δ/2)",
+      "2R sin(Δ/2)"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2077. Topic: Curve elements."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "Vertical curves are generally classified as:",
+    "options": [
+      "Summit and valley curves",
+      "Simple and compound curves",
+      "Right and left curves",
+      "Transition and reverse curves"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2079. Topic: Vertical curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The point where two tangents produced meet is called the:",
+    "options": [
+      "Point of tangency",
+      "Point of curve",
+      "Point of intersection",
+      "Intersection angle"
+    ],
+    "answer": 2,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2081. Topic: Curve terminology."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "For a 30 m arc definition, the radius R (in metres) and degree D are related by:",
+    "options": [
+      "R = 1718.9/D",
+      "R = 1146/D",
+      "R = D/1718.9",
+      "R = 30D"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2082. Topic: Degree of curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A chord between two successive regular stations is called a:",
+    "options": [
+      "Normal chord",
+      "Successive chord",
+      "Sub-chord",
+      "Long chord"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2087. Topic: Chord terminology."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "If the chainage of PC is 40,000 m and the curve length is 220 m, the chainage of PT is:",
+    "options": [
+      "40,220 m",
+      "39,840 m",
+      "39,780 m",
+      "40,420 m"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2089. Topic: Chainage."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The curve used to join two different grade lines is a:",
+    "options": [
+      "Transition curve",
+      "Compound curve",
+      "Reverse curve",
+      "Vertical curve"
+    ],
+    "answer": 3,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2090. Topic: Vertical curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The radius of a transition curve is:",
+    "options": [
+      "Constant throughout",
+      "Zero throughout",
+      "Variable along its length",
+      "Infinite throughout"
+    ],
+    "answer": 2,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2091. Topic: Transition curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "Different gradients are joined together by a:",
+    "options": [
+      "Transition curve",
+      "Compound curve",
+      "Reverse curve",
+      "Vertical curve"
+    ],
+    "answer": 3,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2094. Topic: Vertical curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The external distance of a simple circular curve is:",
+    "options": [
+      "R(sec(Δ/2) − 1)",
+      "R tan(Δ/2)",
+      "2R sin(Δ/2)",
+      "R(1 − cos(Δ/2))"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2097. Topic: Curve elements."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "In setting out a curve by deflection-angle method, the deflection angle for a chord is:",
+    "options": [
+      "Equal to the central angle",
+      "Half the central angle subtended by that chord",
+      "Twice the central angle",
+      "Always 90°"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2098. Topic: Setting out."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "In the Rankine method, cumulative deflection angles are measured from the:",
+    "options": [
+      "Previous chord",
+      "Back tangent at the beginning of the curve",
+      "Forward tangent",
+      "Radius"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2099. Topic: Setting out."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "A ground slope of 3° corresponds approximately to a gradient of:",
+    "options": [
+      "1 in 3",
+      "1 in 9",
+      "1 in 12",
+      "1 in 19"
+    ],
+    "answer": 3,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2100. Topic: Gradient."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "One degree in radians is approximately:",
+    "options": [
+      "0.01745",
+      "0.05236",
+      "0.03490",
+      "0.001745"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2102. Topic: Angular measure."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "For a first sub-chord of length C₁ on a curve of radius R, its tangential angle (in radians) is approximately:",
+    "options": [
+      "C₁/(2R)",
+      "C₁/R",
+      "2C₁/R",
+      "R/(2C₁)"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2105. Topic: Setting out."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The usual shape of a vertical curve is:",
+    "options": [
+      "Circular",
+      "Parabolic",
+      "Spiral",
+      "Elliptical"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2106. Topic: Vertical curve."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "For a simple circular curve of radius R and deflection angle δ, the length of curve is:",
+    "options": [
+      "2R tan(δ/2)",
+      "2R sin(δ/2)",
+      "πRδ/180",
+      "R sin δ"
+    ],
+    "answer": 2,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2107. Topic: Curve elements."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "In the offset-from-long-chord method, the ordinate at a distance x from the midpoint is based on:",
+    "options": [
+      "The difference between the radius and the perpendicular distance to the chord",
+      "The tangent length only",
+      "The deflection angle only",
+      "The chainage of the PC"
+    ],
+    "answer": 0,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2109. Topic: Setting out."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "The expression 2R sin(Δ/2) represents the:",
+    "options": [
+      "Tangent length",
+      "Apex distance",
+      "Mid-ordinate",
+      "Long chord"
+    ],
+    "answer": 3,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2110. Topic: Curve elements."
+  },
+  {
+    "subject": "Curve Setting",
+    "question": "For a road curve defined by a 20 m arc and a 1° central angle, the radius is approximately:",
+    "options": [
+      "1,719 m",
+      "1,146 m",
+      "1,046 m",
+      "1,619 m"
+    ],
+    "answer": 1,
+    "explanation": "All India Survey MCQ solved-PYQ compilation reference: Q. 2111. Topic: Degree of curve."
+  }
+];
 
     /*************************************************************************
      * 3. APPLICATION STATE
@@ -1247,21 +1109,180 @@
     let examStartTime = null;
     let examSubmitted = false;
     let lastReportData = null;
+    let deadline = 0;
+    let storageWarned = false;
+    function attemptKey() {
+      const input = JSON.stringify([EXAM_CONFIG.examTitle, EXAM_CONFIG.durationMinutes, activeQuestions]);
+      let hash = 2166136261;
+      for (let i=0;i<input.length;i++) hash = Math.imul(hash ^ input.charCodeAt(i),16777619);
+      return "jelet-attempt-v2:" + location.pathname + ":" + (hash >>> 0);
+    }
+    function saveAttempt() {
+      if (!deadline || examSubmitted) return;
+      try { sessionStorage.setItem(attemptKey(), JSON.stringify({studentInfo,userAnswers,markedForReview,currentQuestionIndex,deadline,examStartTime})); }
+      catch(e) { if (!storageWarned) { storageWarned=true; alert("Auto-save is unavailable in this browser. Please do not refresh."); } }
+    }
+    function readAttempt() {
+      try { return JSON.parse(sessionStorage.getItem(attemptKey()) || "null"); } catch(e) { return null; }
+    }
+    function removeAttempt() { try { sessionStorage.removeItem(attemptKey()); } catch(e) {} }
+    function validAttempt(a) {
+      return a && a.studentInfo && Array.isArray(a.userAnswers) && Array.isArray(a.markedForReview) && a.userAnswers.length===activeQuestions.length && a.markedForReview.length===activeQuestions.length && Number.isFinite(a.deadline) && Number.isFinite(a.examStartTime);
+    }
 
     /*************************************************************************
-     * 4. UI BADGE UPDATE
+     * 4. GOOGLE SHEET CSV PARSER & SYNC
      *************************************************************************/
+    function parseCSV(csvText) {
+      const rows = [];
+      let currentRow = [];
+      let currentVal = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < csvText.length; i++) {
+        const ch = csvText[i];
+        const next = csvText[i + 1];
+
+        if (ch === '"') {
+          if (inQuotes && next === '"') {
+            currentVal += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === "," && !inQuotes) {
+          currentRow.push(currentVal.trim());
+          currentVal = "";
+        } else if ((ch === "\r" || ch === "\n") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          currentRow.push(currentVal.trim());
+          if (currentRow.some(function (cell) { return cell.length > 0; })) {
+            rows.push(currentRow);
+          }
+          currentRow = [];
+          currentVal = "";
+        } else {
+          currentVal += ch;
+        }
+      }
+      if (currentVal.length > 0 || currentRow.length > 0) {
+        currentRow.push(currentVal.trim());
+        if (currentRow.some(function (cell) { return cell.length > 0; })) {
+          rows.push(currentRow);
+        }
+      }
+      return rows;
+    }
+
     function updateLoginBadges() {
       const count = activeQuestions.length;
       document.getElementById("portal-exam-title").textContent = EXAM_CONFIG.examTitle;
-      document.getElementById("login-qcount-badge").textContent = count + " Questions (" + count + " Marks)";
+      document.getElementById("login-qcount-badge").textContent = count + " Questions";
       document.getElementById("login-duration-badge").textContent = EXAM_CONFIG.durationMinutes + " Minutes";
       document.getElementById("login-marking-badge").textContent =
         "+" + EXAM_CONFIG.POSITIVE_MARK.toFixed(2) + " / -" + EXAM_CONFIG.NEGATIVE_MARK.toFixed(2) + " Marks";
       document.getElementById("instruction-qcount").textContent =
-        "Total " + count + " MCQs: 70 from Surveyor PYQ PDF + 10 Land Law + 10 Cadastral Survey + 10 Cartography.";
+        "Total " + count + " MCQs covering Land Law & Land Records, Curve Setting & Curve Setting.";
       document.getElementById("instruction-duration").textContent =
         "Duration is strictly " + EXAM_CONFIG.durationMinutes + " minutes. Exam auto-submits when time runs out.";
+    }
+
+    async function fetchFirstAvailableSheetCSV() {
+      for (let i = 0; i < GOOGLE_SHEET_CSV_URLS.length; i++) {
+        const baseUrl = GOOGLE_SHEET_CSV_URLS[i];
+        if (!baseUrl) continue;
+        try {
+          const separator = baseUrl.indexOf("?") !== -1 ? "&" : "?";
+          const fetchUrl = baseUrl + separator + "t=" + Date.now();
+          const response = await fetch(fetchUrl, { cache: "no-store" });
+          if (!response.ok) continue;
+
+          const text = await response.text();
+          if (!text || text.trim().indexOf("<!DOCTYPE") === 0 || text.trim().indexOf("<html") === 0) {
+            continue;
+          }
+          return text;
+        } catch (e) {
+          // Try next endpoint
+        }
+      }
+      throw new Error("Google Sheet CSV endpoints unavailable");
+    }
+
+    async function syncFromGoogleSheet() {
+      const badge = document.getElementById("sheet-sync-badge");
+      try {
+        const csvText = await fetchFirstAvailableSheetCSV();
+        const rows = parseCSV(csvText);
+        if (rows.length < 2) throw new Error("Empty sheet");
+
+        const headers = rows[0].map(function (h) { return h.toLowerCase().replace(/\s+/g, ""); });
+        const idxSubject = headers.indexOf("subject");
+        const idxQuestion = headers.indexOf("question");
+        const idxA = headers.indexOf("optiona");
+        const idxB = headers.indexOf("optionb");
+        const idxC = headers.indexOf("optionc");
+        const idxD = headers.indexOf("optiond");
+        const idxCorrect = headers.indexOf("correctoption");
+        const idxExp = headers.indexOf("explanation");
+        const idxPass = headers.indexOf("password");
+        const idxDur = headers.indexOf("duration");
+        const idxTitle = headers.indexOf("testtitle");
+
+        if (idxQuestion === -1 || idxA === -1 || idxCorrect === -1) {
+          throw new Error("Missing required headers");
+        }
+
+        const parsedQuestions = [];
+        const letterMap = { A: 0, B: 1, C: 2, D: 3, "1": 0, "2": 1, "3": 2, "4": 3 };
+
+        for (let r = 1; r < rows.length; r++) {
+          const row = rows[r];
+          if (r === 1) {
+            if (idxPass !== -1 && row[idxPass]) {
+              EXAM_CONFIG.accessPassword = row[idxPass].trim();
+            }
+            if (idxDur !== -1 && row[idxDur] && !isNaN(parseInt(row[idxDur], 10))) {
+              EXAM_CONFIG.durationMinutes = parseInt(row[idxDur], 10);
+            }
+            if (idxTitle !== -1 && row[idxTitle]) {
+              EXAM_CONFIG.examTitle = row[idxTitle].trim();
+            }
+          }
+
+          const qText = row[idxQuestion] || "";
+          const optA = row[idxA] || "";
+          const optB = row[idxB] || "";
+          const optC = row[idxC] || "";
+          const optD = row[idxD] || "";
+          const rawAns = (row[idxCorrect] || "").trim().toUpperCase();
+
+          if (qText && optA && optB && letterMap.hasOwnProperty(rawAns)) {
+            parsedQuestions.push({
+              subject: (idxSubject !== -1 && row[idxSubject]) ? row[idxSubject].trim() : "General",
+              question: qText,
+              options: [optA, optB, optC, optD],
+              answer: letterMap[rawAns],
+              explanation: (idxExp !== -1 && row[idxExp]) ? row[idxExp] : "Refer to JELET Academy notes by Sandip Sir."
+            });
+          }
+        }
+
+        if (parsedQuestions.length > 0) {
+          activeQuestions = parsedQuestions;
+          userAnswers = new Array(activeQuestions.length).fill(null);
+          markedForReview = new Array(activeQuestions.length).fill(false);
+          remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
+          updateLoginBadges();
+
+          badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 text-xs font-semibold";
+          badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Synced with Google Sheet (' + activeQuestions.length + ' Qs)';
+        }
+      } catch (err) {
+        updateLoginBadges();
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-semibold";
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Standard Bank Active (' + activeQuestions.length + ' Qs)';
+      }
     }
 
     /*************************************************************************
@@ -1283,6 +1304,7 @@
       if (e && typeof e.preventDefault === "function") {
         e.preventDefault();
       }
+      if (document.getElementById("start-exam-btn").disabled || deadline) return;
       hideLoginError();
 
       const nameVal = (document.getElementById("student-name").value || "").trim();
@@ -1294,13 +1316,13 @@
         document.getElementById("student-name").focus();
         return;
       }
-      if (!emailVal || emailVal.indexOf("@") === -1) {
+      if (!emailVal || !document.getElementById("student-email").validity.valid) {
         showLoginError("Please enter a valid email address.");
         document.getElementById("student-email").focus();
         return;
       }
       if (passVal !== EXAM_CONFIG.accessPassword) {
-        showLoginError("Incorrect Exam Password. Please enter the exact password shared by Sandip Sir (e.g., JELET100).");
+        showLoginError("Incorrect Exam Password. Please enter the password shared by Sandip Sir.");
         document.getElementById("exam-password").focus();
         return;
       }
@@ -1312,6 +1334,15 @@
       remainingSeconds = EXAM_CONFIG.durationMinutes * 60;
       examSubmitted = false;
       examStartTime = Date.now();
+      deadline = examStartTime + EXAM_CONFIG.durationMinutes * 60000;
+      const saved = readAttempt();
+      if (validAttempt(saved) && saved.studentInfo.email.toLowerCase() === emailVal.toLowerCase()) {
+        userAnswers = saved.userAnswers;
+        markedForReview = saved.markedForReview;
+        currentQuestionIndex = Math.max(0, Math.min(activeQuestions.length-1, Number(saved.currentQuestionIndex)||0));
+        examStartTime = saved.examStartTime;
+        deadline = saved.deadline;
+      }
 
       document.getElementById("header-student-name").textContent = "Candidate: " + studentInfo.name;
       document.getElementById("q-total-count").textContent = activeQuestions.length;
@@ -1323,8 +1354,9 @@
       examScreen.classList.remove("hidden");
       examScreen.classList.add("flex");
 
-      renderQuestion(0);
+      renderQuestion(currentQuestionIndex);
       renderPalette();
+      saveAttempt();
       startTimer();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1344,12 +1376,12 @@
       const timerBox = document.getElementById("timer-box");
       display.textContent = formatTime(remainingSeconds);
 
-      timerInterval = setInterval(function () {
+      function tick() {
         if (examSubmitted) {
           clearInterval(timerInterval);
           return;
         }
-        remainingSeconds--;
+        remainingSeconds = Math.max(0, Math.ceil((deadline-Date.now())/1000));
         if (remainingSeconds <= 0) {
           remainingSeconds = 0;
           display.textContent = "00:00";
@@ -1362,7 +1394,9 @@
           timerBox.classList.remove("text-emerald-400");
           timerBox.classList.add("text-rose-400", "border-rose-500/50", "timer-urgent");
         }
-      }, 1000);
+      }
+      timerInterval = setInterval(tick, 1000);
+      tick();
     }
 
     function renderQuestion(index) {
@@ -1421,6 +1455,7 @@
     }
 
     function renderPalette() {
+      saveAttempt();
       const grid = document.getElementById("palette-grid");
       grid.innerHTML = "";
 
@@ -1462,6 +1497,7 @@
 
         btn.addEventListener("click", function () {
           renderQuestion(i);
+          if (window.innerWidth < 768) document.getElementById("q-text").scrollIntoView({block:"start"});
         });
 
         grid.appendChild(btn);
@@ -1489,6 +1525,7 @@
     function submitExam(autoSubmitted) {
       if (examSubmitted) return;
       examSubmitted = true;
+      removeAttempt();
       closeSubmitModal();
       if (timerInterval) clearInterval(timerInterval);
 
@@ -1760,7 +1797,7 @@
       const a = document.createElement("a");
       const safeName = d.student.name.replace(/[^a-zA-Z0-9_-]/g, "_");
       a.href = url;
-      a.download = "JELET_Academy_Mock03_Result_" + safeName + ".html";
+      a.download = "JELET_Academy_Result_" + safeName + ".html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1780,8 +1817,6 @@
      * 9. INITIALIZATION & EVENT LISTENERS
      *************************************************************************/
     function initPortal() {
-      updateLoginBadges();
-
       const loginForm = document.getElementById("login-form");
       if (loginForm) {
         loginForm.addEventListener("submit", handleExamStart);
@@ -1859,6 +1894,20 @@
           renderReviewList(filter);
         });
       });
+
+      const start = document.getElementById("start-exam-btn");
+      start.disabled = true;
+      Promise.resolve(syncFromGoogleSheet()).finally(function(){
+        start.disabled = false;
+        const a = readAttempt();
+        if(validAttempt(a)) {
+          document.getElementById("student-name").value = a.studentInfo.name;
+          document.getElementById("student-email").value = a.studentInfo.email;
+          showLoginError("Unfinished attempt saved in this tab. Enter your exam password to resume. Time continues while away.");
+        }
+      });
+      document.addEventListener("visibilitychange", function(){ if(deadline && !examSubmitted) { saveAttempt(); if(!document.hidden) startTimer(); } });
+      window.addEventListener("pagehide", saveAttempt);
     }
 
     if (document.readyState === "loading") {
