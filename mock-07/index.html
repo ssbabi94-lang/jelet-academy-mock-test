@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>JELET Academy — Compass & Contour Mock Test 02 (50 Marks)</title>
+  <title>JELET Academy — English Mock Test 02 (50 Marks)</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter & Noto Sans Bengali -->
@@ -458,7 +458,7 @@
   <!-- ===================================================================== -->
   <script>
     /*************************************************************************
-     * 1. EXAM CONFIGURATION (COMPASS & CONTOUR — 50 MARKS)
+     * 1. EXAM CONFIGURATION (ENGLISH — 50 MARKS)
      *************************************************************************/
     const DEFAULT_EXAM_PASSWORD = "JELET50";
     const DEFAULT_DURATION_MINUTES = 40;
@@ -475,9 +475,8 @@
     };
 
     /*************************************************************************
-     * 2. SECOND MOCK TEST — 50 BRAND NEW QUESTIONS
-     *    - 35 Questions: English & Traversing (New Set)
-     *    - 15 Questions: English (New Set)
+     * 2. ENGLISH MOCK TEST 02 — 50 QUESTIONS
+     *    - 50 English MCQs
      *************************************************************************/
     const FALLBACK_QUESTIONS = [
   {
@@ -1609,7 +1608,7 @@
       const a = document.createElement("a");
       const safeName = d.student.name.replace(/[^a-zA-Z0-9_-]/g, "_");
       a.href = url;
-      a.download = "JELET_Academy_Compass_Contour_02_Result_" + safeName + ".html";
+      a.download = "JELET_Academy_English_Mock_Test_02_Result_" + safeName + ".html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
