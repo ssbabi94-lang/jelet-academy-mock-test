@@ -1,0 +1,6 @@
+<?php
+require __DIR__.'/inc.php';$error='';$ok='';
+if($_SERVER['REQUEST_METHOD']==='POST'){$name=trim($_POST['name']??'');$email=strtolower(trim($_POST['email']??''));$pw=$_POST['password']??'';
+ if(strlen($name)<2||!filter_var($email,FILTER_VALIDATE_EMAIL)||strlen($pw)<8)$error='নাম, সঠিক ইমেইল এবং কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন।';
+ else try{$q=$pdo->prepare('INSERT INTO students(name,email,password_hash) VALUES(?,?,?)');$q->execute([$name,$email,password_hash($pw,PASSWORD_DEFAULT)]);$ok='Registration successful. Waiting for Admin Approval.';}catch(PDOException $e){$error='এই ইমেইল দিয়ে আগেই রেজিস্ট্রেশন হয়েছে।';}}
+page_start('Student Registration');?><section class="card"><h2>Student Registration</h2><?php if($error):?><p class="err"><?=h($error)?></p><?php endif?><?php if($ok):?><p class="ok"><?=h($ok)?></p><a class="btn" href="login.php">Go to Login</a><?php else:?><form method="post"><label>Student Name</label><input name="name" required maxlength="120"><label>Email Address</label><input type="email" name="email" required><label>Create Password</label><input type="password" name="password" minlength="8" required><p><button>Sign Up</button></p></form><?php endif?><p><a href="login.php">Already registered? Login</a></p></section><?php page_end();
