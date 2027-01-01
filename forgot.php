@@ -1,0 +1,2 @@
+<?php
+require __DIR__.'/inc.php';$msg='Password reset is currently handled by the administrator. Please contact JELET Academy with your registered email. Do not share your current password.';page_start('Forgot Password');?><div class="card"><h2>Forgot Password</h2><p><?=h($msg)?></p><a href="login.php">Back to Login</a></div><?php page_end();
