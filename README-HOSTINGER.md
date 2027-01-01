@@ -16,8 +16,11 @@ The setup script creates the required tables and writes `config.php` on the serv
 ## Current feature scope
 - Local email/password student registration and login; passwords use PHP password_hash/password_verify.
 - Pending/approved/rejected student states; admin approval.
-- Student dashboard, test listing, exam timer, navigation palette, scoring, answer review, stored attempts and rank.
-- Admin can create tests by entering question data in JSON and optionally attach a PDF; tests are saved as drafts and can be published.
+- Student dashboard, test listing, exam timer, navigation palette, explicit Skip Question control, scoring, answer review, stored attempts and rank.
+- Standard scorecard on every test result: candidate details, submission date/time, configured mock duration, actual time taken, net score, correct/wrong/skipped, positive/negative marks, accuracy, rank and topper marks.
+- Answer review and print-to-PDF use the same four-option layout with green correct option, red incorrectly selected option, bracketed labels, and conditional per-question explanations.
+- Underlined words are preserved when question text uses `<u>word</u>` markup.
+- Admin can create tests by entering question data in JSON and optionally attach a PDF; tests are saved as drafts and can be published. Each question may include an optional `explanation` field; blank/missing explanations are omitted from review and PDF.
 
 ## Not yet included
 - Google OAuth is intentionally not used.
