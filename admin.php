@@ -1,0 +1,7 @@
+<?php
+require __DIR__.'/inc.php';admin_required();
+if(isset($_GET['approve'])){$pdo->prepare("UPDATE students SET status='approved' WHERE id=?")->execute([(int)$_GET['approve']]);header('Location: admin.php');exit;}
+if(isset($_GET['reject'])){$pdo->prepare("UPDATE students SET status='rejected' WHERE id=?")->execute([(int)$_GET['reject']]);header('Location: admin.php');exit;}
+$students=$pdo->query("SELECT id,name,email,status,created_at FROM students ORDER BY created_at DESC")->fetchAll();
+$tests=$pdo->query("SELECT id,title,status FROM tests ORDER BY id")->fetchAll();
+page_start('Admin Dashboard');?><div class="card"><div style="display:flex;justify-content:space-between"><h2>Admin Dashboard</h2><a href="logout.php">Logout</a></div><h3>Student Approval</h3><?php if(!$students):?><p>No registrations yet.</p><?php endif?><table><tr><th>Name / Email</th><th>Status</th><th>Action</th></tr><?php foreach($students as $s):?><tr><td><?=h($s['name'])?><br><small><?=h($s['email'])?></small></td><td><?=h($s['status'])?></td><td><?php if($s['status']==='pending'):?><a href="?approve=<?=$s['id']?>">Approve</a> · <a href="?reject=<?=$s['id']?>" onclick="return confirm('Reject this student?')">Reject</a><?php else:?>—<?php endif?></td></tr><?php endforeach?></table></div><div class="card"><h3>Mock Tests</h3><a class="btn" href="test-create.php">Add Mock Test</a><?php foreach($tests as $t):?><p><?=h($t['title'])?> — <?=h($t['status'])?></p><?php endforeach?></div><?php page_end();
