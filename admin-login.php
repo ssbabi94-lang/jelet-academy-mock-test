@@ -1,0 +1,4 @@
+<?php
+require __DIR__.'/inc.php';if(!empty($_SESSION['is_admin'])){header('Location: admin.php');exit;}$error='';
+if($_SERVER['REQUEST_METHOD']==='POST'){$email=strtolower(trim($_POST['email']??''));$pw=$_POST['password']??'';if(hash_equals(strtolower($cfg['admin_email']),$email)&&password_verify($pw,$cfg['admin_hash'])){session_regenerate_id(true);$_SESSION['is_admin']=true;header('Location: admin.php');exit;}$error='Invalid admin credentials.';}
+page_start('Admin Login');?><section class="card"><h2>Admin Login</h2><?php if($error):?><p class="err"><?=h($error)?></p><?php endif?><form method="post"><label>Admin ID / Email</label><input type="email" name="email" required><label>Password</label><input type="password" name="password" required><p><button>Login</button></p></form><a href="login.php">Student Portal</a></section><?php page_end();
