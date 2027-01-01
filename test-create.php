@@ -1,6 +1,6 @@
 <?php
 require __DIR__.'/inc.php';admin_required();$error='';$ok='';$editId=(int)($_GET['id']??$_POST['test_id']??0);$test=null;$existingQuestions=[];
-if($editId){$st=$pdo->prepare("SELECT * FROM tests WHERE id=?");$st->execute([$editId]);$test=$st->fetch();if(!$test){http_response_code(404);exit('Test not found.');}$st=$pdo->prepare("SELECT question_text,options_json,correct_option,explanation FROM questions WHERE test_id=? ORDER BY id");$st->execute([$editId]);foreach($st->fetchAll() as $q){$existingQuestions[]=['question'=>$q['question_text'],'options'=>json_decode($q['options_json'],true),'answer'=>(int)$q['correct_option']];}}
+if($editId){$st=$pdo->prepare("SELECT * FROM tests WHERE id=?");$st->execute([$editId]);$test=$st->fetch();if(!$test){http_response_code(404);exit('Test not found.');}$st=$pdo->prepare("SELECT question_text,options_json,correct_option,explanation FROM questions WHERE test_id=? ORDER BY id");$st->execute([$editId]);foreach($st->fetchAll() as $q){$existingQuestions[]=['question'=>$q['question_text'],'options'=>json_decode($q['options_json'],true),'answer'=>(int)$q['correct_option'],'explanation'=>$q['explanation']??''];}}
 if($_SERVER['REQUEST_METHOD']==='POST'){
  $title=trim($_POST['title']??'');$duration=max(1,min(300,(int)($_POST['duration']??60)));$positive=(float)($_POST['positive']??1);$negative=(float)($_POST['negative']??.25);$raw=trim($_POST['questions']??'');$items=json_decode($raw,true);
  if($title==='')$error='Test title is required.';
