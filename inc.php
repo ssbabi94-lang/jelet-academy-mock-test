@@ -4,6 +4,9 @@ session_start();
 if (!is_file(__DIR__.'/config.php')) { header('Location: setup.php'); exit; }
 $cfg=require __DIR__.'/config.php';
 $pdo=new PDO("mysql:host={$cfg['db_host']};port=3306;dbname={$cfg['db_name']};charset=utf8mb4",$cfg['db_user'],$cfg['db_pass'],[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+// Backward-compatible optional fields for scorecards and question explanations.
+$qc=$pdo->query("SHOW COLUMNS FROM questions LIKE 'explanation'")->fetch();if(!$qc)$pdo->exec("ALTER TABLE questions ADD COLUMN explanation TEXT NULL DEFAULT NULL");
+$ac=$pdo->query("SHOW COLUMNS FROM attempts LIKE 'time_taken_seconds'")->fetch();if(!$ac)$pdo->exec("ALTER TABLE attempts ADD COLUMN time_taken_seconds INT UNSIGNED NULL DEFAULT NULL");
 function h($v):string{return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
 function question_html($v):string{
  $s=(string)$v;
