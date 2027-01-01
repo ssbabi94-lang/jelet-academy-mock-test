@@ -1594,6 +1594,11 @@
           "</div>" +
           '<p class="text-base font-semibold text-slate-900">' + escapeHtml(item.question) + "</p>" +
           '<div class="space-y-2">' + optsHtml + "</div>" +
+          '<div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm leading-6">' +
+          '<div style="font-weight:700;color:' + (item.chosen === null || item.chosen === undefined || item.chosen < 0 ? '#64748b' : item.chosen === item.answer ? '#15803d' : '#b91c1c') + '"><strong>Your Answer:</strong> ' +
+          (item.chosen === null || item.chosen === undefined || item.chosen < 0 ? 'Not Attempted' : optionLabels[item.chosen] + '. ' + escapeHtml(item.options[item.chosen])) + '</div>' +
+          '<div style="font-weight:700;color:#15803d"><strong>Correct Answer:</strong> ' + optionLabels[item.answer] + '. ' + escapeHtml(item.options[item.answer]) + '</div>' +
+          '</div>' +
           '<div class="p-3.5 rounded-xl bg-slate-50 border-l-4 border-blue-600 text-xs sm:text-sm text-slate-700">' +
           "<strong>Explanation:</strong> " + escapeHtml(item.explanation) +
           "</div>";
@@ -1647,7 +1652,7 @@
           '<p style="margin:0 0 10px 0;font-size:14px;font-weight:600;color:#0f172a;">' + escapeHtml(item.question) + "</p>" +
           optsList +
           '<div style="margin-top:8px;padding:8px 10px;border-radius:6px;background:#f8fafc;font-size:12px;line-height:1.6;">' +
-          '<div style="color:' + (item.chosen === null || item.chosen === undefined ? '#64748b' : item.chosen === item.answer ? '#15803d' : '#b91c1c') + ';font-weight:bold;"><strong>Your Answer:</strong> ' + (item.chosen === null || item.chosen === undefined ? 'Not attempted' : optionLabels[item.chosen] + '. ' + escapeHtml(item.options[item.chosen])) + '</div>' +
+          '<div style="color:' + (item.chosen === null || item.chosen === undefined || item.chosen < 0 ? '#64748b' : item.chosen === item.answer ? '#15803d' : '#b91c1c') + ';font-weight:bold;"><strong>Your Answer:</strong> ' + (item.chosen === null || item.chosen === undefined || item.chosen < 0 ? 'Not Attempted' : optionLabels[item.chosen] + '. ' + escapeHtml(item.options[item.chosen])) + '</div>' +
           '<div style="color:#15803d;font-weight:bold;"><strong>Correct Answer:</strong> ' + optionLabels[item.answer] + '. ' + escapeHtml(item.options[item.answer]) + '</div>' +
           '</div>' +
           '<div style="margin-top:8px;padding:8px 10px;background:#f8fafc;border-left:3px solid #2563eb;font-size:12px;color:#334155;">' +
