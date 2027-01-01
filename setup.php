@@ -1,0 +1,24 @@
+<?php
+declare(strict_types=1);
+session_start();
+if (is_file(__DIR__.'/config.php')) { http_response_code(403); exit('Setup already completed.'); }
+$error='';
+if ($_SERVER['REQUEST_METHOD']==='POST') {
+  $host=trim($_POST['db_host']??'localhost'); $name=trim($_POST['db_name']??''); $user=trim($_POST['db_user']??''); $pass=$_POST['db_pass']??'';
+  $adminEmail=filter_var(trim($_POST['admin_email']??''),FILTER_VALIDATE_EMAIL); $adminPass=$_POST['admin_pass']??'';
+  if (!$name||!$user||!$adminEmail||strlen($adminPass)<12) $error='Fill all fields. Admin password must be at least 12 characters.';
+  else try {
+    $pdo=new PDO("mysql:host=$host;dbname=$name;charset=utf8mb4",$user,$pass,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+    $pdo->exec("CREATE TABLE IF NOT EXISTS students (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) NOT NULL,email VARCHAR(190) NOT NULL UNIQUE,password_hash VARCHAR(255) NOT NULL,status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS tests (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,title VARCHAR(190) NOT NULL,pdf_path VARCHAR(255) DEFAULT NULL,duration INT NOT NULL DEFAULT 60,positive DECIMAL(6,2) NOT NULL DEFAULT 1,negative DECIMAL(6,2) NOT NULL DEFAULT .25,status ENUM('draft','published') NOT NULL DEFAULT 'draft',created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS questions (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,test_id BIGINT UNSIGNED NOT NULL,question_text TEXT NOT NULL,options_json TEXT NOT NULL,correct_option TINYINT NOT NULL,FOREIGN KEY(test_id) REFERENCES tests(id) ON DELETE CASCADE) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $pdo->exec("CREATE TABLE IF NOT EXISTS attempts (id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,student_id BIGINT UNSIGNED NOT NULL,test_id BIGINT UNSIGNED NOT NULL,score DECIMAL(8,2) NOT NULL,correct_count INT NOT NULL,wrong_count INT NOT NULL,skipped_count INT NOT NULL,answers_json LONGTEXT NOT NULL,submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(student_id) REFERENCES students(id),FOREIGN KEY(test_id) REFERENCES tests(id)) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+    $cfg="<?php\nreturn ".var_export(['db_host'=>$host,'db_name'=>$name,'db_user'=>$user,'db_pass'=>$pass,'admin_email'=>$adminEmail,'admin_hash'=>password_hash($adminPass,PASSWORD_DEFAULT)],true).";\n";
+    if (file_put_contents(__DIR__.'/config.php',$cfg,LOCK_EX)===false) throw new RuntimeException('Could not write config.php. Check folder permissions.');
+    @chmod(__DIR__.'/config.php',0600);
+    if (!is_dir(__DIR__.'/uploads')) mkdir(__DIR__.'/uploads',0755,true);
+    file_put_contents(__DIR__.'/uploads/.htaccess',"Options -Indexes\n<FilesMatch \"\\.(php|phtml|phar)$\">\nRequire all denied\n</FilesMatch>\n");
+    header('Location: login.php?setup=done'); exit;
+  } catch(Throwable $e) { $error='Database setup failed: '.htmlspecialchars($e->getMessage(),ENT_QUOTES,'UTF-8'); }
+}
+?><!doctype html><html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>JELET Academy Setup</title><style>body{font:15px system-ui;background:#f3f5fb;margin:0;color:#18213b}.box{max-width:520px;margin:35px auto;background:white;padding:24px;border-radius:16px;box-shadow:0 8px 30px #16224a12}h1{color:#33228b}label{display:block;font-weight:650;margin:13px 0 5px}input{width:100%;padding:11px;border:1px solid #ccd2e0;border-radius:8px;box-sizing:border-box}button{background:#4e35b4;color:white;border:0;padding:12px 18px;border-radius:8px;font-weight:700;margin-top:18px;width:100%}.err{color:#a21d34;background:#fff0f2;padding:10px;border-radius:8px}</style><div class="box"><h1>JELET Academy Portal Setup</h1><p>এটি একবারই করতে হবে। Hostinger hPanel-এর MySQL তথ্য এখানে দিন।</p><?php if($error):?><p class="err"><?=$error?></p><?php endif?><form method="post"><label>Database Host</label><input name="db_host" value="localhost" required><label>Database Name</label><input name="db_name" required><label>Database Username</label><input name="db_user" required><label>Database Password</label><input name="db_pass" type="password"><hr><label>Admin Email</label><input name="admin_email" type="email" required><label>Admin Password (কমপক্ষে ১২ অক্ষর)</label><input name="admin_pass" type="password" minlength="12" required><button>Install Portal</button></form><p style="font-size:12px;color:#68718a">Credentials stay on your Hostinger server. Never share them in chat or commit them to GitHub.</p></div></html>
